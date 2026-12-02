@@ -101,7 +101,9 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 .oform input:focus,.oform textarea:focus{outline:none;border-color:var(--accent);background:#fff}
 .oform input.err{border-color:#DC2626}
 .fmsg{margin-top:12px;font-size:14px;min-height:1.4em}
-.fmsg.ok{color:var(--ok)}.fmsg.bad{color:#DC2626}
+.fmsg.ok{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:#F0FDF4;border:1px solid #BBF7D0;color:#15803D;font-weight:600;animation:pop .3s ease both}
+.fmsg.ok::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:#16A34A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.fmsg.bad{color:#DC2626}
 @media(max-width:640px){.oform{grid-template-columns:1fr;padding:18px}}
 
 /* Soon */
@@ -213,17 +215,17 @@ footer a:hover{text-decoration:underline}
       <p class="form-sub">Расскажите коротко, что нужно, и мы свяжемся с вами.</p>
       <form class="oform" id="orderForm" novalidate>
         <label>Имя
-          <input id="fName" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
         </label>
         <label>Телефон или Telegram
-          <input id="fContact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
+          <input id="fContact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
         </label>
         <label class="full">Что нужно (необязательно)
-          <textarea id="fTask" rows="3" placeholder="Например: сайт для кофейни с оплатой картой и СБП"></textarea>
+          <textarea id="fTask" name="message" rows="3" placeholder="Например: сайт для кофейни с оплатой картой и СБП"></textarea>
         </label>
-        <input id="fHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <input id="fHp" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <div class="full">
-          <button class="btn" type="submit">Отправить заявку</button>
+          <button class="btn" type="submit">Отправить</button>
           <p class="fmsg" id="fMsg" role="status"></p>
           <p class="legal">Отправляя заявку, вы соглашаетесь на обработку указанных данных для связи с вами.</p>
         </div>
@@ -415,7 +417,8 @@ const contacts = {
   telegram: "https://t.me/flyzes_hg",   // ← ссылка на канал или личку
   telegramLabel: "@flyzes_hg",
   email: "rinflip_studio@mail.ru",
-  formEndpoint: "https://formsubmit.co/ajax/rinflip_studio@mail.ru"   // ← сервис пересылки заявок на почту (при первой отправке придет письмо для активации)
+  formEndpoint: "https://api.web3forms.com/submit",
+  web3formsKey: "4f6eaf3a-407c-451c-8f2c-699de6478cec"
 };
 /* ============ конец настроек ============ */
 
@@ -524,16 +527,23 @@ orderForm.addEventListener("submit", async e => {
     const r = await fetch(contacts.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ ...data, _subject: "Заявка с сайта RinFlip Studio" })
+      body: JSON.stringify({
+        access_key: contacts.web3formsKey,
+        subject: "Заявка с сайта RinFlip Studio",
+        from_name: "RinFlip Studio",
+        name: data.name,
+        contact: data.contact,
+        message: data.task || "Без описания"
+      })
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) === "false") throw new Error(j.message || "send failed");
-    orderForm.reset(); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена. Мы свяжемся с вами.";
+    if (!r.ok || !j.success) throw new Error(j.message || "send failed");
+    orderForm.reset(); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена! Мы скоро свяжемся с вами.";
   }catch(err){
     fMsg.classList.add("bad");
     fMsg.innerHTML = `Не удалось отправить автоматически. <a href="${esc(mailto)}" style="text-decoration:underline">Написать на почту</a> или в <a href="${esc(contacts.telegram)}" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a>.`;
   }finally{
-    btn.disabled = false; btn.textContent = "Отправить заявку";
+    btn.disabled = false; btn.textContent = "Отправить";
   }
 });
 

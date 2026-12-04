@@ -291,6 +291,19 @@ body.no-snow .snowman{display:none}
 @keyframes heart{to{transform:translate(var(--hx),-110px) scale(1.25);opacity:0}}
 @media(max-width:640px){@media(prefers-reduced-motion:reduce){.snow,.hero::after,.spark,.shoot,.snowman,.trail,.burst{display:none}.js .rv{opacity:1;transform:none}}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114885905', 'ym');
+
+    ym(114885905, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114885905" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -383,13 +396,13 @@ body.no-snow .snowman{display:none}
       <p class="form-sub">Расскажите коротко, что нужно, и мы свяжемся с вами.</p>
       <form class="oform" id="orderForm" novalidate>
         <label>Имя
-          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+          <input class="ym-disable-keys" id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
         </label>
         <label>Телефон или Telegram
-          <input id="fContact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
+          <input class="ym-disable-keys" id="fContact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
         </label>
         <label class="full">Что нужно (необязательно)
-          <textarea id="fTask" name="message" rows="3" placeholder="Например: сайт для кофейни с оплатой картой и СБП"></textarea>
+          <textarea class="ym-disable-keys" id="fTask" name="message" rows="3" placeholder="Например: сайт для кофейни с оплатой картой и СБП"></textarea>
         </label>
         <input id="fHp" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label class="full consent"><input id="fConsent" type="checkbox"><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
@@ -646,6 +659,9 @@ const contacts = {
 };
 /* ============ конец настроек ============ */
 
+function goal(name, offer){
+  try { if (window.ym) ym(114885905, "reachGoal", name, offer ? { offer: offer } : undefined); } catch (e) {}
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid = document.getElementById("grid");
 const tabs = document.getElementById("tabs");
@@ -693,6 +709,7 @@ const dlg = document.getElementById("dlg");
 const dlgBody = document.getElementById("dlgBody");
 function openOffer(i){
   const o = offers[i], d = o.details || {};
+  goal("offer_open", o.name);
   dlgBody.innerHTML = `
     <button class="dclose" type="button" aria-label="Закрыть" data-close>×</button>
     ${d.image ? `<a href="${esc(o.url)}" target="_blank" rel="nofollow noopener"><img class="dimg" src="${esc(d.image)}" alt="${esc(o.name)}"></a>` : ""}
@@ -711,6 +728,7 @@ function openOffer(i){
   dlg.scrollTop = 0;
 }
 function startLead(i){
+  goal("lead_start", offers[i].name);
   if (dlg.open) dlg.close();
   const t = document.getElementById("fTask");
   if (!t.value.trim()) t.value = offers[i].leadTopic || "";
@@ -778,7 +796,7 @@ orderForm.addEventListener("submit", async e => {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.success) throw new Error(j.message || "send failed");
-    orderForm.reset(); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена! Мы скоро свяжемся с вами.";
+    orderForm.reset(); goal("form_sent"); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена! Мы скоро свяжемся с вами.";
   }catch(err){
     fMsg.classList.add("bad");
     fMsg.innerHTML = `Не удалось отправить автоматически. <a href="${esc(mailto)}" style="text-decoration:underline">Написать на почту</a> или в <a href="${esc(contacts.telegram)}" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a>.`;
@@ -1020,6 +1038,13 @@ renderFaq();
       document.body.appendChild(b); setTimeout(() => b.remove(), 750);
     }
     if (window.callSnowman && !e.target.closest("a,button,summary,label,dialog,.card,.faq-list,.oform,.fuggler,.theme-tip,header,footer")) window.callSnowman(e.clientX);
+  });
+
+  // Цель: переход на сайт партнера
+  document.addEventListener("click", e => {
+    const l = e.target.closest('a.btn[rel*="nofollow"]'); if (!l) return;
+    const box = l.closest(".card, dialog"), t = box && box.querySelector("h3");
+    goal("offer_click", t ? t.textContent : "");
   });
 
   // Клик по лампочке гирлянды меняет цвет

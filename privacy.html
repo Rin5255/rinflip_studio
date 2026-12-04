@@ -39,7 +39,7 @@ a{color:var(--text)}
 
     <h2>2. Оператор персональных данных</h2>
     <p><span data-f="name"></span>, <span data-f="status"></span>, ИНН <span data-f="inn"></span><span data-f="ogrnip"></span>.</p>
-    <p>Адрес для обращений: <span data-f="address"></span>. Электронная почта: <a id="mailLink" href="#"></a>.</p>
+    <p>Электронная почта: <a id="mailLink" href="#"></a>.</p>
 
     <h2>3. Какие данные мы обрабатываем</h2>
     <p>Только те, которые вы сами указываете в форме заявки:</p>
@@ -84,11 +84,10 @@ a{color:var(--text)}
 <script>
 /* ============ ДАННЫЕ ОПЕРАТОРА — заполните своими ============ */
 const operator = {
-  name: "[ФИО или название организации]",
-  status: "[индивидуальный предприниматель / самозанятый / ООО]",
-  inn: "[ИНН]",
-  ogrnip: "",                       // например: ", ОГРНИП 000000000000000" (для ИП) или оставьте пустым
-  address: "[почтовый адрес или город]",
+  name: "Магсумов Риналь Русланович",
+  status: "самозанятый",
+  inn: "164514332838",
+  ogrnip: "",
   email: "rinflip_studio@mail.ru",
   date: "3 декабря 2026 г."
 };
@@ -97,10 +96,11 @@ const operator = {
 document.querySelectorAll("[data-f]").forEach(el => {
   const v = operator[el.dataset.f] || "";
   el.textContent = v;
-  if (/\[.*\]/.test(v)) el.classList.add("ph");   // желтая подсветка незаполненных полей
+  if (/\[.*\]/.test(v)) el.classList.add("ph");
 });
 const m = document.getElementById("mailLink");
 m.href = "mailto:" + operator.email; m.textContent = operator.email;
 </script>
 </body>
 </html>
+```[cite: 1]

@@ -1301,13 +1301,13 @@ renderFaq();
   requestAnimationFrame(frame);
 })();
 
-// Fuggler путешествует по сайту при прокрутке: у каждой секции своя поза и свой персонаж
+// Fuggler путешествует по сайту: по секциям, а у ключевых блоков подходит и что-то делает (круг, прыжок, оборот)
 (function(){
   const fly = document.getElementById("fgFly"), f = document.getElementById("fgF"), img = document.getElementById("fgFImg"), perch = document.getElementById("perch");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WHO = [{ src: "fuggler-snowman.png", asp: 377 / 360 }, { src: "fuggler-pink.png", asp: 461 / 360, hearts: true }];
   WHO.forEach(w => { const im = new Image(); im.src = w.src; });
-  // x, y — центр в долях окна; rot — наклон; s — масштаб; spin — дополнительный оборот при подходе к секции
+  // Общий маршрут по секциям: x, y — центр в долях окна; rot — наклон; s — масштаб; spin — оборот при подходе к секции
   const poses = [
     { sel: ".hero", anchor: true, who: 0 },
     { sel: "#quiz", x: .03, y: .64, rot: 14, s: 1, who: 1, spin: 0 },
@@ -1320,27 +1320,80 @@ renderFaq();
   ];
   poses.forEach(p => p.node = document.querySelector(p.sel));
   const live = poses.filter(p => p.node);
-  let tops = [], W = 100, cur = 0, busy = false, S = null, started = false, raf = 0, hit = false;
+  // Остановки: к этим блокам Fuggler подходит и делает действие. act: orbit — круг вокруг, spin — прыжок с оборотом, hop — прыжок, wave — покачивание
+  const groups = [
+    { id: "quiz", sel: "#quiz-box", who: () => 1, act: "wave", at: "corner" },
+    { id: "offer", sel: "#grid .card", who: i => i % 2, act: "orbit", at: "corner" },
+    { id: "promo", sel: ".promo", who: () => 1, act: "spin", at: "corner" },
+    { id: "steps", sel: ".steps .step", who: i => i % 2 ? 1 : 0, act: "hop", at: "center" },
+    { id: "faq", sel: ".faq-list details", who: i => i % 2 ? 0 : 1, act: "hop", at: "corner" },
+    { id: "form", sel: ".oform", who: () => 0, act: "spin", at: "corner" }
+  ];
+  const DUR = { orbit: 2900, spin: 1300, hop: 650, wave: 1500 };
+  let tops = [], W = 100, cur = 0, busy = false, S = null, started = false, raf = 0, hit = false, actKey = "", actT0 = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = t => t * t * (3 - 2 * t);
 
   function measure(){
     W = fly.offsetWidth || 100;
-    const y = window.scrollY;
+    const y = window.scrollY, x = window.scrollX;
     tops = live.map((p, i) => i === 0 ? 0 : p.node.getBoundingClientRect().top + y);
+    groups.forEach(g => {
+      g.items = Array.from(document.querySelectorAll(g.sel)).filter(n => n.offsetParent !== null).map(n => { const r = n.getBoundingClientRect(); return { x: r.left + x, y: r.top + y, w: r.width, h: r.height }; });
+      if (g.items.length){ g.top = Math.min.apply(null, g.items.map(i => i.y)); g.bottom = Math.max.apply(null, g.items.map(i => i.y + i.h)); }
+    });
   }
-  function target(){
-    const vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY, c = y + vh * .5;
+  function target(now){
+    const vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY, mid = vh / 2, c = y + mid;
     const H = W * WHO[cur].asp;
     const anchor = () => { const r = perch.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .1 - H / 2, rot: 0, s: 1 }; };
-    if (still || live.length < 2) return { ...anchor(), spin: 0, u: 0, who: 0, idx: 0 };
+    if (still || live.length < 2) return { ...anchor(), spin: 0, extra: 0, u: 0, who: 0, idx: 0, busy: false };
     let i = 0; for (let k = 0; k < tops.length; k++) if (c >= tops[k]) i = k;
     const last = live.length - 1, a = live[i], b = live[Math.min(i + 1, last)];
     const t = i < last ? (c - tops[i]) / Math.max(1, tops[i + 1] - tops[i]) : 0;
     const u = i < last ? smooth(clamp((t - .5) / .5, 0, 1)) : 0;
     const pa = a.anchor ? anchor() : { x: a.x * vw, y: a.y * vh, rot: a.rot, s: a.s };
     const pb = b.anchor ? anchor() : { x: b.x * vw, y: b.y * vh, rot: b.rot, s: b.s };
-    return { x: lerp(pa.x, pb.x, u), y: lerp(pa.y, pb.y, u), rot: lerp(pa.rot, pb.rot, u), s: lerp(pa.s, pb.s, u),
-             spin: (b.spin || 0) * u, u, who: u > .5 ? b.who : a.who, idx: u > .5 ? Math.min(i + 1, last) : i };
+    const T = { x: lerp(pa.x, pb.x, u), y: lerp(pa.y, pb.y, u), rot: lerp(pa.rot, pb.rot, u), s: lerp(pa.s, pb.s, u),
+                spin: (b.spin || 0) * u, extra: 0, u, who: u > .5 ? b.who : a.who, idx: u > .5 ? Math.min(i + 1, last) : i, busy: false };
+
+    // остановки у блоков
+    let best = null, bw = 0;
+    groups.forEach(g => {
+      if (!g.items || !g.items.length) return;
+      const dist = Math.max(0, g.top - y - mid, mid - (g.bottom - y));
+      const w = smooth(clamp(1 - dist / (vh * .26), 0, 1));
+      if (w > bw){ bw = w; best = g; }
+    });
+    if (best && bw > .01){
+      const n = best.items.length, span = Math.max(1, best.bottom - best.top);
+      const idx = Math.min(n - 1, Math.max(0, Math.floor(clamp((c - best.top) / span, 0, .9999) * n)));
+      const key = best.id + ":" + idx;
+      if (key !== actKey){ actKey = key; actT0 = now; }
+      const it = best.items[idx], rx = it.x - window.scrollX, ry = it.y - y;
+      const dt = now - actT0, dur = DUR[best.act], e = clamp(dt / dur, 0, 1);
+      const minY = 64 + H / 2 + 8, maxY = vh - H / 2 - 12;
+      const rest = best.at === "center"
+        ? { x: clamp(rx + it.w / 2, W / 2, vw - W / 2), y: clamp(ry - H / 2 + 10, minY, maxY), rot: 6 }
+        : { x: vw < 640 ? vw - W * .15 : clamp(rx + it.w - W * .9, W / 2, vw - W / 2), y: clamp(ry - H / 2 + 10, minY, maxY), rot: -8 };
+      const P = { x: rest.x, y: rest.y, rot: rest.rot, s: 1 }; let extra = 0;
+      if (best.act === "orbit" && e < 1){
+        const th = -Math.PI / 2 + Math.PI * 2 * (e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2);
+        const ccx = clamp(rx + it.w / 2, 0, vw), ccy = clamp(ry + it.h / 2, minY + 20, maxY - 20);
+        const rxr = clamp(it.w / 2 + W * .25, 60, vw / 2 - W * .45), ryr = clamp(it.h / 2 + H * .1, 60, vh * .34);
+        P.x = ccx + rxr * Math.cos(th); P.y = ccy + ryr * Math.sin(th); P.rot = Math.cos(th) * 18; P.s = 1.05;
+      } else if (best.act === "spin" && e < 1){
+        P.y = rest.y - Math.sin(Math.PI * e) * H * .9; extra = 360 * (1 - Math.pow(1 - e, 3));
+      } else if (best.act === "hop" && e < 1){
+        P.y = rest.y - Math.sin(Math.PI * e) * H * .5;
+      } else if (best.act === "wave" && e < 1){
+        P.rot = rest.rot + Math.sin(e * Math.PI * 6) * 10 * (1 - e);
+      }
+      T.x = lerp(T.x, P.x, bw); T.y = lerp(T.y, P.y, bw); T.rot = lerp(T.rot, P.rot, bw); T.s = lerp(T.s, P.s, bw);
+      T.extra = extra * bw;
+      if (bw > .5){ T.who = best.who(idx); T.idx = 99; }
+      T.busy = e < 1 && bw > .3;
+    }
+    return T;
   }
   function flipTo(d){
     if (busy || d === cur) return; busy = true;
@@ -1349,28 +1402,29 @@ renderFaq();
       f.animate([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0deg)" }], { duration: 300, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "forwards" }).onfinish = () => { busy = false; };
     };
   }
-  function frame(){
+  function frame(now){
     raf = 0; if (!started) return;
-    const T = target();
+    now = now || performance.now();
+    const T = target(now);
     if (!S) S = { x: T.x, y: T.y, rot: T.rot, s: T.s };
-    const k = still ? 1 : .16;
+    const k = still ? 1 : (T.busy ? .3 : .16);
     S.x += (T.x - S.x) * k; S.y += (T.y - S.y) * k; S.rot += (T.rot - S.rot) * k; S.s += (T.s - S.s) * k;
     const H = W * WHO[cur].asp;
-    fly.style.transform = `translate3d(${(S.x - W / 2).toFixed(1)}px,${(S.y + 0).toFixed(1)}px,0) rotate(${(S.rot + T.spin).toFixed(2)}deg) scale(${S.s.toFixed(3)})`;
+    fly.style.transform = `translate3d(${(S.x - W / 2).toFixed(1)}px,${S.y.toFixed(1)}px,0) rotate(${(S.rot + T.spin + T.extra).toFixed(2)}deg) scale(${S.s.toFixed(3)})`;
     fly.style.height = H + "px";
     const h = T.idx === 0 && T.u < .2; if (h !== hit){ hit = h; fly.classList.toggle("hit", h); }
     if (!still) flipTo(T.who);
-    if (Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.rot - S.rot) > .4) schedule();
+    if (T.busy || Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.rot - S.rot) > .4) schedule();
   }
   function schedule(){ if (!raf) raf = requestAnimationFrame(frame); }
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", () => { measure(); schedule(); });
   window.addEventListener("load", () => { measure(); schedule(); });
-  if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); schedule(); }).observe(document.body);
+  if ("ResizeObserver" in window){ let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { measure(); schedule(); }, 120); }).observe(document.body); }
+  document.addEventListener("click", () => setTimeout(() => { measure(); schedule(); }, 400));   // раскрыли вопрос или сменили вкладку
 
   window.fgStart = function(){
-    if (started) return; started = true; measure(); S = null;
-    if (!still) { frame(); } else frame();
+    if (started) return; started = true; measure(); S = null; frame(performance.now());
     fly.classList.add("on");
   };
   if (document.documentElement.classList.contains("no-intro")) window.fgStart();

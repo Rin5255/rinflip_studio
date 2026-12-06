@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>
+var FORCE_LITE = false;   // true — всегда включать облегченный режим (без размытия и лишних эффектов)
+var INTRO_ONCE = false;   // true — показывать заставку один раз за визит (за сессию), false — при каждом заходе
+(function(){
+  var r = document.documentElement, skip = false;
+  try { skip = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  try { if (INTRO_ONCE && sessionStorage.getItem("intro_seen")) skip = true; } catch (e) {}
+  r.classList.add(skip ? "no-intro" : "intro-on");
+  if (FORCE_LITE) r.classList.add("lite");
+  window.introDone = new Promise(function(res){ window.__introEnd = res; });
+  if (skip) window.__introEnd();
+})();
+</script>
 <script>document.documentElement.classList.add("js");var _t="dark";try{_t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",_t==="light"?"light":"dark");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,6 +31,8 @@
   --promo-bg:#0F172A; --foot-bg:#0F172A; --glow:rgba(125,211,252,.35); --ring:#BAE6FD; --focus:rgba(15,23,42,.35);
   --hero-g1:rgba(186,230,253,.6); --hero-g2:rgba(186,230,253,.35);
   color-scheme:light;
+  --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100' fill='none' stroke='%237DD3FC' stroke-width='1.6' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0 -40V40M0 -26L-8 -34M0 -26L8 -34M0 26L-8 34M0 26L8 34M0 -14L-6 -20M0 -14L6 -20M0 14L-6 20M0 14L6 20'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/svg%3E");
+  --fgW:clamp(84px,9vw,128px);
 }
 :root[data-theme="dark"]{
   --bg:#0A1020; --card:#111A2E; --accent:#BAE6FD; --accent-d:#7DD3FC; --accent-l:rgba(125,211,252,.16);
@@ -36,7 +51,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
 
 /* Header */
-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--glass);;border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
 .logo i{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
@@ -184,7 +199,6 @@ footer a:hover{text-decoration:underline}
 .ny-pill i{font-style:normal;color:#38BDF8}
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 320px at 88% 0%,var(--hero-g1),transparent 70%),radial-gradient(420px 240px at 0% 100%,var(--hero-g2),transparent 70%);pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.hero::after{content:"";position:absolute;right:max(2vw,calc(50% - 560px));top:100px;width:min(280px,32vw);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100' fill='none' stroke='%237DD3FC' stroke-width='1.6' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0 -40V40M0 -26L-8 -34M0 -26L8 -34M0 26L-8 34M0 26L8 34M0 -14L-6 -20M0 -14L6 -20M0 14L-6 20M0 14L6 20'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;pointer-events:none;animation:sway 7s ease-in-out infinite alternate}
 .hero .wrap{position:relative;z-index:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 .garland{position:absolute;left:0;right:0;top:100%;height:44px;overflow:hidden;pointer-events:none}
@@ -205,7 +219,7 @@ body.no-snow .snow-btn{color:#94A3B8}
 .promo>*{position:relative;z-index:1}
 footer{position:relative}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#7DD3FC,#BAE6FD,#FDE68A,#BAE6FD,#7DD3FC,transparent)}
-@media(max-width:640px){.hero::after{opacity:.3;top:20px}.snow-btn{width:40px;height:40px;left:12px;bottom:12px}}
+@media(max-width:640px){.snow-btn{width:40px;height:40px;left:12px;bottom:12px}}
 /* ===== Тема ===== */
 .theme-btn{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .25s,background .2s}
 .theme-btn:hover{transform:rotate(18deg) scale(1.06);background:var(--accent-l)}
@@ -260,21 +274,8 @@ body.no-snow .snowman{display:none}
 @media(max-width:640px){.snowman{width:44px;height:66px;margin-left:-22px}}
 /* Fuggler и взаимодействия */
 @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.perch{position:absolute;right:max(2vw,calc(50% - 560px));top:100px;width:min(280px,32vw);aspect-ratio:1;z-index:2;pointer-events:none;animation:sway 7s ease-in-out infinite alternate}
-.fuggler{position:absolute;left:50%;top:10%;width:40%;transform:translate(-50%,-90%);cursor:pointer;pointer-events:auto;outline-offset:4px}
-.fg-sw{transform-origin:50% 100%}
-.fg-sw.out{animation:fg-out .35s ease-in forwards}
-.fg-sw.in{animation:fg-in .5s cubic-bezier(.2,1.4,.4,1)}
-@keyframes fg-out{to{transform:translateY(34px) scale(.6);opacity:0}}
-@keyframes fg-in{from{transform:translateY(-34px) scale(.6);opacity:0}to{transform:none;opacity:1}}
-.fg-in{width:100%;animation:fg-bob 3s ease-in-out infinite alternate;transform-origin:50% 100%}
-.fg-in img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));transition:transform .2s;user-select:none;-webkit-user-drag:none}
-.fuggler:hover .fg-in{animation:fg-wiggle .5s ease-in-out infinite alternate}
-@keyframes fg-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
-@keyframes fg-wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.fg-in.jump{animation:fg-jump .6s ease-out}
-@keyframes fg-jump{0%{transform:scale(1,1)}25%{transform:scale(1.12,.88)}55%{transform:translateY(-24px) scale(.94,1.1)}80%{transform:scale(1.06,.94)}100%{transform:scale(1,1)}}
-.fg-eye{transform-box:fill-box;transform-origin:center;animation:fg-blink 5s infinite}
+.perch{position:absolute;right:max(2vw,calc(50% - 560px));top:100px;width:min(280px,32vw);aspect-ratio:1;z-index:2;pointer-events:none;background:var(--flake) center/contain no-repeat;opacity:.55;transition:opacity .8s ease}
+html.intro-on .perch{opacity:0}
 @keyframes fg-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 .garland .bulb{pointer-events:auto;cursor:pointer}
 .bulb.flash{animation:bflash .7s ease-out,tw 2.6s ease-in-out .7s infinite}
@@ -284,13 +285,104 @@ body.no-snow .snowman{display:none}
 .burst{position:fixed;z-index:35;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#BAE6FD;box-shadow:0 0 8px #7DD3FC;pointer-events:none;animation:burst .7s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
 @media(max-width:900px){
-  .perch,.hero::after{top:auto;bottom:14px;right:14px;width:130px}
+  .perch{top:auto;bottom:14px;right:14px;width:130px}
 }
 .oform{position:relative}
 .heart{position:fixed;z-index:35;margin:-10px 0 0 -10px;font-size:20px;line-height:1;pointer-events:none;animation:heart 1.3s ease-out forwards}
 @keyframes heart{to{transform:translate(var(--hx),-110px) scale(1.25);opacity:0}}
-@media(max-width:640px){@media(prefers-reduced-motion:reduce){.snow,.hero::after,.spark,.shoot,.snowman,.trail,.burst{display:none}.js .rv{opacity:1;transform:none}}
+/* Бегущая строка и сугробы */
+.marquee{padding:30px 0 6px;display:grid;gap:14px}
+.mq-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 50s linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse;animation-duration:58s}
+.mq-row:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;flex:none}
+.mq-pill{display:inline-flex;align-items:center;gap:10px;margin-right:14px;padding:9px 20px 9px 9px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);font-weight:600;font-size:15px;white-space:nowrap;transition:transform .25s,border-color .25s}
+.mq-pill:hover{transform:translateY(-3px);border-color:var(--ring)}
+.mq-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-l);color:var(--accent)}
+.mq-ic svg{width:17px;height:17px}
+@keyframes mq{to{transform:translateX(-50%)}}
+:root{--drift-1:#FFFFFF;--drift-2:#BAE6FD}
+:root[data-theme="dark"]{--drift-1:#E6F1FF;--drift-2:#7FA6CF}
+footer{margin-top:60px}
+.drift{position:absolute;left:0;right:0;bottom:100%;height:96px;pointer-events:none;transform-origin:50% 100%;animation:drift-grow 240s linear forwards}
+.drift svg{display:block;width:100%;height:100%}
+.drift .d1{fill:var(--drift-1)}
+.drift .d2{fill:var(--drift-2)}
+:root:not([data-theme="dark"]) .drift svg{filter:drop-shadow(0 -3px 8px rgba(56,189,248,.45))}
+@keyframes drift-grow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@media(max-width:640px){.drift{height:60px}.mq-pill{font-size:14px;padding:7px 16px 7px 7px}.mq-ic{width:28px;height:28px}.marquee{padding-top:22px}}
+/* Уведомление о cookie */
+.cookie{position:fixed;right:16px;bottom:16px;z-index:40;width:min(440px,calc(100vw - 32px));padding:16px 18px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.28);display:none;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+.cookie.show{display:block}
+.cookie.in{opacity:1;transform:none}
+.cookie p{font-size:13px;line-height:1.5;color:var(--muted)}
+.cookie a{color:var(--text);text-decoration:underline}
+.cookie-btns{display:flex;gap:8px;margin-top:12px}
+.cookie-btns .btn{flex:1}
+@media(max-width:640px){.cookie{right:12px;bottom:68px;width:calc(100vw - 24px)}}
+/* Подбор */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;font-size:13px;color:var(--muted);font-weight:600}
+.q-prog{display:flex;gap:6px;flex:1;max-width:220px}
+.q-prog i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.q-prog i.on{background:var(--accent)}
+.q-body{animation:pop .35s ease backwards}
+.q-title{font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-bottom:18px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font:600 15px/1.35 Inter,sans-serif;padding:16px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.q-opt::after{content:"→";color:var(--muted);transition:transform .2s}
+.q-opt:hover{border-color:var(--accent);background:var(--accent-l);transform:translateY(-2px)}
+.q-opt:hover::after{transform:translateX(4px);color:var(--text)}
+.q-back{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;margin-top:18px;padding:4px 0}
+.q-back:hover{color:var(--text)}
+.q-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.q-card{position:relative;display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.q-card.best{border-color:var(--ring);box-shadow:0 0 0 4px var(--accent-l)}
+.q-card h3{font-size:18px;line-height:1.3}
+.q-why{font-size:14px;color:var(--muted)}
+.q-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.q-acts .btn{flex:1;min-width:130px}
+.q-note{margin-top:14px;font-size:12px;color:var(--dim)}
+@media(max-width:640px){.quiz{padding:20px 16px}.q-opts{grid-template-columns:1fr}}
+/* Заставка при входе: вращающаяся снежинка и Fugglers */
+html.intro-on{overflow:hidden}
+html.no-intro .intro{display:none}
+.intro{position:fixed;inset:0;z-index:300;cursor:pointer}
+.i-bg{position:absolute;inset:0;background:rgba(8,12,23,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}
+:root:not([data-theme="dark"]) .i-bg{background:rgba(248,250,252,.55)}
+.i-snowl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.i-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 20% 30%,rgba(56,189,248,.28),transparent 70%),radial-gradient(40% 50% at 85% 75%,rgba(99,102,241,.22),transparent 70%),radial-gradient(35% 45% at 70% 10%,rgba(125,211,252,.18),transparent 70%);}
+@keyframes bgmove{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.1)}}
+.i-comp{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 50%;will-change:transform}
+.i-flake{position:absolute;inset:0;background:var(--flake) center/contain no-repeat;will-change:transform}
+.i-comp::before{content:"";position:absolute;inset:-28%;background:radial-gradient(closest-side,rgba(125,211,252,.38),transparent);pointer-events:none;transition:opacity .9s}
+.i-comp.land::before{opacity:0}
+.i-fg{position:absolute;left:50%;top:10%;width:var(--fgW);transform:translate(-50%,-90%);perspective:700px}
+.i-card{position:relative;transform-style:preserve-3d;will-change:transform}
+.i-card img{display:block;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
+.i-card img.b{position:absolute;left:0;bottom:0;transform:rotateY(180deg)}
+.intro-skip{position:absolute;z-index:6;right:18px;top:18px;padding:10px 16px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.intro-skip:hover{background:rgba(255,255,255,.22)}
+html.intro-on .snow,html.intro-on .snowman,html.intro-on .snow-btn{display:none}
+html.intro-on :is(.garland .bulb,.spark,.shoot,.mq-track,.hero h1 span){animation-play-state:paused}
+/* Облегченный режим: включается сам, если устройство тянет мало кадров */
+html.lite .spark,html.lite .shoot,html.lite .trail,html.lite .burst{display:none}
+html.lite .snow .flake:nth-child(2n){display:none}
+html.lite .garland .bulb{box-shadow:none}
+html.lite .mq-row{-webkit-mask-image:none;mask-image:none}
+html.lite .i-bg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,23,.82)}
+html.lite:not([data-theme="dark"]) .i-bg{background:rgba(248,250,252,.85)}
+html.lite .hero::before{display:none}
+/* Fuggler, который путешествует по сайту при прокрутке */
+.fgfly{position:fixed;left:0;top:0;z-index:17;width:var(--fgW);perspective:700px;pointer-events:none;will-change:transform;opacity:0;transition:opacity .35s}
+.fgfly.on{opacity:1}
+.fgfly.hit{pointer-events:auto;cursor:pointer}
+.fgf{width:100%;transform-origin:50% 50%}
+.fgf img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));user-select:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){.intro,.snow,.fgfly,.spark,.shoot,.snowman,.trail,.burst{display:none}.js .rv{opacity:1;transform:none}}
 </style>
+<script>try{if(localStorage.getItem("cookie_consent")==="no")window["disableYaCounter114885905"]=true}catch(e){}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -306,7 +398,21 @@ body.no-snow .snowman{display:none}
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-label="Заставка">
+  <div class="i-bg" id="iBg"></div>
+  <div class="i-snowl" id="iSnow"></div>
+  <div class="i-comp" id="iComp">
+    <div class="i-flake" id="iFlake"></div>
+    <div class="i-fg"><div class="i-card" id="iCard"><img class="f" src="fuggler-snowman.png" alt="" draggable="false"><img class="b" src="fuggler-pink.png" alt="" draggable="false"></div></div>
+  </div>
+  <button class="intro-skip" id="introSkip" type="button">Пропустить →</button>
+</div>
+<div class="fgfly" id="fgFly" aria-hidden="true"><div class="fgf" id="fgF"><img id="fgFImg" src="fuggler-snowman.png" alt="Fuggler" draggable="false"></div></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
+<div class="cookie" id="cookie" role="dialog" aria-label="Уведомление о cookie">
+  <p>Мы используем файлы cookie и «Яндекс Метрику», чтобы сайт работал лучше. Подробнее — в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
+  <div class="cookie-btns"><button class="btn sm" type="button" data-cookie="yes">Принять</button><button class="btn sm ghost" type="button" data-cookie="no">Отказаться</button></div>
+</div>
 <button class="snow-btn" id="snowBtn" type="button" aria-label="Включить или выключить снег" title="Снег">❄</button>
 
 <header>
@@ -315,6 +421,7 @@ body.no-snow .snowman{display:none}
       <i>R</i><span>RinFlip Studio<small>Сервисы для бизнеса</small></span>
     </a>
     <nav aria-label="Разделы">
+      <a href="#quiz">Подбор</a>
       <a href="#offers">Предложения</a>
       <a href="#site">Сайт под ключ</a>
       <a href="#how">Как это работает</a>
@@ -333,7 +440,7 @@ body.no-snow .snowman{display:none}
 
 <main id="top">
   <section class="hero">
-    <div class="perch" id="perch"><div class="fuggler" id="fuggler" role="button" tabindex="0" aria-label="Fuggler сидит на снежинке. Нажмите, чтобы он отреагировал"><div class="fg-sw" id="fgSw"><div class="fg-in"><img id="fgImg" src="fuggler-snowman.png" alt="Fuggler" draggable="false"></div></div></div></div>
+    <div class="perch" id="perch" aria-hidden="true"></div></div>
     <div class="wrap">
       <span class="ny-pill"><i>✦</i> С наступающим 2027 годом</span>
       <h1>Подберите банковские и платежные решения для вашего бизнеса вместе с <span>RinFlip Studio</span></h1>
@@ -342,6 +449,16 @@ body.no-snow .snowman{display:none}
         <a class="btn" href="#offers">Выбрать сервис</a>
         <a class="btn ghost" href="#site">Нужен сайт с оплатой</a>
       </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Что мы делаем"><div class="mq-row"><div class="mq-track" id="mqTrack"></div></div><div class="mq-row rev"><div class="mq-track" id="mqTrack2"></div></div></div>
+
+  <section class="section" id="quiz" style="padding-bottom:20px">
+    <div class="wrap">
+      <h2>Подберите сервис за 3 вопроса</h2>
+      <p class="form-sub">Ответьте на пару вопросов, и мы покажем, что подойдет именно вам.</p>
+      <div class="quiz" id="quiz-box" aria-live="polite"></div>
     </div>
   </section>
 
@@ -419,6 +536,12 @@ body.no-snow .snowman{display:none}
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dbody" id="dlgBody"></div></dialog>
 
 <footer id="contacts">
+  <div class="drift" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path class="d2" d="M0 90V52C110 22 200 66 330 44S560 14 690 40S900 70 1030 36S1250 18 1340 46S1420 52 1440 44V90Z"/>
+      <path class="d1" d="M0 90V66C80 44 170 76 290 60S510 34 640 58S850 82 980 56S1200 40 1310 62S1410 66 1440 58V90Z"/>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="fgrid">
       <div>
@@ -809,6 +932,38 @@ renderTabs();
 renderCards();
 renderSoon();
 
+// Бегущие строки с преимуществами — меняйте тексты и иконки здесь
+const marquee1 = [
+  { i: "sparkle", t: "Бесплатный подбор" }, { i: "userplus", t: "Регистрация ИП и ООО" }, { i: "bank", t: "Расчетный счет" },
+  { i: "car", t: "ОСАГО онлайн" }, { i: "monitor", t: "Сайт под ключ" }, { i: "card", t: "Прием онлайн-платежей" }
+];
+const marquee2 = [
+  { i: "file", t: "Без лишней бюрократии" }, { i: "gear", t: "Помощь с настройкой" }, { i: "target", t: "Подбор под ваш бизнес" },
+  { i: "send", t: "Поддержка в Telegram" }, { i: "shield", t: "Решение принимает банк" }, { i: "users", t: "Для ИП, ООО и самозанятых" }
+];
+(function(){
+  const icons = {
+    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',
+    userplus: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    bank: '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10l9-6 9 6z"/>',
+    car: '<path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/>',
+    monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4.5a3.5 3.5 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"/>'
+  };
+  function fill(id, list){
+    const pill = x => `<span class="mq-pill"><span class="mq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[x.i] || ""}</svg></span>${esc(x.t)}</span>`;
+    const group = '<div class="mq-group">' + [1, 2].map(() => list.map(pill).join("")).join("") + '</div>';
+    document.getElementById(id).innerHTML = group + group;
+  }
+  fill("mqTrack", marquee1); fill("mqTrack2", marquee2);
+})();
+
 function renderFaq(){
   document.getElementById("faqList").innerHTML = faq.map((x, i) => `
     <details name="faq"${i === 0 ? " open" : ""}>
@@ -848,6 +1003,190 @@ renderFaq();
   snow.innerHTML = f;
   document.getElementById("snowBtn").addEventListener("click", () => document.body.classList.toggle("no-snow"));
 })();
+// Уведомление о cookie
+(function(){
+  const box = document.getElementById("cookie");
+  let saved = null;
+  try { saved = localStorage.getItem("cookie_consent"); } catch (e) {}
+  if (saved) return;
+  (window.introDone || Promise.resolve()).then(() => setTimeout(() => { box.classList.add("show"); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 1800));
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-cookie]"); if (!b) return;
+    const v = b.dataset.cookie;
+    try { localStorage.setItem("cookie_consent", v); } catch (err) {}
+    if (v === "no") window["disableYaCounter114885905"] = true;   // отключаем Метрику
+    box.classList.remove("in"); setTimeout(() => box.classList.remove("show"), 400);
+  });
+})();
+
+// Подбор за 3 вопроса
+(function(){
+  const box = document.getElementById("quiz-box");
+  const find = m => offers.findIndex(o => o.name.startsWith(m));
+  const reasons = {
+    "Точка": { reg: "Помощь с регистрацией без похода в налоговую", cheap: "Скидка 80% на первые 3 месяца обслуживания", income: "До 7% годовых на остаток кэшбеком", services: "Комплаенс-ассистент, зарплатный проект и бизнес-карты", quick: "Помощь с регистрацией ИП за 7 дней" },
+    "Альфа": { reg: "Бесплатная регистрация ИП или ООО без госпошлины", cheap: "Бесплатные регистрация, открытие счета и бухгалтерия", income: "До 3% на остаток налоговых накоплений", services: "Бесплатные онлайн-бухгалтерия и интернет-банк", quick: "Анкета для регистрации — до 15 минут" },
+    "WB": { seller: "Подходит и для селлеров", cheap: "Тариф «Бизнес Лайт» — обслуживание бесплатно", income: "До 14,8% годовых на депозитах", services: "АУСН и бесплатная онлайн-бухгалтерия", quick: "Счет и управление полностью онлайн" }
+  };
+  const S = { step: 0, task: null, who: null };
+  const opts = {
+    0: { q: "Что вам нужно?", o: [["reg","Зарегистрировать ИП или ООО"],["acc","Открыть счет для бизнеса"],["osago","Оформить ОСАГО"],["site","Сайт с приемом оплаты"]] },
+    1: { q: "Кто вы?", o: [["ip","Индивидуальный предприниматель"],["ooo","Представляю ООО"],["seller","Селлер на маркетплейсе"]] },
+    2: { q: "Что для вас важнее?", o: [["cheap","Низкая цена обслуживания"],["income","Доход на остаток по счету"],["services","Бухгалтерия и сервисы"],["quick","Быстрый старт"]] }
+  };
+
+  function prog(n){ return '<div class="q-prog">' + [0,1,2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("") + '</div>'; }
+  function askStep(){
+    const st = opts[S.step];
+    box.innerHTML = `<div class="q-body"><div class="q-top"><span>Вопрос ${S.step + 1} из 3</span>${prog(S.step + 1)}</div>
+      <div class="q-title">${esc(st.q)}</div>
+      <div class="q-opts">${st.o.map(x => `<button class="q-opt" type="button" data-k="${x[0]}">${esc(x[1])}</button>`).join("")}</div>
+      ${S.step ? '<button class="q-back" type="button" data-back>← Назад</button>' : ""}</div>`;
+  }
+  function done(inner){
+    box.innerHTML = `<div class="q-body"><div class="q-top"><span>Готово</span>${prog(3)}</div>${inner}
+      <button class="q-back" type="button" data-restart>↺ Пройти заново</button></div>`;
+    goal("quiz_done");
+  }
+  function cardOffer(i, why, best){
+    const o = offers[i];
+    return `<div class="q-card${best ? " best" : ""}">${best ? '<span class="badge" style="align-self:flex-start">Лучший вариант</span>' : ""}
+      <h3>${esc(o.name)}</h3><p class="q-why">${esc(why)}</p>
+      <div class="q-acts"><button class="btn ghost sm" type="button" data-open="${i}">Подробнее</button>
+      <a class="btn sm" href="${esc(o.url)}" target="_blank" rel="nofollow noopener">Оформить онлайн</a></div>
+      <p class="legal" style="margin:0">Реклама. ${esc(o.advertiser)}, ИНН ${esc(o.inn)}. ${esc(o.eridText)}</p></div>`;
+  }
+  function result(prio){
+    if (S.task === "osago"){
+      const i = offers.findIndex(o => o.lead);
+      return done(`<div class="q-title">Для ОСАГО оставьте заявку</div><div class="q-res"><div class="q-card best"><span class="badge" style="align-self:flex-start">Подойдет</span><h3>${esc(offers[i].name)}</h3><p class="q-why">Оформление за 10 минут, документы загружать не нужно. Оставьте имя и контакт, мы свяжемся с вами.</p><div class="q-acts"><button class="btn sm" type="button" data-lead="${i}">Оставить заявку</button><button class="btn ghost sm" type="button" data-open="${i}">Подробнее</button></div></div></div>`);
+    }
+    if (S.task === "site"){
+      return done(`<div class="q-title">Сделаем сайт с приемом оплаты</div><div class="q-res"><div class="q-card best"><span class="badge" style="align-self:flex-start">Под ключ</span><h3>Разработка сайта + подключение оплаты</h3><p class="q-why">Для кофейни, магазина или сферы услуг: сайт, прием платежей картами и СБП и помощь с настройкой.</p><div class="q-acts"><button class="btn sm" type="button" data-site>Оставить заявку</button></div></div></div>`);
+    }
+    const sc = { "Точка": 0, "Альфа": 0, "WB": 0 };
+    if (S.task === "reg"){ sc["Альфа"] += 3; sc["Точка"] += 2; }
+    else { sc["Точка"] += 1; sc["Альфа"] += 1; sc["WB"] += 1; }
+    if (S.who === "seller") sc["WB"] += 3;
+    const add = { cheap: { WB: 2, "Альфа": 1, "Точка": 1 }, income: { WB: 2, "Точка": 2, "Альфа": 1 }, services: { "Альфа": 2, WB: 1, "Точка": 1 }, quick: { "Точка": 2, "Альфа": 2, WB: 1 } }[prio];
+    Object.keys(add).forEach(k => sc[k] += add[k]);
+    const order = Object.keys(sc).sort((a, b) => sc[b] - sc[a]).slice(0, 2);
+    const cards = order.map((k, n) => {
+      const i = find(k); if (i < 0) return "";
+      const r = reasons[k]; let why = r[prio] || r.reg;
+      if (S.who === "seller" && k === "WB") why = r.seller + ". " + why;
+      return cardOffer(i, why, n === 0);
+    }).join("");
+    done(`<div class="q-title">Вам подойдет</div><div class="q-res">${cards}</div>
+      <p class="q-note">Подбор носит информационный характер. Решение об открытии счета принимает банк.</p>`);
+  }
+
+  box.addEventListener("click", e => {
+    const t = e.target;
+    const k = t.closest("[data-k]");
+    if (k){
+      const v = k.dataset.k;
+      if (S.step === 0){ S.task = v; if (!S.who && !S.step) goal("quiz_start"); if (v === "osago" || v === "site") return result(); S.step = 1; return askStep(); }
+      if (S.step === 1){ S.who = v; S.step = 2; return askStep(); }
+      return result(v);
+    }
+    if (t.closest("[data-back]")){ S.step = Math.max(0, S.step - 1); return askStep(); }
+    if (t.closest("[data-restart]")){ S.step = 0; S.task = null; S.who = null; return askStep(); }
+    const op = t.closest("[data-open]"); if (op) return openOffer(+op.dataset.open);
+    const ld = t.closest("[data-lead]"); if (ld) return startLead(+ld.dataset.lead);
+    if (t.closest("[data-site]")){
+      goal("lead_start", "Сайт с оплатой");
+      const f = document.getElementById("fTask");
+      if (!f.value.trim()) f.value = "Сайт с приемом оплаты";
+      document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => document.getElementById("fName").focus({ preventScroll: true }), 500);
+    }
+  });
+  askStep();
+})();
+
+// Замер кадров: если устройство слабое, сайт сам включает облегченный режим
+(function(){
+  const root = document.documentElement;
+  try { if (navigator.deviceMemory && navigator.deviceMemory <= 2) root.classList.add("lite"); } catch (e) {}
+  let n = 0, t0 = 0;
+  function tick(t){
+    if (!t0){ t0 = t; }
+    n++;
+    if (t - t0 < 1500) requestAnimationFrame(tick);
+    else { const fps = n / ((t - t0) / 1000); if (fps < 42) root.classList.add("lite"); }
+  }
+  setTimeout(() => requestAnimationFrame(tick), 900);
+})();
+
+// Заставка: снежинка вращается, Fugglers меняются в 3D, затем всё «садится» на место в первом экране
+(function(){
+  const el = document.getElementById("intro"), root = document.documentElement;
+  if (!el || root.classList.contains("no-intro")) return;
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  window.scrollTo(0, 0);
+  const comp = document.getElementById("iComp"), flake = document.getElementById("iFlake"), card = document.getElementById("iCard");
+  const bg = document.getElementById("iBg"), perch = document.getElementById("perch");
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const snowL = document.getElementById("iSnow");
+  let fl = "";
+  for (let i = 0; i < (vw < 640 ? 18 : 30); i++){
+    const sz = 3 + Math.random() * 7;
+    fl += `<span class="flake" style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--c:${Math.random() > .5 ? "#BAE6FD" : "#E0F2FE"};--dx:${(Math.random() * 120 - 60).toFixed(0)}px;animation-duration:${(7 + Math.random() * 8).toFixed(1)}s;animation-delay:-${(Math.random() * 12).toFixed(1)}s"></span>`;
+  }
+  snowL.innerHTML = fl;
+  const g0 = perch.getBoundingClientRect(), W = g0.width;
+  const S = Math.max(1.3, Math.min(3.2, .6 * vh / W, .86 * vw / W));
+  comp.style.width = comp.style.height = W + "px";
+  const cx0 = vw / 2, cy0 = vh / 2 + .16 * W * S;
+  const T = (x, y, k) => `translate(${x}px,${y}px) translate(-50%,-50%) scale(${k})`;
+  let ended = false, travel = false, timers = [], anims = [];
+  const A = (node, kf, o) => { const a = node.animate(kf, o); anims.push(a); return a; };
+
+  // 1) появление
+  A(comp, [{ transform: T(cx0, cy0, S * .35), opacity: 0, filter: "blur(14px)" }, { transform: T(cx0, cy0, S), opacity: 1, filter: "blur(0)" }], { duration: 750, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+  // 2) снежинка вращается и плавно останавливается ровно в исходном положении (3 оборота)
+  A(flake, [{ transform: "rotate(0deg)" }, { transform: "rotate(1080deg)" }], { duration: 3300, delay: 350, easing: "cubic-bezier(.12,.6,.2,1)", fill: "both" });
+  // 3) Fugglers по очереди: 3D-переворот карточки; последний переворот медленный
+  [[800, 560], [1380, 560], [1960, 640], [2620, 980]].forEach((f, i) => {
+    A(card, [
+      { transform: `rotateY(${i * 180}deg) translateY(0) scale(1)` },
+      { transform: `rotateY(${i * 180 + 90}deg) translateY(-8%) scale(1.14)`, offset: .5 },
+      { transform: `rotateY(${(i + 1) * 180}deg) translateY(0) scale(1)` }
+    ], { duration: f[1], delay: f[0], easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+  });
+
+  // 4) перелет на место справа от заголовка, фон растворяется
+  function flyHome(dur){
+    if (travel) return; travel = true;
+    const g = perch.getBoundingClientRect();
+    const gx = g.left + g.width / 2, gy = g.top + g.height / 2;
+    const cur = getComputedStyle(comp).transform;
+    A(comp, [{ transform: cur === "none" ? T(cx0, cy0, S) : cur }, { transform: T(gx, gy, 1) }], { duration: dur, easing: "cubic-bezier(.7,0,.25,1)", fill: "both" });
+    A(bg, [{ opacity: 1, backdropFilter: "blur(12px)" }, { opacity: 0, backdropFilter: "blur(0px)" }], { duration: dur * .85, delay: dur * .2, fill: "both" });
+    A(snowL, [{ opacity: 1 }, { opacity: 0 }], { duration: dur * .8, delay: dur * .1, fill: "both" });
+    A(flake, [{ opacity: 1 }, { opacity: .55 }], { duration: dur, fill: "both" });
+    comp.classList.add("land");
+    document.getElementById("introSkip").style.display = "none";
+    timers.push(setTimeout(finish, dur + 40));
+  }
+  function finish(){
+    if (ended) return; ended = true; timers.forEach(clearTimeout);
+    try { sessionStorage.setItem("intro_seen", "1"); } catch (e) {}
+    el.remove(); root.classList.remove("intro-on"); root.classList.add("no-intro");
+    if (window.fgStart) window.fgStart();
+    if (window.__introEnd) window.__introEnd();
+  }
+  timers.push(setTimeout(() => flyHome(950), 3750));
+  setTimeout(finish, 14000);   // страховка: если что-то пошло не так, заставка закроется сама
+  const skip = () => {
+    if (ended || travel) { if (!ended) { /* уже летит */ } return; }
+    timers.forEach(clearTimeout); flyHome(550);
+  };
+  el.addEventListener("click", skip);
+  document.addEventListener("keydown", e => { if (!ended && (e.key === "Escape" || e.key === "Enter" || e.key === " ")){ e.preventDefault(); skip(); } });
+})();
+
 // Подсказка у переключателя темы
 (function(){
   const btn = document.getElementById("themeBtn"), root = document.documentElement;
@@ -873,7 +1212,7 @@ renderFaq();
   tip.addEventListener("click", hide);
   btn.addEventListener("click", hide);
   window.addEventListener("resize", () => { if (tip.classList.contains("show")) place(); });
-  setTimeout(show, 1200);
+  (window.introDone || Promise.resolve()).then(() => setTimeout(show, 1200));
 })();
 
 // Снеговик: бегает по низу экрана и ловит падающие снежинки
@@ -926,6 +1265,7 @@ renderFaq();
   }
 
   function frame(now){
+    if (document.documentElement.classList.contains("intro-on")){ last = now; requestAnimationFrame(frame); return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!document.body.classList.contains("no-snow")){
       const vh = window.innerHeight, hw = sm.offsetWidth / 2, H = sm.offsetHeight, top = vh - 6 - H;
@@ -963,20 +1303,84 @@ renderFaq();
   requestAnimationFrame(frame);
 })();
 
-// Fuggler на снежинке и мелкие взаимодействия
+// Fuggler путешествует по сайту при прокрутке: у каждой секции своя поза и свой персонаж
 (function(){
-  const fg = document.getElementById("fuggler"), inner = fg.querySelector(".fg-in");
-  const fgImg = fg.querySelector("img");
-  const sets = [
-    { src: "fuggler-snowman.png", },
-    { src: "fuggler-pink.png", hearts: true }
+  const fly = document.getElementById("fgFly"), f = document.getElementById("fgF"), img = document.getElementById("fgFImg"), perch = document.getElementById("perch");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WHO = [{ src: "fuggler-snowman.png", asp: 377 / 360 }, { src: "fuggler-pink.png", asp: 461 / 360, hearts: true }];
+  WHO.forEach(w => { const im = new Image(); im.src = w.src; });
+  // x, y — центр в долях окна; rot — наклон; s — масштаб; spin — дополнительный оборот при подходе к секции
+  const poses = [
+    { sel: ".hero", anchor: true, who: 0 },
+    { sel: "#quiz", x: .03, y: .64, rot: 14, s: 1, who: 1, spin: 0 },
+    { sel: "#offers", x: .975, y: .50, rot: -12, s: 1, who: 0, spin: 0 },
+    { sel: "#site", x: .03, y: .60, rot: 10, s: 1.1, who: 1, spin: 360 },
+    { sel: "#how", x: .975, y: .55, rot: -14, s: 1, who: 0, spin: 0 },
+    { sel: "#faq", x: .03, y: .50, rot: 12, s: 1, who: 1, spin: 0 },
+    { sel: "#order", x: .975, y: .56, rot: -10, s: 1, who: 0, spin: -360 },
+    { sel: "#contacts", x: .9, y: .80, rot: -6, s: 1.05, who: 1, spin: 0 }
   ];
-  let cur = 0;
-  sets.forEach(x => { const im = new Image(); im.src = x.src; });
-  let swapping = false;
-  function jump(){ inner.classList.remove("jump"); void inner.offsetWidth; inner.classList.add("jump"); }
+  poses.forEach(p => p.node = document.querySelector(p.sel));
+  const live = poses.filter(p => p.node);
+  let tops = [], W = 100, cur = 0, busy = false, S = null, started = false, raf = 0, hit = false;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = t => t * t * (3 - 2 * t);
+
+  function measure(){
+    W = fly.offsetWidth || 100;
+    const y = window.scrollY;
+    tops = live.map((p, i) => i === 0 ? 0 : p.node.getBoundingClientRect().top + y);
+  }
+  function target(){
+    const vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY, c = y + vh * .5;
+    const H = W * WHO[cur].asp;
+    const anchor = () => { const r = perch.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .1 - H / 2, rot: 0, s: 1 }; };
+    if (still || live.length < 2) return { ...anchor(), spin: 0, u: 0, who: 0, idx: 0 };
+    let i = 0; for (let k = 0; k < tops.length; k++) if (c >= tops[k]) i = k;
+    const last = live.length - 1, a = live[i], b = live[Math.min(i + 1, last)];
+    const t = i < last ? (c - tops[i]) / Math.max(1, tops[i + 1] - tops[i]) : 0;
+    const u = i < last ? smooth(clamp((t - .5) / .5, 0, 1)) : 0;
+    const pa = a.anchor ? anchor() : { x: a.x * vw, y: a.y * vh, rot: a.rot, s: a.s };
+    const pb = b.anchor ? anchor() : { x: b.x * vw, y: b.y * vh, rot: b.rot, s: b.s };
+    return { x: lerp(pa.x, pb.x, u), y: lerp(pa.y, pb.y, u), rot: lerp(pa.rot, pb.rot, u), s: lerp(pa.s, pb.s, u),
+             spin: (b.spin || 0) * u, u, who: u > .5 ? b.who : a.who, idx: u > .5 ? Math.min(i + 1, last) : i };
+  }
+  function flipTo(d){
+    if (busy || d === cur) return; busy = true;
+    f.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(90deg)" }], { duration: 230, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+      cur = d; img.src = WHO[d].src;
+      f.animate([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0deg)" }], { duration: 300, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "forwards" }).onfinish = () => { busy = false; };
+    };
+  }
+  function frame(){
+    raf = 0; if (!started) return;
+    const T = target();
+    if (!S) S = { x: T.x, y: T.y, rot: T.rot, s: T.s };
+    const k = still ? 1 : .16;
+    S.x += (T.x - S.x) * k; S.y += (T.y - S.y) * k; S.rot += (T.rot - S.rot) * k; S.s += (T.s - S.s) * k;
+    const H = W * WHO[cur].asp;
+    fly.style.transform = `translate3d(${(S.x - W / 2).toFixed(1)}px,${(S.y + 0).toFixed(1)}px,0) rotate(${(S.rot + T.spin).toFixed(2)}deg) scale(${S.s.toFixed(3)})`;
+    fly.style.height = H + "px";
+    const h = T.idx === 0 && T.u < .2; if (h !== hit){ hit = h; fly.classList.toggle("hit", h); }
+    if (!still) flipTo(T.who);
+    if (Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.rot - S.rot) > .4) schedule();
+  }
+  function schedule(){ if (!raf) raf = requestAnimationFrame(frame); }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", () => { measure(); schedule(); });
+  window.addEventListener("load", () => { measure(); schedule(); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); schedule(); }).observe(document.body);
+
+  window.fgStart = function(){
+    if (started) return; started = true; measure(); S = null;
+    if (!still) { frame(); } else frame();
+    fly.classList.add("on");
+  };
+  if (document.documentElement.classList.contains("no-intro")) window.fgStart();
+
+  // клик по Fuggler в первом экране: подпрыгивает, у розового вылетают сердечки
+  function jump(){ f.animate([{ transform: "translateY(0) scale(1,1)" }, { transform: "translateY(0) scale(1.1,.9)", offset: .25 }, { transform: "translateY(-12%) scale(.95,1.08)", offset: .55 }, { transform: "translateY(0) scale(1,1)" }], { duration: 600, easing: "ease-out" }); }
   function hearts(){
-    const r = fg.getBoundingClientRect();
+    const r = fly.getBoundingClientRect();
     for (let i = 0; i < 8; i++){
       const h = document.createElement("span");
       h.className = "heart"; h.textContent = i % 3 ? "💗" : "💖";
@@ -985,38 +1389,12 @@ renderFaq();
       document.body.appendChild(h); setTimeout(() => h.remove(), 1700);
     }
   }
-  fg.addEventListener("click", () => {
-    if (swapping) return;
-    jump();
-    if (sets[cur].hearts) hearts();
-  });
+  fly.addEventListener("click", () => { if (busy) return; jump(); if (WHO[cur].hearts) hearts(); });
+  window.fugglerCheer = jump;
+})();
 
-  // Каждые 10 секунд на снежинке сидит другой Fuggler
-  const sw = document.getElementById("fgSw");
-  setInterval(() => {
-    swapping = true; sw.classList.remove("in"); sw.classList.add("out");
-    setTimeout(() => {
-      cur = (cur + 1) % sets.length;
-      fgImg.src = sets[cur].src; fgImg.alt = cur ? "Fuggler с сердечком" : "Fuggler-снеговик";
-      sw.classList.remove("out"); void sw.offsetWidth; sw.classList.add("in");
-      setTimeout(() => { sw.classList.remove("in"); swapping = false; }, 520);
-    }, 360);
-  }, 10000);
-  fg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fg.click(); } });
-  window.fugglerCheer = () => { jump(); };
-
-  // Fuggler чуть наклоняется в сторону курсора
-  let mx = 0, my = 0, raf = 0;
-  window.addEventListener("pointermove", e => {
-    mx = e.clientX; my = e.clientY;
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const r = fg.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
-      fgImg.style.transform = "rotate(" + Math.max(-7, Math.min(7, dx / 60)).toFixed(1) + "deg)";
-    });
-  });
-
+// Звездный след, искры по клику, вызов снеговика и лампочки гирлянды
+(function(){
   // Звездный след за мышью
   let lastT = 0;
   window.addEventListener("pointermove", e => {
@@ -1037,7 +1415,7 @@ renderFaq();
       b.style.setProperty("--bx", (Math.cos(a) * r).toFixed(0) + "px"); b.style.setProperty("--by", (Math.sin(a) * r).toFixed(0) + "px");
       document.body.appendChild(b); setTimeout(() => b.remove(), 750);
     }
-    if (window.callSnowman && !e.target.closest("a,button,summary,label,dialog,.card,.faq-list,.oform,.fuggler,.theme-tip,header,footer")) window.callSnowman(e.clientX);
+    if (window.callSnowman && !e.target.closest("a,button,summary,label,dialog,.card,.faq-list,.oform,.fgfly,.theme-tip,header,footer")) window.callSnowman(e.clientX);
   });
 
   // Цель: переход на сайт партнера

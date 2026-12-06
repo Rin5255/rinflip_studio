@@ -349,8 +349,8 @@ footer{margin-top:60px}
 html.intro-on{overflow:hidden}
 html.no-intro .intro{display:none}
 .intro{position:fixed;inset:0;z-index:300;cursor:pointer}
-.i-bg{position:absolute;inset:0;background:rgba(8,12,23,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}
-:root:not([data-theme="dark"]) .i-bg{background:rgba(248,250,252,.55)}
+.i-bg{position:absolute;inset:0;background:rgba(8,12,23,.95);overflow:hidden}
+:root:not([data-theme="dark"]) .i-bg{background:rgba(248,250,252,.96)}
 .i-snowl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .i-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 20% 30%,rgba(56,189,248,.28),transparent 70%),radial-gradient(40% 50% at 85% 75%,rgba(99,102,241,.22),transparent 70%),radial-gradient(35% 45% at 70% 10%,rgba(125,211,252,.18),transparent 70%);}
 @keyframes bgmove{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.1)}}
@@ -371,8 +371,6 @@ html.lite .spark,html.lite .shoot,html.lite .trail,html.lite .burst{display:none
 html.lite .snow .flake:nth-child(2n){display:none}
 html.lite .garland .bulb{box-shadow:none}
 html.lite .mq-row{-webkit-mask-image:none;mask-image:none}
-html.lite .i-bg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,23,.82)}
-html.lite:not([data-theme="dark"]) .i-bg{background:rgba(248,250,252,.85)}
 html.lite .hero::before{display:none}
 /* Fuggler, который путешествует по сайту при прокрутке */
 .fgfly{position:fixed;left:0;top:0;z-index:17;width:var(--fgW);perspective:700px;pointer-events:none;will-change:transform;opacity:0;transition:opacity .35s}
@@ -1163,7 +1161,7 @@ renderFaq();
     const gx = g.left + g.width / 2, gy = g.top + g.height / 2;
     const cur = getComputedStyle(comp).transform;
     A(comp, [{ transform: cur === "none" ? T(cx0, cy0, S) : cur }, { transform: T(gx, gy, 1) }], { duration: dur, easing: "cubic-bezier(.7,0,.25,1)", fill: "both" });
-    A(bg, [{ opacity: 1, backdropFilter: "blur(12px)" }, { opacity: 0, backdropFilter: "blur(0px)" }], { duration: dur * .85, delay: dur * .2, fill: "both" });
+    A(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: dur * .85, delay: dur * .2, fill: "both" });
     A(snowL, [{ opacity: 1 }, { opacity: 0 }], { duration: dur * .8, delay: dur * .1, fill: "both" });
     A(flake, [{ opacity: 1 }, { opacity: .55 }], { duration: dur, fill: "both" });
     comp.classList.add("land");

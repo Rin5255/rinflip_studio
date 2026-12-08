@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -115,7 +115,7 @@ nav a:hover{color:var(--accent)}
 .logo-sm{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
 dialog{border:0;border-radius:20px;padding:0;width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 32px);box-shadow:0 24px 80px rgba(15,23,42,.35);color:var(--text);background:var(--card)}
 dialog::backdrop{background:rgba(15,23,42,.55)}
-dialog{overscroll-behavior:contain}
+dialog{margin:auto;overscroll-behavior:contain}
 html:has(dialog[open]){overflow:hidden}
 .dbody{padding:28px;position:relative}
 .dclose{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
@@ -126,6 +126,23 @@ html:has(dialog[open]){overflow:hidden}
 .dimgs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-bottom:18px}
 .dimgs a{max-width:100%}
 .dimgs .dimg{width:auto;max-width:100%;margin:0}
+.gal{margin:0 0 18px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#F6F9FF,#E4ECFF);color:#334155}
+.gal-stage{position:relative;height:clamp(230px,50vw,320px);perspective:1100px;touch-action:pan-y}
+.gal-s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;opacity:0;transform:rotateY(75deg) scale(.8);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease;pointer-events:none}
+.gal-s.l{transform:rotateY(-75deg) scale(.8)}
+.gal-s.on{opacity:1;transform:none}
+.gal-s img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.gal-s.on img{animation:galbob 5s ease-in-out infinite}
+@keyframes galbob{50%{transform:translateY(-7px)}}
+.gal-nav{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#0F172A;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.15);z-index:2}
+.gal-nav:hover{background:#fff}
+.gal-prev{left:10px}.gal-next{right:10px}
+.gal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 14px}
+.gal-cap{font-size:13px;font-weight:600}
+.gal-dots{display:flex;gap:8px}
+.gal-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#B9C7E6;cursor:pointer;transition:width .3s,background .3s}
+.gal-dot[aria-current="true"]{width:24px;border-radius:6px;background:#0F172A}
+@media (prefers-reduced-motion:reduce){.gal-s{transition:none}.gal-s.on img{animation:none}}
 .dsec{margin-top:18px}
 .dsec h4{font-size:15px;margin-bottom:8px}
 .dsec ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
@@ -743,12 +760,19 @@ const offers = [
     inn: "9703077050",
     eridText: "erid: 2SDnjezs4Pe",
     legal: "Реклама. ООО «ОЗОН Банк», ИНН 9703077050. erid: 2SDnjezs4Pe",
-    details: { image: "ozon-banner.jpg" }
+    details: { gallery: [
+      { src: "ozon-cards.webp",           cap: "Три дизайна на выбор" },
+      { src: "ozon-card-caviar.webp",     cap: "Дизайн «Икра»" },
+      { src: "ozon-card-birch.webp",      cap: "Дизайн «Берёза»" },
+      { src: "ozon-card-embroidery.webp", cap: "Дизайн «Вышивка»" },
+      { src: "ozon-phone.webp",           cap: "Ozon Карта МИР" }
+    ] }
   },
   {
     categories: ["cards"],
     badges: ["Дебетовая карта", "Пенсионерам"],
     name: "Т-Банк — Дебетовая карта Black МИР для пенсии",
+    logo: "tbank-logo.png",
     features: [
       "Бесплатное обслуживание при переводе пенсии (или при хранении от 50 000 ₽ на счетах)",
       "Кэшбэк до 15 % рублями в 4 любимых категориях и до 30 % по спецпредложениям",
@@ -767,6 +791,7 @@ const offers = [
     categories: ["cards"],
     badges: ["Дебетовая карта", "Кэшбэк"],
     name: "Альфа-Банк — Дебетовая Альфа-Карта МИР + Альфа-Смарт",
+    logo: "alfa-logo.png",
     features: [
       "Бесплатное обслуживание карты навсегда без дополнительных условий",
       "Максимальный кэшбэк до 7 000 ₽ в месяц в выбранных категориях и до 100 % на транспорт с подпиской Альфа-Смарт",
@@ -909,13 +934,63 @@ function filter(cat){
 }
 
 const dlg = document.getElementById("dlg");
+function galleryHTML(list){
+  return `<div class="gal" role="region" aria-roledescription="карусель" aria-label="Дизайны карты">
+    <div class="gal-stage">
+      ${list.map((g, i) => `<figure class="gal-s" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" decoding="async" draggable="false"${i ? ' loading="lazy"' : ""}></figure>`).join("")}
+      <button class="gal-nav gal-prev" type="button" data-g="prev" aria-label="Предыдущий слайд">‹</button>
+      <button class="gal-nav gal-next" type="button" data-g="next" aria-label="Следующий слайд">›</button>
+    </div>
+    <div class="gal-foot"><div class="gal-cap" aria-live="polite"></div>
+      <div class="gal-dots">${list.map((g, i) => `<button class="gal-dot" type="button" data-g="${i}" aria-label="Слайд ${i + 1}: ${esc(g.cap)}"></button>`).join("")}</div></div>
+  </div>`;
+}
+function initGallery(root){
+  if (!root) return;
+  const slides = [...root.querySelectorAll(".gal-s")], dots = [...root.querySelectorAll(".gal-dot")];
+  const cap = root.querySelector(".gal-cap"), stage = root.querySelector(".gal-stage");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer = null;
+  function show(n){
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((el, i) => {
+      el.classList.toggle("on", i === cur);
+      el.classList.toggle("l", i < cur);
+      el.setAttribute("aria-hidden", String(i !== cur));
+    });
+    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === cur)));
+    cap.textContent = slides[cur].dataset.cap;
+  }
+  function stop(){ clearInterval(timer); timer = null; }
+  function play(){ stop(); if (!reduce) timer = setInterval(() => show(cur + 1), 3400); }
+  root.addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    const g = b.dataset.g;
+    show(g === "next" ? cur + 1 : g === "prev" ? cur - 1 : +g);
+    play();
+  });
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", play);
+  root.addEventListener("focusin", stop);
+  let x0 = null;
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 !== null){
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    }
+    x0 = null; play();
+  });
+  dlg.addEventListener("close", stop, { once: true });
+  show(0); play();
+}
 const dlgBody = document.getElementById("dlgBody");
 function openOffer(i){
   const o = offers[i], d = o.details || {};
   goal("offer_open", o.name);
   dlgBody.innerHTML = `
     <button class="dclose" type="button" aria-label="Закрыть" data-close>×</button>
-    ${(() => { const im = d.images || (d.image ? [d.image] : []); const a = x => `<a href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><img class="dimg" src="${esc(x)}" alt="${esc(o.name)}" decoding="async"></a>`; return im.length > 1 ? `<div class="dimgs">${im.map(a).join("")}</div>` : im.map(a).join(""); })()}
+    ${d.gallery ? galleryHTML(d.gallery) : (() => { const im = d.images || (d.image ? [d.image] : []); const a = x => `<a href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><img class="dimg" src="${esc(x)}" alt="${esc(o.name)}" decoding="async"></a>`; return im.length > 1 ? `<div class="dimgs">${im.map(a).join("")}</div>` : im.map(a).join(""); })()}
     <div class="badges">${o.badges.map(b => `<span class="badge">${esc(b)}</span>`).join("")}</div>
     <h3 id="dlgTitle">${esc(o.name)}</h3>
     ${d.lead ? `<p class="lead">${esc(d.lead)}</p>` : ""}
@@ -929,6 +1004,7 @@ function openOffer(i){
     <p class="legal">${esc(o.legal || ("Реклама. " + o.advertiser + ", ИНН " + o.inn + ". " + o.eridText))}</p>`}</div>`;
   dlg.showModal();
   dlg.scrollTop = 0;
+  if (d.gallery) initGallery(dlgBody.querySelector(".gal"));
 }
 function startLead(i){
   goal("lead_start", offers[i].name);

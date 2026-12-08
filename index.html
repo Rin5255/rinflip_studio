@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -37,7 +37,7 @@ var INTRO_ONCE = false;   // true — показывать заставку од
   --hero-g1:rgba(186,230,253,.6); --hero-g2:rgba(186,230,253,.35);
   color-scheme:light;
   --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100' fill='none' stroke='%237DD3FC' stroke-width='1.6' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0 -40V40M0 -26L-8 -34M0 -26L8 -34M0 26L-8 34M0 26L8 34M0 -14L-6 -20M0 -14L6 -20M0 14L-6 20M0 14L6 20'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/svg%3E");
-  --fgW:clamp(84px,9vw,128px);
+  --fgW:clamp(56px,6vw,86px);
 }
 :root[data-theme="dark"]{
   --bg:#0A1020; --card:#111A2E; --accent:#BAE6FD; --accent-d:#7DD3FC; --accent-l:rgba(125,211,252,.16);
@@ -127,22 +127,26 @@ html:has(dialog[open]){overflow:hidden}
 .dimgs a{max-width:100%}
 .dimgs .dimg{width:auto;max-width:100%;margin:0}
 .gal{margin:0 0 18px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#F6F9FF,#E4ECFF);color:#334155}
-.gal-stage{position:relative;height:clamp(230px,50vw,320px);perspective:1100px;touch-action:pan-y}
+.gal-stage{position:relative;height:clamp(250px,52vw,340px);perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}
+.gal-stage.drag{cursor:grabbing}
 .gal-s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;opacity:0;transform:rotateY(75deg) scale(.8);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease;pointer-events:none}
 .gal-s.l{transform:rotateY(-75deg) scale(.8)}
 .gal-s.on{opacity:1;transform:none}
-.gal-s img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.gal-s.on img{animation:galbob 5s ease-in-out infinite}
-@keyframes galbob{50%{transform:translateY(-7px)}}
-.gal-nav{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#0F172A;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.15);z-index:2}
-.gal-nav:hover{background:#fff}
-.gal-prev{left:10px}.gal-next{right:10px}
+.gal-s{padding-bottom:7%}
+.gal-s img{display:block;height:80%;width:auto;max-width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 14px rgba(15,23,42,.22))}
+.gal-s::after{content:"";position:absolute;left:50%;bottom:6%;width:46%;height:18px;margin-left:-23%;border-radius:50%;background:radial-gradient(closest-side,rgba(15,23,42,.30),transparent);opacity:0}
+.gal-s.on img{animation:galfloat 4.8s ease-in-out infinite}
+.gal-s.on::after{opacity:1;animation:galshadow 4.8s ease-in-out infinite}
+@keyframes galfloat{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-14px) rotate(1.4deg)}}
+@keyframes galshadow{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(.7);opacity:.45}}
 .gal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 14px}
 .gal-cap{font-size:13px;font-weight:600}
 .gal-dots{display:flex;gap:8px}
-.gal-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#B9C7E6;cursor:pointer;transition:width .3s,background .3s}
+.gal-hint{font-size:12px;color:#64748B;margin:0 auto}
+.gal-dot{pointer-events:none;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#B9C7E6;cursor:pointer;transition:width .3s,background .3s}
 .gal-dot[aria-current="true"]{width:24px;border-radius:6px;background:#0F172A}
-@media (prefers-reduced-motion:reduce){.gal-s{transition:none}.gal-s.on img{animation:none}}
+@media (prefers-reduced-motion:reduce){.gal-s{transition:none}.gal-s.on img,.gal-s.on::after{animation:none}}
+@media(max-width:420px){.gal-hint{display:none}}
 .dsec{margin-top:18px}
 .dsec h4{font-size:15px;margin-bottom:8px}
 .dsec ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
@@ -206,6 +210,63 @@ html:has(dialog[open]){overflow:hidden}
 .step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;margin-bottom:14px}
 .step h3{font-size:18px;margin-bottom:6px}
 .step p{color:var(--muted);font-size:15px}
+
+/* Переключатель этапов */
+.flow{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;gap:20px}
+.flow-stage{position:relative;height:clamp(220px,36vw,300px);border-radius:16px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fs{position:absolute;inset:0;display:grid;place-items:center;padding:18px;opacity:0;transform:scale(.97) translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.fs.on{opacity:1;transform:none}
+.m-cards{display:flex;gap:12px;width:min(520px,100%);align-items:stretch}
+.m-card{position:relative;flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 12px;display:grid;gap:9px;align-content:start;min-height:130px;transition:transform .4s,border-color .4s}
+.m-card i{width:30px;height:30px;border-radius:9px;background:var(--accent-l)}
+.m-card u{display:block;height:8px;border-radius:99px;background:var(--line2)}
+.m-card u.s{width:60%;background:var(--line)}
+.m-card em{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center;font-style:normal;transform:scale(0)}
+.fs.on .m-card.sel{border-color:var(--accent);transform:translateY(-6px);transition-delay:.5s}
+.fs.on .m-card.sel em{transform:scale(1);transition:transform .35s cubic-bezier(.2,1.6,.4,1) .9s}
+.m-form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.m-row{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.m-row b{display:block;height:30px;border-radius:8px;border:1px solid var(--line2);background:linear-gradient(var(--accent-l),var(--accent-l)) 0 0/0% 100% no-repeat}
+.fs.on .m-row b{animation:mfill .8s ease forwards}
+.fs.on .m-row:nth-child(1) b{animation-delay:.3s}.fs.on .m-row:nth-child(2) b{animation-delay:.9s}.fs.on .m-row:nth-child(3) b{animation-delay:1.5s}
+@keyframes mfill{to{background-size:var(--w) 100%}}
+.m-btn{margin-top:2px;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:10px;padding:10px;font:600 13px Inter,sans-serif;opacity:.45;transition:opacity .4s 2.2s}
+.fs.on .m-btn{opacity:1}
+.m-bank{width:min(360px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.m-ttl{font-weight:700;font-size:15px}
+.m-it{display:flex;align-items:center;gap:10px;font-size:14px;opacity:.25;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.m-it em{flex:none;width:22px;height:22px;border-radius:50%;background:var(--okbg);color:var(--ok);font:700 12px/22px Inter,sans-serif;text-align:center;font-style:normal}
+.m-it.wait em{background:var(--accent-l);color:var(--accent)}
+.fs.on .m-it{opacity:1;transform:none}
+.fs.on .m-it:nth-child(2){transition-delay:.3s}.fs.on .m-it:nth-child(3){transition-delay:.9s}.fs.on .m-it:nth-child(4){transition-delay:1.5s}
+.m-chat{width:min(380px,100%);display:grid;gap:10px}
+.m-msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.m-msg.me{justify-self:end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
+.m-msg.you{justify-self:start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.fs.on .m-msg{opacity:1;transform:none}
+.fs.on .m-msg:nth-child(2){transition-delay:.5s}.fs.on .m-msg:nth-child(3){transition-delay:1.2s}
+.flow-ctrl{display:flex;align-items:flex-start;gap:14px}
+.flow-play{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.flow-play:hover{border-color:var(--accent)}
+.flow-play svg{width:22px;height:22px;fill:currentColor}
+.flow-play .ic-play{display:none}
+.flow-play.paused .ic-play{display:block}.flow-play.paused .ic-pause{display:none}
+.flow-track-wrap{flex:1;min-width:0}
+.flow-track{position:relative;height:3px;margin-top:20px;background:var(--line2);border-radius:99px}
+.flow-fill{position:absolute;left:0;top:0;bottom:0;width:12.5%;background:var(--accent);border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.flow-dot{position:absolute;top:50%;left:12.5%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-l);transition:left .6s cubic-bezier(.4,0,.2,1)}
+.flow-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.flow-tab{border:0;background:none;color:var(--muted);font:500 14px/1.2 Inter,sans-serif;padding:8px 2px;cursor:pointer;text-align:center}
+.flow-tab:hover{color:var(--text)}
+.flow-tab[aria-selected="true"]{color:var(--text);font-weight:700}
+.flow-meta{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:13px}
+.flow-num{font-weight:700;color:var(--accent)}
+.flow-info h3{margin:6px 0;font-size:22px;letter-spacing:-.01em}
+.flow-info p{color:var(--muted);font-size:16px;max-width:620px}
+.flow-link{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--text);padding-bottom:2px}
+.flow-link:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:520px){.flow{padding:14px}.m-cards{gap:8px}.flow-tab{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.fs,.fs *,.flow-fill,.flow-dot{transition:none!important;animation:none!important}.fs.on .m-row b{background-size:var(--w) 100%}.fs .m-it,.fs .m-msg{opacity:1;transform:none}.fs.on .m-card.sel em{transform:scale(1)}}
 
 /* Footer */
 footer{background:var(--foot-bg);color:#CBD5E1;padding:40px 0;font-size:14px}
@@ -387,8 +448,6 @@ html.no-intro .intro{display:none}
 .i-comp.land::before{opacity:0}
 .i-flake{position:absolute;inset:0;will-change:transform}
 .i-fb{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-.intro-skip{position:absolute;z-index:6;right:18px;top:18px;padding:10px 16px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
-.intro-skip:hover{background:rgba(255,255,255,.22)}
 html.intro-on .snow,html.intro-on .snowman,html.intro-on .snow-btn{display:none}
 html.intro-on :is(.garland .bulb,.spark,.shoot,.mq-track,.hero h1 span,.hero p){animation-play-state:paused}
 /* Облегченный режим: включается сам, если устройство тянет мало кадров */
@@ -418,20 +477,6 @@ html.intro-on .pf-fg{opacity:0}
 @media(max-width:640px){.sm-btn{left:60px;bottom:12px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.intro,.snow,.sm-btn,.spark,.shoot,.snowman,.trail,.burst{display:none}.js .rv{opacity:1;transform:none}}
 </style>
-<script>try{if(localStorage.getItem("cookie_consent")==="no")window["disableYaCounter114885905"]=true}catch(e){}</script>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114885905', 'ym');
-
-    ym(114885905, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114885905" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-label="Заставка">
@@ -442,7 +487,6 @@ html.intro-on .pf-fg{opacity:0}
       <img class="i-fb" src="flake.webp" alt="" draggable="false">
     </div>
   </div>
-  <button class="intro-skip" id="introSkip" type="button">Пропустить →</button>
 </div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="cookie" id="cookie" role="dialog" aria-label="Уведомление о cookie">
@@ -528,10 +572,57 @@ html.intro-on .pf-fg{opacity:0}
   <section class="section" id="how" style="padding-top:0">
     <div class="wrap">
       <h2>Как это работает</h2>
-      <div class="steps">
-        <div class="step"><b>1</b><h3>Выбираете сервис</h3><p>Смотрите предложения, сравниваете условия и выбираете подходящий банк или платежную систему.</p></div>
-        <div class="step"><b>2</b><h3>Оставляете заявку</h3><p>Нажимаете «Оформить онлайн» и заполняете заявку на официальном сайте банка.</p></div>
-        <div class="step"><b>3</b><h3>Получаете помощь</h3><p>Мы подскажем, как подключить оплату и настроить ее на вашем сайте.</p></div>
+      <div class="flow" id="flow">
+        <div class="flow-stage" aria-hidden="true">
+          <div class="fs on" data-s="0">
+            <div class="m-cards">
+              <div class="m-card"><i></i><u></u><u class="s"></u></div>
+              <div class="m-card sel"><em>✓</em><i></i><u></u><u class="s"></u></div>
+              <div class="m-card"><i></i><u></u><u class="s"></u></div>
+            </div>
+          </div>
+          <div class="fs" data-s="1">
+            <div class="m-form">
+              <div class="m-row"><span>Имя</span><b style="--w:62%"></b></div>
+              <div class="m-row"><span>Телефон</span><b style="--w:78%"></b></div>
+              <div class="m-row"><span>Задача</span><b style="--w:90%"></b></div>
+              <div class="m-btn">Отправить заявку</div>
+            </div>
+          </div>
+          <div class="fs" data-s="2">
+            <div class="m-bank">
+              <div class="m-ttl">Заявка у банка</div>
+              <div class="m-it"><em>✓</em>Данные получены</div>
+              <div class="m-it"><em>✓</em>Заявка на рассмотрении</div>
+              <div class="m-it wait"><em>…</em>Банк свяжется с вами</div>
+            </div>
+          </div>
+          <div class="fs" data-s="3">
+            <div class="m-chat">
+              <div class="m-msg me">Как подключить оплату на сайте?</div>
+              <div class="m-msg you">Подскажем по шагам и поможем настроить.</div>
+              <div class="m-msg me">Спасибо!</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-ctrl">
+          <button class="flow-play" id="flowPlay" type="button" aria-label="Остановить автопереключение"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-pause"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></g><path class="ic-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="flow-track-wrap">
+            <div class="flow-track" aria-hidden="true"><div class="flow-fill" id="flowFill"></div><div class="flow-dot" id="flowDot"></div></div>
+            <div class="flow-tabs" role="tablist" aria-label="Этапы работы">
+              <button class="flow-tab" role="tab" type="button" aria-selected="true">Выбор</button>
+              <button class="flow-tab" role="tab" type="button" aria-selected="false">Заявка</button>
+              <button class="flow-tab" role="tab" type="button" aria-selected="false">Банк</button>
+              <button class="flow-tab" role="tab" type="button" aria-selected="false">Помощь</button>
+            </div>
+          </div>
+        </div>
+        <div class="flow-info" aria-live="polite">
+          <div class="flow-meta"><span class="flow-num" id="flowNum">01</span><span class="flow-tag" id="flowTag">Шаг 1 из 4</span></div>
+          <h3 id="flowTitle">Выбираете сервис</h3>
+          <p id="flowText">Смотрите предложения, сравниваете условия и выбираете подходящий банк или платежную систему.</p>
+          <a class="flow-link" id="flowLink" href="#offers">Смотреть предложения <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -785,7 +876,7 @@ const offers = [
     inn: "7710140679",
     eridText: "erid: 2SDnjcYRpbn",
     legal: "Реклама. Рекламодатель: АО \"ТБАНК\", ИНН 7710140679. erid: 2SDnjcYRpbn",
-    details: { images: ["tinkoff.gif", "tinkoff1.png"] }
+    details: { images: ["tinkoff.gif"] }
   },
   {
     categories: ["cards"],
@@ -804,7 +895,7 @@ const offers = [
     inn: "7728168971",
     eridText: "erid: 2SDnje2HATp",
     legal: "Реклама. АО «Альфа-Банк», ИНН 7728168971. erid: 2SDnje2HATp",
-    details: { images: ["alfa.png", "alfa_banner.png"] }
+    details: { images: ["alfa.png"] }
   },
   {
     categories: ["insurance"],
@@ -935,14 +1026,13 @@ function filter(cat){
 
 const dlg = document.getElementById("dlg");
 function galleryHTML(list){
-  return `<div class="gal" role="region" aria-roledescription="карусель" aria-label="Дизайны карты">
+  return `<div class="gal" role="region" aria-roledescription="карусель" aria-label="Дизайны карты. Листайте свайпом влево и вправо">
     <div class="gal-stage">
       ${list.map((g, i) => `<figure class="gal-s" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" decoding="async" draggable="false"${i ? ' loading="lazy"' : ""}></figure>`).join("")}
-      <button class="gal-nav gal-prev" type="button" data-g="prev" aria-label="Предыдущий слайд">‹</button>
-      <button class="gal-nav gal-next" type="button" data-g="next" aria-label="Следующий слайд">›</button>
     </div>
     <div class="gal-foot"><div class="gal-cap" aria-live="polite"></div>
-      <div class="gal-dots">${list.map((g, i) => `<button class="gal-dot" type="button" data-g="${i}" aria-label="Слайд ${i + 1}: ${esc(g.cap)}"></button>`).join("")}</div></div>
+      <div class="gal-hint" aria-hidden="true">↔ листайте свайпом</div>
+      <div class="gal-dots" aria-hidden="true">${list.map((g, i) => `<button class="gal-dot" type="button" data-g="${i}" aria-label="Слайд ${i + 1}: ${esc(g.cap)}"></button>`).join("")}</div></div>
   </div>`;
 }
 function initGallery(root){
@@ -972,15 +1062,42 @@ function initGallery(root){
   root.addEventListener("mouseenter", stop);
   root.addEventListener("mouseleave", play);
   root.addEventListener("focusin", stop);
-  let x0 = null;
-  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
-  stage.addEventListener("touchend", e => {
-    if (x0 !== null){
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
-    }
-    x0 = null; play();
+  // свайп пальцем и перетаскивание мышью: карточка следует за движением, при отпускании листается или возвращается
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let sx = null, dx = 0, dragging = false, pid = null, t0 = 0;
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    sx = e.clientX; dx = 0; dragging = false; pid = e.pointerId; t0 = performance.now(); stop();
   });
+  stage.addEventListener("pointermove", e => {
+    if (sx === null || e.pointerId !== pid) return;
+    dx = e.clientX - sx;
+    if (!dragging && Math.abs(dx) > 6){
+      dragging = true; stage.classList.add("drag");
+      try { stage.setPointerCapture(pid); } catch (_) {}
+      slides[cur].style.transition = "none";
+    }
+    if (dragging){
+      const w = stage.clientWidth || 300, k = Math.min(Math.abs(dx) / w, .9), el = slides[cur];
+      el.style.transform = `translateX(${dx}px) rotateY(${clamp(dx / w * 55, -55, 55)}deg) scale(${1 - k * .25})`;
+      el.style.opacity = String(1 - k * .6);
+    }
+  });
+  function endDrag(e){
+    if (sx === null || (e && e.pointerId !== pid)) return;
+    const moved = dragging, v = dx / Math.max(1, performance.now() - t0), el = slides[cur];
+    sx = null; dragging = false;
+    if (moved){
+      el.style.transition = ""; el.style.transform = ""; el.style.opacity = "";
+      stage.classList.remove("drag");
+      try { stage.releasePointerCapture(pid); } catch (_) {}
+      if (Math.abs(dx) > 50 || Math.abs(v) > .45) show(cur + (dx < 0 ? 1 : -1));
+    }
+    dx = 0; play();
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("dragstart", e => e.preventDefault());
   dlg.addEventListener("close", stop, { once: true });
   show(0); play();
 }
@@ -1311,7 +1428,6 @@ renderFaq();
     bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * .85, delay: dur * .2, fill: "both" });
     snowL.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * .8, delay: dur * .1, fill: "both" });
     comp.classList.add("land");
-    document.getElementById("introSkip").style.display = "none";
     later(finish, dur + 40);
   }
   function finish(){
@@ -1543,7 +1659,7 @@ renderFaq();
   }
   hero.insertAdjacentHTML("beforeend", h);
 
-  const targets = document.querySelectorAll(".section h2, .soon-title, .faq-side, .faq-list details, .steps .step, #soonGrid .card, .promo, .oform");
+  const targets = document.querySelectorAll(".section h2, .soon-title, .faq-side, .faq-list details, .flow, #soonGrid .card, .promo, .oform");
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); }
   }), { threshold: .12, rootMargin: "0px 0px -6% 0px" }) : null;
@@ -1552,6 +1668,48 @@ renderFaq();
     el.style.setProperty("--d", ((i % 4) * .08) + "s");
     if (io) io.observe(el); else el.classList.add("vis");
   });
+})();
+
+// Переключатель этапов «Как это работает»
+(function(){
+  const root = document.getElementById("flow"); if (!root) return;
+  const stages = [
+    { tag: "Шаг 1 из 4", title: "Выбираете сервис", text: "Смотрите предложения, сравниваете условия и выбираете подходящий банк или платежную систему.", link: "#offers", label: "Смотреть предложения" },
+    { tag: "Шаг 2 из 4", title: "Оставляете заявку", text: "Нажимаете «Оформить онлайн» и заполняете заявку на официальном сайте банка.", link: "#offers", label: "Выбрать оффер" },
+    { tag: "Шаг 3 из 4", title: "Банк рассматривает заявку", text: "Решение принимает банк. Он связывается с вами по указанным контактам и сообщает о дальнейших шагах.", link: "#faq", label: "Частые вопросы" },
+    { tag: "Шаг 4 из 4", title: "Получаете помощь", text: "Мы подскажем, как подключить оплату и настроить ее на вашем сайте.", link: "#order", label: "Задать вопрос" }
+  ];
+  const tabs = [...root.querySelectorAll(".flow-tab")], panes = [...root.querySelectorAll(".fs")];
+  const fill = document.getElementById("flowFill"), dot = document.getElementById("flowDot"), playBtn = document.getElementById("flowPlay");
+  const num = document.getElementById("flowNum"), tag = document.getElementById("flowTag"), title = document.getElementById("flowTitle"), text = document.getElementById("flowText"), link = document.getElementById("flowLink");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, playing = !reduce, visible = false, timer = null;
+  function show(n){
+    cur = (n + stages.length) % stages.length;
+    const st = stages[cur], pos = ((cur + .5) / stages.length * 100) + "%";
+    fill.style.width = pos; dot.style.left = pos;
+    tabs.forEach((t, i) => { t.setAttribute("aria-selected", String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
+    panes.forEach((p, i) => p.classList.toggle("on", i === cur));
+    num.textContent = "0" + (cur + 1); tag.textContent = st.tag; title.textContent = st.title; text.textContent = st.text;
+    link.href = st.link; link.innerHTML = st.label + ' <span aria-hidden="true">→</span>';
+  }
+  function stop(){ clearInterval(timer); timer = null; }
+  function run(){ stop(); if (playing && visible) timer = setInterval(() => show(cur + 1), 5000); }
+  function setPlaying(v){
+    playing = v; playBtn.classList.toggle("paused", !v);
+    playBtn.setAttribute("aria-label", v ? "Остановить автопереключение" : "Включить автопереключение");
+    run();
+  }
+  tabs.forEach((t, i) => t.addEventListener("click", () => { show(i); run(); }));
+  root.querySelector(".flow-tabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault(); show(cur + (e.key === "ArrowRight" ? 1 : -1)); tabs[cur].focus(); run();
+  });
+  playBtn.addEventListener("click", () => setPlaying(!playing));
+  playBtn.classList.toggle("paused", !playing);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }, { threshold: .3 }).observe(root);
+  else { visible = true; run(); }
+  show(0);
 })();
 // Переключатель темы (светлая / темная)
 document.getElementById("themeBtn").addEventListener("click", () => {

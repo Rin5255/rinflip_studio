@@ -20,6 +20,8 @@ var INTRO_ONCE = false;   // true — показывать заставку од
 <title>RinFlip Studio — Сервисы для бизнеса</title>
 <meta name="description" content="Подбор банковских и платежных решений для бизнеса: РКО, регистрация ИП, интернет-эквайринг.">
 <meta name="theme-color" content="#0A1020">
+<link rel="preload" as="image" href="logo-r.png" fetchpriority="high">
+<link rel="preload" as="image" href="flake.webp">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -502,7 +504,7 @@ html,body{transition:background-color .35s,color .35s}
 .shoot{position:absolute;top:14%;left:48%;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#7DD3FC,#fff);opacity:0;transform:rotate(25deg);animation:shoot 9s ease-in infinite;pointer-events:none}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(25deg)}3%{opacity:1}12%{opacity:0;transform:translate(340px,160px) rotate(25deg)}100%{opacity:0;transform:translate(340px,160px) rotate(25deg)}}
 /* Снеговик */
-.snowman{position:fixed;left:0;bottom:6px;z-index:16;width:56px;height:84px;margin-left:-28px;pointer-events:none;will-change:transform}
+.snowman{position:fixed;left:0;bottom:6px;z-index:16;width:56px;height:84px;margin-left:-28px;pointer-events:none}
 .snowman .flip{width:100%;height:100%}
 .snowman svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
 .snowman.walk svg{animation:sm-bob .32s ease-in-out infinite alternate}
@@ -685,7 +687,7 @@ html.intro-on .pf-fg{opacity:0}
 <header>
   <div class="wrap hbar">
     <a class="logo" href="#top" aria-label="RinFlip Studio — Сервисы для бизнеса">
-      <img class="logo-mark" src="logo-r.png" alt="" width="40" height="40"><span>RinFlip Studio<small>Сервисы для бизнеса</small></span>
+      <img class="logo-mark" src="logo-r.png" alt="" width="40" height="40" fetchpriority="high" decoding="async"><span>RinFlip Studio<small>Сервисы для бизнеса</small></span>
     </a>
     <nav aria-label="Разделы">
       <a href="#quiz">Подбор</a>
@@ -1399,7 +1401,7 @@ const dlg = document.getElementById("dlg");
 function galleryHTML(list, note){
   return `<div class="gal" role="region" aria-roledescription="карусель" aria-label="Дизайны карты. Листайте свайпом влево и вправо">
     <div class="gal-stage">
-      ${list.map((g, i) => `<figure class="gal-s" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" decoding="async" draggable="false"${i ? ' loading="lazy"' : ""}></figure>`).join("")}
+      ${list.map((g, i) => `<figure class="gal-s" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" decoding="async" draggable="false"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></figure>`).join("")}
     </div>
     <div class="gal-foot"><div class="gal-cap" aria-live="polite"></div>
       <div class="gal-hint" aria-hidden="true">↔ листайте свайпом</div>

@@ -455,7 +455,7 @@ footer a:hover{text-decoration:underline}
 .bulb::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#94A3B8;border-radius:1px}
 @keyframes tw{0%,100%{opacity:.4}50%{opacity:1}}
 .snow{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-12px;border-radius:50%;background:var(--c);opacity:.85;box-shadow:0 0 6px rgba(125,211,252,.7);animation:fall linear infinite;will-change:transform}
+.flake{position:absolute;top:-12px;border-radius:50%;background:var(--c);opacity:.85;box-shadow:0 0 6px rgba(125,211,252,.7);animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),108vh,0)}}
 body.no-snow .snow{display:none}
 .snow-btn{position:fixed;left:16px;bottom:16px;z-index:25;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);box-shadow:var(--shadow);cursor:pointer;font-size:20px;line-height:1;color:#38BDF8;transition:transform .2s}
@@ -1555,7 +1555,7 @@ function openOffer(i, fromCat){
   dlgBody.innerHTML = `
     <button class="dclose" type="button" aria-label="Закрыть" data-close>×</button>
     ${fc ? `<button class="dback" type="button" data-back="${esc(fc.id)}">← ${esc(fc.label)}</button>` : ""}
-    ${d.gallery ? galleryHTML(d.gallery, d.galleryNote) : (() => { const im = d.images || (d.image ? [d.image] : []); const a = x => `<a href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><img class="dimg" src="${esc(x)}" alt="${esc(o.name)}" decoding="async"></a>`; return im.length > 1 ? `<div class="dimgs">${im.map(a).join("")}</div>` : im.map(a).join(""); })()}
+    ${d.gallery ? galleryHTML(d.gallery, d.galleryNote) : (() => { const im = d.images || (d.image ? [d.image] : []); const a = x => `<a href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><img class="dimg" src="${esc(x)}" alt="${esc(o.name)}" loading="lazy" decoding="async" fetchpriority="low"></a>`; return im.length > 1 ? `<div class="dimgs">${im.map(a).join("")}</div>` : im.map(a).join(""); })()}
     <div class="badges">${o.badges.map(b => `<span class="badge">${esc(b)}</span>`).join("")}</div>
     <h3 id="dlgTitle">${esc(o.name)}</h3>
     ${d.lead ? `<p class="lead">${esc(d.lead)}</p>` : ""}
@@ -1801,7 +1801,7 @@ renderFaq();
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawGarland, 200); });
 
   const snow = document.getElementById("snow");
-  const count = window.innerWidth < 640 ? 18 : 34;
+  const count = window.innerWidth < 640 ? 12 : 22;
   let f = "";
   for (let i = 0; i < count; i++){
     const size = 3 + Math.random() * 6, dx = (Math.random() * 120 - 60).toFixed(0) + "px";

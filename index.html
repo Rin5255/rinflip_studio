@@ -1712,7 +1712,9 @@ orderForm.addEventListener("submit", async e => {
         from_name: "RinFlip Studio",
         name: data.name,
         contact: data.contact,
-        message: data.task || "Без описания"
+        message: data.task || "Без описания",
+        consent: "yes",
+        botcheck: document.getElementById("fHp").value
       })
     };
     if (controller) requestOptions.signal = controller.signal;
@@ -2413,58 +2415,28 @@ filter("all");
 // Примеры работ: демо-концепты сайтов, рисуются на странице
 const WIMG = {
   "zerno": {
-    "hero": "assets/works/obzharka-coffee-hero.webp",
-    "items": [
-      "assets/works/obzharka-latte-art.webp",
-      "assets/works/obzharka-croissant.webp",
-      "assets/works/obzharka-berry-dessert.webp",
-      "assets/works/obzharka-coffee-beans.webp"
-    ]
+    "hero": "zerno-hero.webp",
+    "items": ["zerno-item-1.webp", "zerno-item-2.webp", "zerno-item-3.webp", "zerno-item-4.webp"]
   },
   "flora": {
-    "hero": "assets/works/flora-bouquet-hero.webp",
-    "items": [
-      "assets/works/flora-pink-rose.webp",
-      "assets/works/flora-tulips.webp",
-      "assets/works/flora-layered-blossom.webp",
-      "assets/works/flora-decorative-flower.webp"
-    ]
+    "hero": "flora-hero.webp",
+    "items": ["flora-item-1.webp", "flora-item-2.webp", "flora-item-3.webp", "flora-item-4.webp"]
   },
   "nord": {
-    "hero": "assets/works/nord-barber-tools-hero.webp",
-    "items": [
-      "assets/works/nord-barber-scissors.webp",
-      "assets/works/nord-straight-razor.webp",
-      "assets/works/nord-barber-comb.webp",
-      "assets/works/nord-beard-wax.webp"
-    ]
+    "hero": "nord-hero.webp",
+    "items": ["nord-item-1.webp", "nord-item-2.webp", "nord-item-3.webp", "nord-item-4.webp"]
   },
   "asana": {
-    "hero": "assets/works/asana-wellness-hero.webp",
-    "items": [
-      "assets/works/asana-lotus-flower.webp",
-      "assets/works/asana-yoga-disc.webp",
-      "assets/works/asana-stone-stack.webp",
-      "assets/works/asana-candle.webp"
-    ]
+    "hero": "asana-hero.webp",
+    "items": ["asana-item-1.webp", "asana-item-2.webp", "asana-item-3.webp", "asana-item-4.webp"]
   },
   "aqua": {
-    "hero": "assets/works/aqualine-wash-hero.webp",
-    "items": [
-      "assets/works/aqualine-water-drops.webp",
-      "assets/works/aqualine-soap-bubbles.webp",
-      "assets/works/aqualine-cleaning-sponge.webp",
-      "assets/works/aqualine-water-glow.webp"
-    ]
+    "hero": "aqua-hero.webp",
+    "items": ["aqua-item-1.webp", "aqua-item-2.webp", "aqua-item-3.webp", "aqua-item-4.webp"]
   },
   "lingva": {
-    "hero": "assets/works/lingva-school-hero.webp",
-    "items": [
-      "assets/works/lingva-speaking-bubbles.webp",
-      "assets/works/lingva-learning-kit.webp",
-      "assets/works/lingva-graduation-cap.webp",
-      "assets/works/lingva-headphones.webp"
-    ]
+    "hero": "lingva-hero.webp",
+    "items": ["lingva-item-1.webp", "lingva-item-2.webp", "lingva-item-3.webp", "lingva-item-4.webp"]
   }
 };
 const works = [

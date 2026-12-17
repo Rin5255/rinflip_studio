@@ -793,3 +793,20 @@ nav a:hover::after,nav a:focus-visible::after{right:0}
 @media(prefers-reduced-motion:reduce){
   .hero-service{transition:none}
 }
+
+
+/* Multi-page navigation on the homepage */
+.home-mobile-nav{display:none;position:relative;flex:none}
+.home-mobile-nav summary{list-style:none;width:40px;height:40px;display:grid;align-content:center;justify-items:center;gap:4px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer}
+.home-mobile-nav summary::-webkit-details-marker{display:none}
+.home-mobile-nav summary span{width:17px;height:2px;border-radius:2px;background:var(--text)}
+.home-mobile-nav nav{position:absolute;right:0;top:48px;z-index:30;display:grid;gap:3px;width:230px;margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.home-mobile-nav nav a{padding:11px 12px;border-radius:9px;color:var(--text);font-size:14px}
+.home-mobile-nav nav a:hover{background:var(--accent-l)}
+@media(max-width:960px){
+  .home-mobile-nav{display:block}
+  .hbar .btn.sm{display:none}
+}
+@media(max-width:640px){
+  .home-mobile-nav{margin-left:0}
+}

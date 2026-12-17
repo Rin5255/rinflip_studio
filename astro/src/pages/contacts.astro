@@ -1,0 +1,84 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const title = 'Контакты и заявка — RinFlip Studio';
+const description = 'Свяжитесь с RinFlip Studio в Telegram или по электронной почте либо отправьте заявку с сайта.';
+---
+<SiteLayout title={title} description={description}>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">На связи</span>
+    <h1>Обсудим вашу задачу</h1>
+    <p class="lead">Оставьте контакт и коротко опишите, что нужно. Также можно написать нам напрямую в Telegram или на почту.</p>
+  </div></section>
+  <section class="page-section"><div class="container contact-grid">
+    <div class="contact-links">
+      <a class="contact-link" href="https://t.me/flyzes_hg" target="_blank" rel="noopener"><strong>Telegram</strong><small>@flyzes_hg</small></a>
+      <a class="contact-link" href="mailto:rinflip_studio@mail.ru"><strong>Электронная почта</strong><small>rinflip_studio@mail.ru</small></a>
+    </div>
+    <div class="contact-card">
+      <h2>Оставить заявку</h2>
+      <form class="contact-form" id="contact-form">
+        <label>Имя<input name="name" autocomplete="name" maxlength="100" required placeholder="Как к вам обращаться" /></label>
+        <label>Телефон или Telegram<input name="contact" autocomplete="tel" maxlength="100" required placeholder="+7 900 000-00-00 или @username" /></label>
+        <label class="full">Что нужно<textarea name="message" id="contact-topic" rows="4" maxlength="1000" placeholder="Коротко опишите задачу"></textarea></label>
+        <label class="honeypot" aria-hidden="true">Не заполняйте<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+        <label class="full consent"><input type="checkbox" name="consent" value="yes" required /><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+        <div class="full"><button class="button" type="submit">Отправить заявку</button><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </div></section>
+</SiteLayout>
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const topic = new URLSearchParams(location.search).get('topic');
+    const textarea = document.getElementById('contact-topic');
+    if (topic && textarea && !textarea.value) textarea.value = topic.slice(0, 1000);
+    const status = document.getElementById('contact-status');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.botcheck) return;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Отправляем…';
+      status.textContent = '';
+      status.removeAttribute('data-state');
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '4f6eaf3a-407c-451c-8f2c-699de6478cec',
+            subject: 'Заявка с сайта RinFlip Studio',
+            from_name: 'RinFlip Studio',
+            name: String(data.name || '').trim(),
+            contact: String(data.contact || '').trim(),
+            message: String(data.message || '').trim() || 'Без описания',
+            consent: data.consent === 'yes' ? 'yes' : 'no',
+            botcheck: ''
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось отправить заявку');
+        form.reset();
+        status.dataset.state = 'ok';
+        status.textContent = 'Заявка отправлена! Мы скоро свяжемся с вами.';
+      } catch (_) {
+        const body = 'Имя: ' + encodeURIComponent(String(data.name || '').trim()) +
+          '%0AКонтакт: ' + encodeURIComponent(String(data.contact || '').trim()) +
+          '%0AЗадача: ' + encodeURIComponent(String(data.message || '').trim());
+        status.dataset.state = 'error';
+        status.textContent = 'Не удалось отправить автоматически. Можно написать нам по электронной почте: ';
+        const fallback = document.createElement('a');
+        fallback.href = 'mailto:rinflip_studio@mail.ru?subject=' + encodeURIComponent('Заявка на сайте RinFlip Studio') + '&body=' + body;
+        fallback.textContent = 'открыть письмо';
+        fallback.style.textDecoration = 'underline';
+        status.append(fallback);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Отправить заявку';
+      }
+    });
+  })();
+</script>

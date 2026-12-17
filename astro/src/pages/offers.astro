@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { offers, categories, soon } from '../data/site-data.js';
+const title = 'Предложения для бизнеса — RinFlip Studio';
+const description = 'Сравните предложения банков и партнеров: регистрация ИП, расчетный счет, карты, подписки и страхование.';
+const filters = categories.filter((category) => category.id !== 'all');
+---
+<SiteLayout title={title} description={description}>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">Каталог партнерских предложений</span>
+    <h1>Предложения для бизнеса</h1>
+    <p class="lead">Собрали предложения партнеров в одном каталоге. Сравните основные условия и откройте подробности перед переходом на сайт партнера.</p>
+    <div class="hero-actions"><a class="button" href="/contacts/?topic=Подбор предложения">Нужна помощь с выбором?</a><a class="button button-secondary" href="/">На главную</a></div>
+  </div></section>
+  <section class="page-section"><div class="container">
+    <div class="section-head"><div><h2>Партнерские предложения</h2><p>Фильтруйте карточки по категориям. Условия и юридическая информация сохранены из текущего каталога.</p></div></div>
+    <div class="filter-row" role="group" aria-label="Фильтр предложений">
+      <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Все предложения</button>
+      {filters.map((category) => <button class="filter-button" type="button" data-filter={category.id} aria-pressed="false">{category.label}</button>)}
+    </div>
+    <div class="offer-grid" id="offer-grid">
+      {offers.map((offer) => {
+        const image = offer.logo || offer.details?.image || offer.details?.images?.[0] || offer.details?.gallery?.[0]?.src;
+        const topic = offer.leadTopic || offer.name;
+        return <article class="offer-card" data-categories={offer.categories.join(' ')}>
+          <div class="offer-top">
+            {image && <img class="offer-logo" src={'/' + image} alt="" loading="lazy" decoding="async" />}
+            <div><div class="pill-row">{offer.badges.map((badge) => <span class="pill">{badge}</span>)}</div><h2>{offer.name}</h2></div>
+          </div>
+          <ul>{offer.features.map((feature) => <li>{feature}</li>)}</ul>
+          <p><strong>Подходит:</strong> {offer.audience}</p>
+          {offer.details?.lead && <p>{offer.details.lead}</p>}
+          {offer.details?.sections?.length > 0 && <details><summary>Подробные условия</summary>
+            {offer.details.sections.map((section) => <div><h4>{section.title}</h4><ul>{section.items.map((item) => <li>{item}</li>)}</ul></div>)}
+          </details>}
+          {offer.details?.gallery?.length > 0 && <details><summary>Посмотреть изображения и варианты</summary>
+            <div class="pill-row">{offer.details.gallery.map((item) => <a class="pill" href={'/' + item.src} target="_blank" rel="noopener">{item.cap}</a>)}</div>
+            {offer.details.galleryNote && <p>{offer.details.galleryNote}</p>}
+          </details>}
+          {offer.details?.images?.length > 0 && <div class="pill-row">{offer.details.images.map((imagePath) => <a class="pill" href={'/' + imagePath} target="_blank" rel="noopener">Открыть изображение</a>)}</div>}
+          {offer.promo && <button class="filter-button" type="button" data-copy-code={offer.promo}>Скопировать промокод</button>}
+          {offer.details?.note && <p class="legal-note">{offer.details.note}</p>}
+          <div class="offer-actions">
+            {offer.lead ? <a class="button" href={'/contacts/?topic=' + encodeURIComponent(topic)}>Оставить заявку</a> : <a class="button" href={offer.url} target="_blank" rel="nofollow sponsored noopener">Перейти к партнеру</a>}
+            {offer.url && offer.lead && <a class="button button-secondary" href={offer.url} target="_blank" rel="nofollow sponsored noopener">Сайт партнера</a>}
+          </div>
+          {offer.advertiser && <p class="legal-note">Реклама. {offer.advertiser}{offer.inn ? ' · ИНН ' + offer.inn : ''}{offer.eridText ? ' · ' + offer.eridText : ''}</p>}
+        </article>;
+      })}
+    </div>
+  </div></section>
+  <section class="page-section"><div class="container"><h2>Скоро в каталоге</h2>
+    <div class="card-grid">{soon.map((item) => <article class="content-card"><span class="pill">Скоро</span><h3>{item.name}</h3><p>{item.text}</p></article>)}</div>
+  </div></section>
+  <section class="page-section"><div class="container cta-band">
+    <div><h2>Не знаете, что выбрать?</h2><p>Расскажите о задаче — поможем сориентироваться по доступным вариантам.</p></div>
+    <a class="button" href="/contacts/?topic=Подбор предложения">Связаться с нами</a>
+  </div></section>
+</SiteLayout>
+<script is:inline>
+  const filterButtons = [...document.querySelectorAll('[data-filter]')];
+  const offerCards = [...document.querySelectorAll('#offer-grid [data-categories]')];
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    const selected = button.dataset.filter;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    offerCards.forEach((card) => {
+      const categories = (card.dataset.categories || '').split(' ');
+      card.hidden = selected !== 'all' && !categories.includes(selected);
+    });
+  }));
+</script>

@@ -1,12 +1,16 @@
 :root {
-  color-scheme: light; --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A;
-  --muted: #64748B; --line: #E2E8F0; --accent: #0EA5E9;
-  --accent-soft: #E0F2FE; --shadow: 0 8px 26px rgba(15, 23, 42, .07);
+  color-scheme: light;
+  --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A;
+  --muted: #64748B; --line: #E2E8F0; --accent: #0F172A;
+  --accent-soft: #E0F2FE; --button-text: #FFFFFF;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .03), 0 6px 18px rgba(15, 23, 42, .05);
 }
 :root[data-theme="dark"] {
-  color-scheme: dark; --bg: #0A1020; --card: #111A2E; --text: #E8EEF8;
-  --muted: #9AA9C2; --line: #22304D; --accent: #7DD3FC;
-  --accent-soft: rgba(56, 189, 248, .15); --shadow: 0 12px 32px rgba(3, 10, 25, .26);
+  color-scheme: dark;
+  --bg: #0A1020; --card: #111A2E; --text: #E8EEF8;
+  --muted: #9AA9C2; --line: #22304D; --accent: #BAE6FD;
+  --accent-soft: rgba(125, 211, 252, .16); --button-text: #0A1020;
+  --shadow: 0 1px 2px rgba(10, 16, 32, .4), 0 8px 24px rgba(10, 16, 32, .35);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -33,7 +37,7 @@ button, input, textarea { font: inherit; }
 .mobile-nav nav { position: absolute; right: 0; top: 48px; display: grid; gap: 0; width: 220px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
 .mobile-nav nav a { padding: 11px 12px; border-radius: 9px; color: var(--text); }
 .mobile-nav nav a:hover { background: var(--accent-soft); }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; gap: 8px; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--accent); color: #082033; font-weight: 750; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; gap: 8px; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--accent); color: var(--button-text); font-weight: 750; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
 .button:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(56, 189, 248, .2); }
 .button-secondary { background: var(--card); color: var(--text); border: 1px solid var(--line); }
 .button-small { min-height: 40px; padding: 10px 14px; font-size: 13px; }
@@ -137,3 +141,45 @@ h3 { line-height: 1.25; }
   .work-samples { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+
+/* Единый визуальный язык с главной страницей */
+.site-header {
+  min-height: 64px;
+  background: var(--glass, color-mix(in srgb, var(--bg) 90%, transparent));
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+.header-inner { min-height: 64px; gap: 20px; }
+.brand { font-weight: 700; }
+.brand small { font-size: 12px; }
+.main-nav { gap: 20px; font-size: 14px; font-weight: 500; }
+.main-nav a { transition: color .2s ease; }
+.main-nav a[aria-current="page"] { color: var(--text); font-weight: 700; }
+.theme-toggle { border-color: var(--line); background: var(--card); }
+.button { border-radius: 12px; box-shadow: none; }
+.button:hover { box-shadow: 0 8px 22px rgba(125, 211, 252, .16); }
+.button-secondary { color: var(--accent); }
+.page-hero {
+  background:
+    radial-gradient(560px 260px at 85% 4%, var(--hero-glow, rgba(186,230,253,.42)), transparent 70%),
+    radial-gradient(420px 260px at 5% 90%, rgba(125,211,252,.16), transparent 70%);
+}
+:root { --glass: rgba(248,250,252,.9); --hero-glow: rgba(186,230,253,.48); }
+:root[data-theme="dark"] { --glass: rgba(10,16,32,.88); --hero-glow: rgba(56,189,248,.20); }
+.content-card, .offer-card, .work-card, .contact-card,
+.step-card, .faq-item, .contact-link {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.offer-card { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.offer-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.offer-card details { color: var(--text); }
+.offer-card details ul { color: var(--muted); }
+.filter-button { transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.filter-button[aria-pressed="true"] { background: var(--accent); color: var(--button-text); }
+.pill { color: var(--text); }
+@media (max-width: 760px) {
+  .site-header { min-height: 64px; }
+  .header-inner { min-height: 64px; }
+}

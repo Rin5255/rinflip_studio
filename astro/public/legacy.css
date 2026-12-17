@@ -655,3 +655,170 @@ nav a:hover::after,nav a:focus-visible::after{right:0}
 @media(prefers-reduced-motion:reduce){
   nav a::after{transition:none}
 }
+
+
+/* Homepage hero v2: clear two-column composition, retaining the existing snowflake animation. */
+.hbar nav{
+  gap:clamp(10px,1.25vw,18px);
+  padding:7px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  box-shadow:0 5px 18px rgba(2,8,23,.045);
+}
+.hbar nav a{white-space:nowrap}
+.hero{
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  padding:76px 0 84px;
+  isolation:isolate;
+  background:
+    radial-gradient(600px 430px at 83% 43%,rgba(56,189,248,.18),transparent 72%),
+    radial-gradient(560px 360px at 4% 92%,rgba(99,102,241,.12),transparent 72%),
+    linear-gradient(115deg,color-mix(in srgb,var(--card) 48%,var(--bg)),var(--bg) 62%);
+}
+.hero::before{
+  inset:0;
+  background:
+    radial-gradient(closest-side at 83% 48%,rgba(125,211,252,.16),transparent 100%),
+    linear-gradient(90deg,transparent 58%,color-mix(in srgb,var(--accent-l) 22%,transparent));
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+.hero::after{display:none}
+.hero .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.hero-copy{position:relative;z-index:4;max-width:760px;padding:18px 0}
+.hero .ny-pill{
+  margin-bottom:24px;
+  padding:9px 16px;
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+  background:var(--card);
+  box-shadow:0 8px 26px rgba(2,8,23,.07),inset 0 1px 0 rgba(255,255,255,.55);
+  color:var(--text);
+  font-size:12px;
+  letter-spacing:.025em;
+}
+.hero h1{
+  max-width:730px;
+  margin-bottom:0;
+  font-size:clamp(42px,5.25vw,68px);
+  line-height:1.02;
+  letter-spacing:-.052em;
+}
+.hero h1 .hl{
+  color:var(--text);
+  background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 32%,transparent) 62%);
+}
+.hero p{
+  max-width:550px;
+  margin-top:24px;
+  font-size:clamp(17px,1.7vw,20px);
+  line-height:1.6;
+  color:var(--muted);
+}
+.hero .cta{margin-top:30px;gap:14px}
+.hero .cta .btn{
+  min-height:54px;
+  padding:17px 23px;
+  border-radius:14px;
+  box-shadow:0 12px 26px rgba(14,165,233,.16);
+}
+.hero .cta .btn.ghost{
+  background:var(--card);
+  box-shadow:inset 0 0 0 1.5px var(--line);
+}
+.hero .cta .btn.ghost:hover{border-color:var(--accent)}
+.hero-services{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  width:min(740px,100%);
+  margin-top:42px;
+}
+.hero-service{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  min-height:76px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  box-shadow:0 8px 24px rgba(2,8,23,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.hero-service:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  box-shadow:0 14px 28px rgba(2,8,23,.08);
+}
+.hero-service-num{
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:var(--accent-l);
+  color:var(--accent-d);
+  font-size:11px;
+  font-weight:800;
+}
+.hero-service-copy{display:grid;gap:3px;min-width:0}
+.hero-service-copy strong{font-size:12px;line-height:1.25;color:var(--text)}
+.hero-service-copy small{font-size:10px;line-height:1.3;color:var(--muted)}
+.perch{
+  top:50%;
+  bottom:auto;
+  right:max(22px,calc((100vw - 1160px)/2 + 12px));
+  width:clamp(300px,34vw,430px);
+  transform:translateY(-43%);
+  z-index:2;
+}
+.perch::before{
+  inset:-18%;
+  background:radial-gradient(closest-side,rgba(56,189,248,.28),rgba(56,189,248,.08) 48%,transparent 78%);
+}
+.perch::after{
+  content:"";
+  position:absolute;
+  inset:5%;
+  border:1px solid rgba(125,211,252,.24);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(125,211,252,.045),0 0 0 42px rgba(125,211,252,.025);
+  pointer-events:none;
+}
+@media(max-width:1100px){
+  .hbar nav{gap:9px;padding:6px 9px}
+  .hbar nav a{font-size:12px}
+  .hero-copy{max-width:66%}
+  .hero h1{font-size:clamp(40px,5vw,58px)}
+  .perch{right:1.5%;width:34vw}
+}
+@media(max-width:900px){
+  .hero{min-height:0;padding:62px 0 28px}
+  .hero-copy{max-width:100%;padding-bottom:175px}
+  .hero h1{max-width:760px;font-size:clamp(38px,7vw,58px)}
+  .hero-services{width:min(740px,100%);margin-top:32px}
+  .perch{top:auto;bottom:2px;right:5%;width:clamp(132px,22vw,190px);transform:none;opacity:.82}
+}
+@media(max-width:600px){
+  .hbar nav{display:none}
+  .hero{padding:48px 0 18px}
+  .hero .wrap{width:calc(100% - 32px);padding:0}
+  .hero-copy{padding-bottom:135px}
+  .hero .ny-pill{font-size:11px;margin-bottom:18px}
+  .hero h1{font-size:clamp(35px,10vw,47px);line-height:1.04}
+  .hero p{margin-top:18px;font-size:16px}
+  .hero .cta{margin-top:23px}
+  .hero .cta .btn{width:100%;min-height:50px}
+  .hero-services{grid-template-columns:1fr;gap:8px;margin-top:24px;max-width:420px}
+  .hero-service{min-height:58px;padding:9px 12px}
+  .hero-service-num{width:30px;height:30px;flex-basis:30px}
+  .perch{right:10px;bottom:0;width:122px;opacity:.7}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-service{transition:none}
+}

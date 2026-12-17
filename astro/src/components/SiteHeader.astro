@@ -1,6 +1,6 @@
 ---
-const currentPath = Astro.url.pathname.replace(/\\/$/, '') || '/';
-const isActive = (path) => currentPath === path.replace(/\\/$/, '') || (path !== '/' && currentPath.startsWith(path));
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (path) => currentPath === path.replace(/\/$/, '') || (path !== '/' && currentPath.startsWith(path));
 ---
 <header class="site-header">
   <div class="container header-inner">

@@ -1,0 +1,4 @@
+# The current GitHub Pages deployment remains the existing static homepage.
+# Keep Astro source files out of the legacy Jekyll output until the Astro build is reviewed.
+exclude:
+  - astro/

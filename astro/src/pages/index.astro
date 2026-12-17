@@ -1,0 +1,294 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { offers } from '../data/site-data.js';
+
+const title = 'RinFlip Studio — решения для бизнеса и сайты под ключ';
+const description = 'Помогаем запустить и развивать бизнес: подбор банковских и платежных сервисов, регистрация ИП, расчетный счет, эквайринг и разработка сайтов с онлайн-оплатой.';
+const featuredOffers = offers.slice(0, 3);
+---
+<SiteLayout title={title} description={description}>
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> RinFlip Studio · решения для бизнеса</span>
+        <h1>Запускайте бизнес.<br /><span>Остальное поможем настроить.</span></h1>
+        <p class="lead">Собрали в одном месте сервисы для старта и роста бизнеса — от регистрации ИП и расчётного счёта до приёма платежей и собственного сайта.</p>
+        <div class="hero-actions">
+          <a class="button" href="/offers/">Подобрать сервис <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="/contacts/?topic=Консультация">Обсудить задачу</a>
+        </div>
+        <div class="hero-proof">
+          <span><i>✓</i> Понятные условия</span>
+          <span><i>✓</i> Всё в одном месте</span>
+          <span><i>✓</i> Помощь с выбором</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Схема запуска бизнеса с RinFlip Studio">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-topline"><span class="visual-live"></span> BUSINESS START KIT <span>01 / 03</span></div>
+        <div class="visual-core">
+          <div class="core-mark">R<span>F</span></div>
+          <strong>Ваш бизнес</strong>
+          <small>от идеи к запуску</small>
+        </div>
+        <div class="visual-node node-bank"><span class="node-icon">₽</span><span><b>Финансы</b><small>Счёт и ИП</small></span><i>↗</i></div>
+        <div class="visual-node node-pay"><span class="node-icon">⌁</span><span><b>Платежи</b><small>Карты и СБП</small></span><i>↗</i></div>
+        <div class="visual-node node-web"><span class="node-icon">⌘</span><span><b>Сайт</b><small>Запуск онлайн</small></span><i>↗</i></div>
+        <div class="visual-foot"><span>ОДНА ПЛАТФОРМА</span><span>ТРИ НАПРАВЛЕНИЯ</span></div>
+      </div>
+    </div>
+    <div class="container hero-bottom">
+      <span>ПРОСТОЙ ПУТЬ К ЗАПУСКУ</span>
+      <div class="hero-bottom-line"></div>
+      <span>RINFLIP STUDIO <b>© 2026</b></span>
+    </div>
+  </section>
+
+  <section class="home-ribbon" aria-label="Популярные направления">
+    <div class="container ribbon-inner">
+      <span>Регистрация ИП</span><i></i><span>Расчётный счёт</span><i></i><span>Интернет-эквайринг</span><i></i><span>Сайт под ключ</span>
+    </div>
+  </section>
+
+  <section class="page-section home-directions">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="section-kicker">01 / НАПРАВЛЕНИЯ</span><h2>Всё важное для вашего дела</h2></div>
+        <p>Не нужно собирать решения по разным сайтам. Выберите направление — мы покажем доступные варианты и поможем разобраться.</p>
+      </div>
+      <div class="home-service-grid">
+        <a class="home-service-card finance-card" href="/offers/">
+          <div class="service-card-top"><span class="service-number">01</span><span class="service-arrow">↗</span></div>
+          <div class="service-symbol symbol-finance"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 19.5 24 9l17 10.5H7Z"/><path d="M11 22v14m9-14v14m8-14v14m9-14v14M7 40h34"/></svg></div>
+          <h3>Финансовые сервисы</h3>
+          <p>Регистрация ИП, расчётные счета, карты и другие инструменты для повседневной работы.</p>
+          <div class="service-tags"><span>РКО</span><span>ИП</span><span>Карты</span></div>
+          <span class="service-link">Смотреть предложения <b>→</b></span>
+        </a>
+        <a class="home-service-card payments-card" href="/offers/">
+          <div class="service-card-top"><span class="service-number">02</span><span class="service-arrow">↗</span></div>
+          <div class="service-symbol symbol-payments"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="5"/><path d="M7 19h34m-26 10h8"/></svg></div>
+          <h3>Приём платежей</h3>
+          <p>Подбор эквайринга и платёжных решений для сайта, магазина или сферы услуг.</p>
+          <div class="service-tags"><span>Эквайринг</span><span>СБП</span><span>Онлайн</span></div>
+          <span class="service-link">Подобрать решение <b>→</b></span>
+        </a>
+        <a class="home-service-card web-card" href="/site/">
+          <div class="service-card-top"><span class="service-number">03</span><span class="service-arrow">↗</span></div>
+          <div class="service-symbol symbol-web"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="5"/><path d="M6 17h36M13 12.5h.1m5-.1h.1m5-.1h.1M15 25h18m-18 7h12"/></svg></div>
+          <h3>Сайты под ключ</h3>
+          <p>Разработка сайта под ваш бизнес с адаптацией под смартфоны и подключением оплаты.</p>
+          <div class="service-tags"><span>Дизайн</span><span>Разработка</span><span>Оплата</span></div>
+          <span class="service-link">Подробнее о разработке <b>→</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-process page-section">
+    <div class="container process-layout">
+      <div class="process-intro">
+        <span class="section-kicker">02 / КАК МЫ РАБОТАЕМ</span>
+        <h2>Без лишних сложностей — от задачи к результату</h2>
+        <p>Начинаем с вашей цели и помогаем пройти путь по шагам. Вы понимаете, что выбираете и куда переходите.</p>
+        <a class="text-link" href="/faq/">Ответы на частые вопросы <span>→</span></a>
+      </div>
+      <div class="process-list">
+        <article class="process-step"><span>01</span><div><h3>Рассказываете о задаче</h3><p>Что запускаете, какие услуги оказываете и что хотите подключить.</p></div><b>↗</b></article>
+        <article class="process-step"><span>02</span><div><h3>Сравниваете варианты</h3><p>Изучаете предложения, основные условия и подходящие инструменты.</p></div><b>↗</b></article>
+        <article class="process-step"><span>03</span><div><h3>Запускаете и развиваете</h3><p>Оформляете сервис у партнёра или обсуждаете с нами разработку сайта.</p></div><b>↗</b></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section home-offers">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="section-kicker">03 / В КАТАЛОГЕ</span><h2>Предложения партнёров</h2></div>
+        <a class="text-link" href="/offers/">Весь каталог <span>→</span></a>
+      </div>
+      <p class="offers-intro">В каталоге собраны доступные предложения и тарифные варианты. Откройте карточку, чтобы посмотреть детали, ограничения и юридическую информацию.</p>
+      <div class="home-offer-grid">
+        {featuredOffers.map((offer, index) => <article class="home-offer">
+          <div class="offer-index">ПРЕДЛОЖЕНИЕ / 0{index + 1}</div>
+          <div class="offer-title-row">
+            {offer.logo && <img src={'/' + offer.logo} alt="" loading="lazy" />}
+            <span class="offer-mark">{String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <h3>{offer.name}</h3>
+          <p>{offer.features?.[0] || offer.audience || 'Посмотрите подробные условия предложения в каталоге.'}</p>
+          <a href="/offers/">Подробнее <span>→</span></a>
+        </article>)}
+      </div>
+      <p class="catalog-note">Состав предложений и условия могут меняться. Актуальная информация — в карточках каталога на дату обращения.</p>
+    </div>
+  </section>
+
+  <section class="home-work page-section">
+    <div class="container work-callout">
+      <div class="work-callout-copy">
+        <span class="section-kicker">04 / СОБСТВЕННЫЙ САЙТ</span>
+        <h2>Ваш бизнес заслуживает удобного сайта</h2>
+        <p>Спроектируем страницы под ваши услуги или товары, подготовим адаптивную версию и поможем подключить приём онлайн-платежей.</p>
+        <div class="hero-actions"><a class="button" href="/site/">О разработке сайтов</a><a class="button button-secondary" href="/works/">Посмотреть примеры</a></div>
+      </div>
+      <div class="work-preview" aria-hidden="true">
+        <div class="preview-browser"><div class="browser-bar"><i></i><i></i><i></i><span>your-business.ru</span></div><div class="preview-content"><div class="preview-nav"><b>BRAND.</b><span>О нас　 Услуги　 Контакты</span></div><div class="preview-hero"><div><small>ВАШ БИЗНЕС — ОНЛАЙН</small><b>Идея, которая<br />работает.</b><i></i><em>Оставить заявку　↗</em></div><div class="preview-shape"></div></div><div class="preview-cards"><i></i><i></i><i></i></div></div></div>
+        <span class="preview-caption">АДАПТИВНЫЙ ДИЗАЙН · ОНЛАЙН-ОПЛАТА</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section home-bottom">
+    <div class="container bottom-panel">
+      <div><span class="section-kicker">05 / СЛЕДУЮЩИЙ ШАГ</span><h2>Есть задача? Давайте разберёмся.</h2><p>Напишите, что хотите запустить или улучшить. Подскажем, с чего лучше начать.</p></div>
+      <a class="button" href="/contacts/?topic=Хочу обсудить задачу">Связаться с RinFlip Studio <span>↗</span></a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .home-hero { position: relative; overflow: hidden; padding: 82px 0 24px; background: radial-gradient(700px 430px at 88% 35%, rgba(14,165,233,.13), transparent 68%), radial-gradient(550px 380px at 4% 5%, rgba(99,102,241,.09), transparent 72%); }
+  .home-hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(360px,.92fr); align-items: center; gap: 48px; }
+  .home-hero-copy { position: relative; z-index: 1; }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.12); }
+  .home-hero h1 { max-width: 760px; margin: 24px 0 20px; font-size: clamp(42px,5.7vw,72px); letter-spacing: -.055em; line-height: .99; }
+  .home-hero h1 span { color: var(--accent); }
+  .home-hero .lead { max-width: 620px; }
+  .hero-proof { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 30px; color: var(--muted); font-size: 12px; font-weight: 650; }
+  .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-proof i { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 11px; }
+  .hero-visual { position: relative; min-height: 430px; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, color-mix(in srgb,var(--card) 95%,var(--accent) 5%), var(--bg)); box-shadow: var(--shadow); isolation: isolate; }
+  .hero-visual::before { position: absolute; inset: 0; z-index: -1; content: ""; background-image: linear-gradient(rgba(125,211,252,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.055) 1px,transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to bottom,black,transparent 90%); }
+  .visual-topline,.visual-foot { position: absolute; left: 24px; right: 24px; display: flex; justify-content: space-between; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+  .visual-topline { top: 22px; align-items: center; }
+  .visual-topline span:last-child { opacity: .7; }
+  .visual-live { width: 7px; height: 7px; margin-right: auto; margin-left: 9px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 12px rgba(34,197,94,.7); }
+  .visual-orbit { position: absolute; left: 50%; top: 48%; border: 1px solid color-mix(in srgb,var(--accent) 24%,transparent); border-radius: 50%; transform: translate(-50%,-50%); }
+  .orbit-one { width: 310px; height: 190px; transform: translate(-50%,-50%) rotate(-27deg); }
+  .orbit-two { width: 390px; height: 255px; transform: translate(-50%,-50%) rotate(31deg); opacity: .55; }
+  .visual-core { position: absolute; left: 50%; top: 47%; display: flex; width: 142px; height: 142px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb,var(--accent) 45%,var(--line)); border-radius: 50%; background: var(--card); box-shadow: 0 0 0 10px color-mix(in srgb,var(--accent) 7%,transparent),0 18px 50px rgba(2,8,23,.13); transform: translate(-50%,-50%); }
+  .core-mark { margin-bottom: 5px; color: var(--text); font-size: 24px; font-weight: 900; letter-spacing: -.1em; }
+  .core-mark span { color: var(--accent); }
+  .visual-core strong { font-size: 12px; }
+  .visual-core small { color: var(--muted); font-size: 9px; }
+  .visual-node { position: absolute; display: flex; min-width: 170px; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+  .visual-node b,.visual-node small { display: block; }
+  .visual-node b { font-size: 11px; }
+  .visual-node small { color: var(--muted); font-size: 9px; }
+  .visual-node i { margin-left: auto; color: var(--accent); font-style: normal; }
+  .node-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 17px; font-weight: 800; }
+  .node-bank { top: 25%; left: 5%; }
+  .node-pay { top: 32%; right: 4%; }
+  .node-web { bottom: 17%; left: 50%; transform: translateX(-50%); }
+  .visual-foot { bottom: 20px; font-size: 8px; }
+  .hero-bottom { display: flex; align-items: center; gap: 16px; margin-top: 58px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+  .hero-bottom b { color: var(--accent); }
+  .hero-bottom-line { height: 1px; flex: 1; background: var(--line); }
+  .home-ribbon { border-block: 1px solid var(--line); background: color-mix(in srgb,var(--card) 78%,transparent); }
+  .ribbon-inner { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 12px; font-weight: 750; }
+  .ribbon-inner i { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
+  .section-kicker { display: block; margin-bottom: 12px; color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .15em; }
+  .home-directions { padding-top: 78px; }
+  .home-service-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+  .home-service-card { display: flex; min-height: 350px; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+  .home-service-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb,var(--accent) 55%,var(--line)); box-shadow: 0 18px 42px rgba(2,8,23,.12); }
+  .service-card-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+  .service-arrow { color: var(--accent); font-size: 19px; }
+  .service-symbol { display: grid; width: 54px; height: 54px; place-items: center; margin: 24px 0 18px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); }
+  .service-symbol svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .home-service-card h3 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.025em; }
+  .home-service-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .service-tags span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .service-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 24px; color: var(--text); font-size: 12px; font-weight: 800; }
+  .service-link b { color: var(--accent); font-size: 17px; }
+  .home-process { background: color-mix(in srgb,var(--card) 48%,transparent); border-block: 1px solid var(--line); }
+  .process-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: start; }
+  .process-intro h2 { max-width: 450px; }
+  .process-intro p { max-width: 430px; color: var(--muted); }
+  .text-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; color: var(--text); font-size: 13px; font-weight: 800; }
+  .text-link span { color: var(--accent); font-size: 18px; transition: transform .2s ease; }
+  .text-link:hover span { transform: translateX(4px); }
+  .process-list { border-top: 1px solid var(--line); }
+  .process-step { display: grid; grid-template-columns: 48px 1fr 24px; gap: 16px; align-items: start; padding: 23px 0; border-bottom: 1px solid var(--line); }
+  .process-step > span { padding-top: 3px; color: var(--accent); font-size: 11px; font-weight: 850; }
+  .process-step h3 { margin: 0 0 5px; font-size: 17px; }
+  .process-step p { max-width: 540px; margin: 0; color: var(--muted); font-size: 13px; }
+  .process-step > b { color: var(--muted); font-size: 16px; }
+  .home-offers { background: radial-gradient(650px 300px at 95% 35%,rgba(14,165,233,.07),transparent 70%); }
+  .home-offers .section-head { align-items: end; }
+  .offers-intro { max-width: 760px; margin: -7px 0 24px; color: var(--muted); font-size: 14px; }
+  .home-offer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+  .home-offer { display: flex; min-width: 0; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .offer-index { color: var(--muted); font-size: 9px; font-weight: 850; letter-spacing: .13em; }
+  .offer-title-row { display: flex; height: 55px; align-items: center; justify-content: space-between; margin: 12px 0; }
+  .offer-title-row img { max-width: 116px; max-height: 48px; object-fit: contain; object-position: left center; }
+  .offer-mark { color: color-mix(in srgb,var(--accent) 25%,var(--line)); font-size: 30px; font-weight: 900; }
+  .home-offer h3 { min-height: 48px; margin: 0 0 9px; font-size: 16px; }
+  .home-offer p { display: -webkit-box; overflow: hidden; min-height: 63px; margin: 0 0 17px; color: var(--muted); font-size: 12px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .home-offer a { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 800; }
+  .home-offer a span { color: var(--accent); font-size: 17px; }
+  .catalog-note { margin: 16px 0 0; color: var(--muted); font-size: 11px; }
+  .work-callout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 42px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(120deg,var(--card),color-mix(in srgb,var(--accent-soft) 65%,var(--card))); box-shadow: var(--shadow); }
+  .work-callout h2 { max-width: 490px; }
+  .work-callout-copy > p { max-width: 520px; color: var(--muted); }
+  .work-preview { min-width: 0; }
+  .preview-browser { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 18px 40px rgba(2,8,23,.13); transform: rotate(1.5deg); }
+  .browser-bar { display: flex; height: 34px; align-items: center; gap: 5px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .45; }
+  .browser-bar span { margin-left: auto; color: var(--muted); font-size: 8px; }
+  .preview-content { padding: 16px; }
+  .preview-nav { display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; }
+  .preview-nav b { color: var(--text); font-size: 11px; }
+  .preview-hero { display: flex; min-height: 170px; align-items: center; justify-content: space-between; padding: 18px 6px; }
+  .preview-hero small,.preview-hero b,.preview-hero em { display: block; }
+  .preview-hero small { color: var(--accent); font-size: 7px; font-weight: 800; letter-spacing: .12em; }
+  .preview-hero b { margin: 9px 0; font-size: clamp(20px,3vw,31px); line-height: 1; letter-spacing: -.05em; }
+  .preview-hero em { width: max-content; padding: 7px 10px; border-radius: 6px; background: var(--accent); color: #082033; font-size: 7px; font-style: normal; font-weight: 800; }
+  .preview-shape { width: 115px; height: 125px; border-radius: 55% 45% 36% 64% / 43% 42% 58% 57%; background: radial-gradient(circle at 35% 30%,#BAE6FD,#38BDF8 45%,#1D4ED8); box-shadow: inset -10px -12px 20px rgba(15,23,42,.2),0 12px 25px rgba(14,165,233,.18); }
+  .preview-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+  .preview-cards i { height: 33px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+  .preview-caption { display: block; margin-top: 15px; color: var(--muted); text-align: center; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+  .home-bottom { padding-top: 0; }
+  .bottom-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 36px 40px; border-radius: 20px; background: #0F2D52; color: #F1F7FF; }
+  .bottom-panel .section-kicker { color: #7DD3FC; }
+  .bottom-panel h2 { margin-bottom: 8px; }
+  .bottom-panel p { max-width: 620px; margin: 0; color: #B8CBE0; }
+  .bottom-panel .button { flex: 0 0 auto; background: #7DD3FC; color: #082033; }
+  @media (max-width: 980px) {
+    .home-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-visual { width: min(100%,620px); min-height: 390px; margin-inline: auto; }
+    .process-layout { grid-template-columns: 1fr; gap: 30px; }
+    .home-service-grid,.home-offer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .home-service-card:last-child { grid-column: 1 / -1; }
+    .work-callout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 650px) {
+    .home-hero { padding-top: 55px; }
+    .home-hero h1 { font-size: clamp(39px,11vw,58px); }
+    .hero-visual { min-height: 350px; border-radius: 20px; }
+    .visual-node { min-width: 145px; padding: 8px; }
+    .node-bank { left: 2%; }
+    .node-pay { right: 2%; }
+    .orbit-one { width: 260px; }
+    .orbit-two { width: 310px; }
+    .hero-bottom { margin-top: 34px; }
+    .ribbon-inner { min-height: 60px; flex-wrap: wrap; justify-content: center; gap: 8px 12px; padding-block: 13px; font-size: 10px; }
+    .ribbon-inner i { width: 4px; height: 4px; flex-basis: 4px; }
+    .home-directions { padding-top: 52px; }
+    .home-service-grid,.home-offer-grid { grid-template-columns: 1fr; }
+    .home-service-card,.home-service-card:last-child { grid-column: auto; min-height: 310px; }
+    .home-service-card h3 { font-size: 20px; }
+    .work-callout { padding: 25px 20px; gap: 26px; }
+    .preview-hero { min-height: 145px; }
+    .preview-shape { width: 85px; height: 95px; }
+    .bottom-panel { display: block; padding: 28px 22px; }
+    .bottom-panel .button { margin-top: 20px; }
+    .home-hero .hero-actions .button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-service-card,.text-link span,.preview-browser { transition: none; transform: none; }
+  }
+</style>

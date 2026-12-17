@@ -78,7 +78,7 @@ var INTRO_ONCE = false;   // true — показывать заставку од
   <p>Мы используем файлы cookie и «Яндекс Метрику», чтобы сайт работал лучше. Подробнее — в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
   <div class="cookie-btns"><button class="btn sm" type="button" data-cookie="yes">Принять</button><button class="btn sm ghost" type="button" data-cookie="no">Отказаться</button></div>
 </div>
-<button class="sm-btn" id="smBtn" type="button" aria-label="Позвать снеговика" title="Снеговик"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="17" r="5.2" fill="#fff" stroke="#7DD3FC" stroke-width="1.2"/><circle cx="12" cy="9.6" r="3.6" fill="#fff" stroke="#7DD3FC" stroke-width="1.2"/><rect x="8.6" y="3.2" width="6.8" height="2.2" rx="1" fill="#1E293B"/><rect x="9.8" y="1" width="4.4" height="3.2" rx="1" fill="#1E293B"/><circle cx="10.8" cy="9" r=".6" fill="#0F172A"/><circle cx="13.2" cy="9" r=".6" fill="#0F172A"/><path d="M12 10l2.6 1" stroke="#F97316" stroke-width="1" stroke-linecap="round"/></svg></button>
+
 <button class="snow-btn" id="snowBtn" type="button" aria-label="Включить или выключить снег" title="Снег">❄</button>
 
 <header>
@@ -1284,36 +1284,6 @@ renderFaq();
   later(finish, 14000);   // страховка
 })();
 
-// Кнопка снеговика и подсказка рядом с ней (как у переключателя темы)
-(function(){
-  const btn = document.getElementById("smBtn");
-  if (!btn) return;
-  const tip = document.createElement("div");
-  tip.className = "theme-tip up"; tip.setAttribute("role", "status");
-  tip.innerHTML = '<b>⛄ Позвать снеговика</b>Он бегает по низу страницы и ловит падающие снежинки. Нажмите кнопку.<button class="tip-x" type="button" aria-label="Закрыть">×</button>';
-  document.body.appendChild(tip);
-  let timer;
-  function place(){
-    const r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-    const left = Math.max(10, Math.min(r.left - 8, window.innerWidth - w - 10));
-    tip.style.left = left + "px"; tip.style.top = (r.top - h - 14) + "px";
-    tip.style.setProperty("--ax", (r.left + r.width / 2 - left - 5) + "px");
-  }
-  function hide(){ clearTimeout(timer); tip.classList.remove("show"); btn.classList.remove("pulse"); }
-  function show(){
-    if (window.snowmanToggle && btn.classList.contains("on")) return;
-    place(); tip.classList.add("show"); btn.classList.add("pulse"); timer = setTimeout(hide, 6500);
-  }
-  btn.addEventListener("click", () => {
-    const on = window.snowmanToggle ? window.snowmanToggle() : false;
-    btn.classList.toggle("on", !!on); hide(); goal(on ? "snowman_on" : "snowman_off");
-  });
-  tip.addEventListener("click", hide);
-  window.addEventListener("resize", () => { if (tip.classList.contains("show")) place(); });
-  // показываем после подсказки про тему, когда заставка и первая подсказка уже прошли
-  (window.introDone || Promise.resolve()).then(() => setTimeout(show, 8200));
-})();
-
 // Подсказка у переключателя темы
 (function(){
   const btn = document.getElementById("themeBtn"), root = document.documentElement;
@@ -1340,100 +1310,6 @@ renderFaq();
   btn.addEventListener("click", hide);
   window.addEventListener("resize", () => { if (tip.classList.contains("show")) place(); });
   (window.introDone || Promise.resolve()).then(() => setTimeout(show, 1200));
-})();
-
-// Снеговик: бегает по низу экрана и ловит падающие снежинки
-(function(){
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const flakes = Array.from(document.querySelectorAll("#snow .flake"));
-  if (!flakes.length) return;
-  flakes.forEach(f => f.dataset.dur = parseFloat(f.style.animationDuration) || 12);
-  const sm = document.createElement("div");
-  sm.className = "snowman";
-  sm.innerHTML = '<div class="sm-count">❄ 0</div><div class="flip"><svg viewBox="0 0 56 84" aria-hidden="true">  <g stroke="#7C4A1E" stroke-width="2" stroke-linecap="round" fill="none"><path d="M15 38L3 28M5 31L2 26M41 38L53 28M51 31L54 26"/></g>  <g fill="#F4F9FF" stroke="#7DD3FC" stroke-width="1.6"><circle cx="28" cy="63" r="18"/><circle cx="28" cy="40" r="13"/><circle cx="28" cy="21" r="10"/></g>  <rect x="17" y="31" width="22" height="5" rx="2.5" fill="#38BDF8"/><rect x="31" y="34" width="5" height="13" rx="2.5" fill="#0EA5E9"/>  <rect x="14" y="10" width="28" height="3.5" rx="1.7" fill="#1E293B" stroke="#7DD3FC" stroke-width="1"/>  <rect x="19" y="0.8" width="18" height="11" rx="2.5" fill="#1E293B" stroke="#7DD3FC" stroke-width="1"/><rect x="19" y="7" width="18" height="2.5" fill="#38BDF8"/>  <circle cx="24" cy="21" r="1.4" fill="#0F172A"/><circle cx="32" cy="21" r="1.4" fill="#0F172A"/>  <path d="M28 23.5L39 26L28 28.2Z" fill="#F97316"/>  <g fill="#0F172A"><circle cx="28" cy="43" r="1.4"/><circle cx="28" cy="49" r="1.4"/><circle cx="28" cy="62" r="1.4"/></g></svg></div>';
-  sm.style.display = "none";
-  document.body.appendChild(sm);
-  const flip = sm.querySelector(".flip"), countEl = sm.querySelector(".sm-count");
-  let x = window.innerWidth / 2, dir = 1, count = 0, last = performance.now(), cheerUntil = 0, callX = null, callUntil = 0, active = false;
-  window.callSnowman = function(cx){ if (!active) return; callX = cx; callUntil = performance.now() + 3500; };
-
-  // Радость на 67 и 69: прыжки, конфетти и надпись
-  function celebrate(){
-    cheerUntil = performance.now() + 2600;
-    if (window.fugglerCheer) window.fugglerCheer();
-    sm.classList.remove("walk", "hop"); sm.classList.add("cheer");
-    countEl.classList.add("party"); countEl.textContent = "🎉 Ура! " + count + "!";
-    const r = sm.getBoundingClientRect(), colors = ["#7DD3FC","#BAE6FD","#FDE68A","#F9A8D4","#86EFAC","#fff"];
-    for (let i = 0; i < 26; i++){
-      const c = document.createElement("span");
-      c.className = "confetti";
-      c.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + 10}px;background:${colors[i % colors.length]};--cx:${(Math.random() * 240 - 120).toFixed(0)}px;--cy:${(Math.random() * -160 - 20).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg`;
-      document.body.appendChild(c); setTimeout(() => c.remove(), 1200);
-    }
-    setTimeout(() => {
-      sm.classList.remove("cheer"); countEl.classList.remove("party"); countEl.textContent = "❄ " + count;
-    }, 2600);
-  }
-  const SPEED = 190;
-
-  function caught(f, cx, cy){
-    count++;
-    if (count === 67 || count === 69) celebrate();
-    else if (performance.now() >= cheerUntil){
-      countEl.textContent = "❄ " + count;
-      sm.classList.remove("walk"); sm.classList.add("hop");
-      setTimeout(() => sm.classList.remove("hop"), 400);
-    }
-    const pop = document.createElement("span");
-    pop.className = "sm-pop"; pop.textContent = "+1";
-    pop.style.left = cx + "px"; pop.style.top = cy + "px";
-    document.body.appendChild(pop); setTimeout(() => pop.remove(), 850);
-    f.style.animationName = "none"; void f.offsetWidth; f.style.animationName = "";
-    f.style.animationDelay = "0s"; f.style.left = (Math.random() * 100).toFixed(1) + "%";
-  }
-
-  function frame(now){
-    if (!active) return;
-    if (document.documentElement.classList.contains("intro-on")){ last = now; requestAnimationFrame(frame); return; }
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!document.body.classList.contains("no-snow")){
-      const vh = window.innerHeight, hw = sm.offsetWidth / 2, H = sm.offsetHeight, top = vh - 6 - H;
-      const rects = flakes.map(f => f.getBoundingClientRect());
-      let target = null, best = 1e9;
-      rects.forEach((r, i) => {
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        if (cy < -5 || cy > top + H) return;
-        const vy = vh * 1.08 / flakes[i].dataset.dur;
-        const tFall = Math.max(0, (top + 10 - cy) / vy);
-        const reachable = Math.abs(cx - x) / SPEED <= tFall + .25;
-        const score = reachable ? tFall : 1000 + Math.abs(cx - x);
-        if (score < best){ best = score; target = cx; }
-      });
-      if (now < callUntil && callX !== null) target = callX;
-      let moving = false;
-      if (target !== null && now >= cheerUntil){
-        const d = target - x;
-        if (Math.abs(d) > 4){ x += Math.sign(d) * Math.min(Math.abs(d), SPEED * dt); dir = d > 0 ? 1 : -1; moving = true; }
-      }
-      x = Math.max(hw, Math.min(window.innerWidth - hw, x));
-      if (callX !== null && now < callUntil && Math.abs(callX - x) <= 4){
-        callUntil = 0; callX = null; sm.classList.add("hop"); setTimeout(() => sm.classList.remove("hop"), 400);
-      }
-      sm.style.transform = "translateX(" + x.toFixed(1) + "px)";
-      flip.style.transform = "scaleX(" + dir + ")";      if (!sm.classList.contains("hop") && !sm.classList.contains("cheer")) sm.classList.toggle("walk", moving);
-      rects.forEach((r, i) => {
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        if (cy > top + 6 && cy < top + H && Math.abs(cx - x) < hw * .8) caught(flakes[i], cx, cy);
-      });
-    }
-    requestAnimationFrame(frame);
-  }
-  // снеговик появляется только по кнопке
-  window.snowmanToggle = function(){
-    active = !active; sm.style.display = active ? "" : "none";
-    if (active){ last = performance.now(); x = window.innerWidth / 2; requestAnimationFrame(frame); }
-    return active;
-  };
 })();
 
 // Fuggler стоит на снежинке: по клику подпрыгивает
@@ -1468,7 +1344,6 @@ renderFaq();
       b.style.setProperty("--bx", (Math.cos(a) * r).toFixed(0) + "px"); b.style.setProperty("--by", (Math.sin(a) * r).toFixed(0) + "px");
       document.body.appendChild(b); setTimeout(() => b.remove(), 750);
     }
-    if (window.callSnowman && !e.target.closest("a,button,summary,label,dialog,.card,.faq-list,.oform,.pf-fg,.theme-tip,header,footer")) window.callSnowman(e.clientX);
   });
 
   // Цель: переход на сайт партнера

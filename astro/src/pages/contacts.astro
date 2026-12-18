@@ -1,25 +1,50 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 const title = 'Контакты и заявка — RinFlip Studio';
-const description = 'Свяжитесь с RinFlip Studio в Telegram или по электронной почте либо отправьте заявку с сайта.';
+const description = 'Свяжитесь с RinFlip Studio в Telegram или по электронной почте либо отправьте заявку на подбор сервиса, страхование или разработку сайта.';
 ---
 <SiteLayout title={title} description={description}>
   <section class="page-hero"><div class="container">
     <span class="eyebrow">На связи</span>
     <h1>Обсудим вашу задачу</h1>
-    <p class="lead">Оставьте контакт и коротко опишите, что нужно. Также можно написать нам напрямую в Telegram или на почту.</p>
+    <p class="lead">Оставьте контакт и коротко опишите, что нужно. Если вопрос касается страхования ипотеки, отметьте это в форме — появятся дополнительные поля.</p>
   </div></section>
   <section class="page-section"><div class="container contact-grid">
-    <div class="contact-links">
-      <a class="contact-link" href="https://t.me/flyzes_hg" target="_blank" rel="noopener"><strong>Telegram</strong><small>@flyzes_hg</small></a>
-      <a class="contact-link" href="mailto:rinflip_studio@mail.ru"><strong>Электронная почта</strong><small>rinflip_studio@mail.ru</small></a>
+    <div>
+      <div class="contact-links">
+        <a class="contact-link" href="https://t.me/flyzes_hg" target="_blank" rel="noopener"><strong>Telegram</strong><small>@flyzes_hg · быстрый способ связаться</small></a>
+        <a class="contact-link" href="mailto:rinflip_studio@mail.ru"><strong>Электронная почта</strong><small>rinflip_studio@mail.ru</small></a>
+      </div>
+      <article class="content-card contact-note">
+        <span class="card-icon">i</span><h3>Что будет дальше?</h3>
+        <p>Мы изучим запрос и свяжемся с вами по указанному контакту. Решения по банковским и страховым продуктам принимают соответствующие организации.</p>
+      </article>
     </div>
     <div class="contact-card">
       <h2>Оставить заявку</h2>
+      <p class="form-intro">Заполните обязательные поля. Не отправляйте паспортные данные, номера договоров и сканы документов.</p>
       <form class="contact-form" id="contact-form">
         <label>Имя<input name="name" autocomplete="name" maxlength="100" required placeholder="Как к вам обращаться" /></label>
         <label>Телефон или Telegram<input name="contact" autocomplete="tel" maxlength="100" required placeholder="+7 900 000-00-00 или @username" /></label>
-        <label class="full">Что нужно<textarea name="message" id="contact-topic" rows="4" maxlength="1000" placeholder="Коротко опишите задачу"></textarea></label>
+        <label class="full">Что нужно<textarea name="message" id="contact-topic" rows="4" maxlength="1000" placeholder="Например: подобрать расчетный счет или сделать сайт с оплатой"></textarea></label>
+        <div class="full mortgage-request">
+          <label class="mortgage-toggle"><input type="checkbox" name="mortgage_insurance" id="mortgage-insurance" value="yes" /><span><strong>Нужно страхование ипотеки</strong><small>Добавить к заявке сведения, которые помогут обсудить варианты.</small></span></label>
+          <div class="mortgage-fields" id="mortgage-fields" hidden>
+            <label>Банк<input name="mortgage_bank" maxlength="120" placeholder="Например, название банка" /></label>
+            <label>Что нужно застраховать
+              <select name="mortgage_type">
+                <option value="">Выберите вариант</option>
+                <option value="Недвижимость">Недвижимость</option>
+                <option value="Жизнь и здоровье">Жизнь и здоровье</option>
+                <option value="Недвижимость и жизнь">Недвижимость и жизнь</option>
+                <option value="Нужна консультация">Пока нужна консультация</option>
+              </select>
+            </label>
+            <label>Примерный остаток кредита<input name="mortgage_balance" maxlength="80" placeholder="Можно указать приблизительно" /></label>
+            <label>Когда заканчивается текущий полис<input name="mortgage_policy_end" type="date" /></label>
+            <p class="form-hint">Указывайте только общую информацию. Паспортные данные, номер кредитного договора и документы не нужны.</p>
+          </div>
+        </div>
         <label class="honeypot" aria-hidden="true">Не заполняйте<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
         <label class="full consent"><input type="checkbox" name="consent" value="yes" required /><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
         <div class="full"><button class="button" type="submit">Отправить заявку</button><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p></div>
@@ -35,10 +60,35 @@ const description = 'Свяжитесь с RinFlip Studio в Telegram или п�
     const textarea = document.getElementById('contact-topic');
     if (topic && textarea && !textarea.value) textarea.value = topic.slice(0, 1000);
     const status = document.getElementById('contact-status');
+    const mortgageToggle = document.getElementById('mortgage-insurance');
+    const mortgageFields = document.getElementById('mortgage-fields');
+    const syncMortgageFields = () => {
+      mortgageFields.hidden = !mortgageToggle.checked;
+      mortgageFields.querySelectorAll('input,select').forEach((field) => {
+        field.disabled = !mortgageToggle.checked;
+      });
+    };
+    mortgageToggle.addEventListener('change', syncMortgageFields);
+    syncMortgageFields();
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
       if (data.botcheck) return;
+      if (data.mortgage_insurance === 'yes' && !String(data.mortgage_bank || '').trim() && !String(data.mortgage_type || '').trim()) {
+        status.dataset.state = 'error';
+        status.textContent = 'Для страхования ипотеки укажите банк или выберите, что нужно застраховать.';
+        return;
+      }
+      const mortgage = data.mortgage_insurance === 'yes';
+      const mortgageDetails = mortgage ? [
+        'Страхование ипотеки: да',
+        'Банк: ' + (data.mortgage_bank || 'не указан'),
+        'Что застраховать: ' + (data.mortgage_type || 'не указано'),
+        'Остаток кредита: ' + (data.mortgage_balance || 'не указан'),
+        'Окончание полиса: ' + (data.mortgage_policy_end || 'не указано')
+      ].join('\n') : '';
+      const message = [String(data.message || '').trim(), mortgageDetails].filter(Boolean).join('\n\n');
       const button = form.querySelector('button[type="submit"]');
       button.disabled = true;
       button.textContent = 'Отправляем…';
@@ -50,11 +100,11 @@ const description = 'Свяжитесь с RinFlip Studio в Telegram или п�
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             access_key: '4f6eaf3a-407c-451c-8f2c-699de6478cec',
-            subject: 'Заявка с сайта RinFlip Studio',
+            subject: mortgage ? 'Заявка на страхование ипотеки — RinFlip Studio' : 'Заявка с сайта RinFlip Studio',
             from_name: 'RinFlip Studio',
             name: String(data.name || '').trim(),
             contact: String(data.contact || '').trim(),
-            message: String(data.message || '').trim() || 'Без описания',
+            message: message || 'Без описания',
             consent: data.consent === 'yes' ? 'yes' : 'no',
             botcheck: ''
           })
@@ -62,16 +112,17 @@ const description = 'Свяжитесь с RinFlip Studio в Telegram или п�
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось отправить заявку');
         form.reset();
+        syncMortgageFields();
         status.dataset.state = 'ok';
         status.textContent = 'Заявка отправлена! Мы скоро свяжемся с вами.';
       } catch (_) {
         const body = 'Имя: ' + encodeURIComponent(String(data.name || '').trim()) +
           '%0AКонтакт: ' + encodeURIComponent(String(data.contact || '').trim()) +
-          '%0AЗадача: ' + encodeURIComponent(String(data.message || '').trim());
+          '%0AЗадача: ' + encodeURIComponent(message);
         status.dataset.state = 'error';
         status.textContent = 'Не удалось отправить автоматически. Можно написать нам по электронной почте: ';
         const fallback = document.createElement('a');
-        fallback.href = 'mailto:rinflip_studio@mail.ru?subject=' + encodeURIComponent('Заявка на сайте RinFlip Studio') + '&body=' + body;
+        fallback.href = 'mailto:rinflip_studio@mail.ru?subject=' + encodeURIComponent(mortgage ? 'Заявка на страхование ипотеки' : 'Заявка на сайте RinFlip Studio') + '&body=' + body;
         fallback.textContent = 'открыть письмо';
         fallback.style.textDecoration = 'underline';
         status.append(fallback);

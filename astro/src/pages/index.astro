@@ -298,7 +298,7 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
         { transform: transform(centerX, centerY, scale * .35), opacity: 0 },
         { transform: transform(centerX, centerY, scale), opacity: 1 }
       ], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
-      const spin = comp.animate(
+      const spin = comp.querySelector('img').animate(
         [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }],
         { duration: 1150, delay: 100, easing: 'cubic-bezier(.12,.6,.2,1)', fill: 'both' }
       );

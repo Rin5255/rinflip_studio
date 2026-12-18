@@ -1133,7 +1133,7 @@ orderForm.addEventListener("submit", async e => {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.success) throw new Error(j.message || "send failed");
-    orderForm.reset(); goal("form_sent"); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена! Мы скоро свяжемся с вами.";
+    orderForm.reset(); mortgageFields.hidden = true; goal("form_sent"); fMsg.classList.add("ok"); fMsg.textContent = "Заявка отправлена! Мы скоро свяжемся с вами.";
   }catch(err){
     fMsg.classList.add("bad");
     fMsg.innerHTML = `Не удалось отправить автоматически. <a href="${esc(mailto)}" style="text-decoration:underline">Написать на почту</a> или в <a href="${esc(contacts.telegram)}" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a>.`;

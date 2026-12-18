@@ -42,6 +42,27 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
     </div>
   </section>
 
+  <section class="page-section home-quiz-section">
+    <div class="container home-quiz-layout">
+      <div><span class="eyebrow">Быстрый подбор</span><h2>Не знаете, с чего начать?</h2><p class="lead">Ответьте на три коротких вопроса — подскажем, с какого раздела лучше начать.</p></div>
+      <div class="home-quiz" id="home-quiz">
+        <div class="quiz-topline"><span id="quiz-step-label">Шаг 1 из 3</span><span id="quiz-progress-label">0%</span></div>
+        <div class="quiz-progress"><i id="quiz-progress-bar"></i></div>
+        <h3 id="quiz-question">Что хотите решить в первую очередь?</h3>
+        <div class="quiz-options" id="quiz-options">
+          <button type="button" data-answer="rko">Открыть ИП или расчетный счет</button>
+          <button type="button" data-answer="mobile">Подобрать мобильную связь</button>
+          <button type="button" data-answer="insurance">Найти страхование</button>
+          <button type="button" data-answer="site">Создать сайт с оплатой</button>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <span class="pill">Ваш следующий шаг</span><h3 id="quiz-result-title">Посмотрите подходящий раздел</h3><p id="quiz-result-text"></p>
+          <div class="hero-actions"><a class="button" id="quiz-result-link" href="/offers/">Перейти к разделу</a><button class="button button-secondary" type="button" id="quiz-restart">Пройти заново</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="page-section home-section">
     <div class="container">
       <div class="section-head">
@@ -139,3 +160,77 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
     </div>
   </section>
 </SiteLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('home-quiz');
+    if (!root) return;
+    const questions = [
+      { title: 'Что хотите решить в первую очередь?', options: [
+        ['rko', 'Открыть ИП или расчетный счет'], ['mobile', 'Подобрать мобильную связь'], ['insurance', 'Найти страхование'], ['site', 'Создать сайт с оплатой']
+      ]},
+      { title: 'На каком вы этапе?', options: [
+        ['start', 'Только запускаю бизнес'], ['active', 'Бизнес уже работает'], ['compare', 'Пока сравниваю варианты']
+      ]},
+      { title: 'Какая помощь сейчас важнее?', options: [
+        ['conditions', 'Разобраться в условиях'], ['speed', 'Быстрее перейти к оформлению'], ['advice', 'Получить консультацию']
+      ]}
+    ];
+    const stepLabel = document.getElementById('quiz-step-label');
+    const progressLabel = document.getElementById('quiz-progress-label');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionTitle = document.getElementById('quiz-question');
+    const options = document.getElementById('quiz-options');
+    const result = document.getElementById('quiz-result');
+    const resultTitle = document.getElementById('quiz-result-title');
+    const resultText = document.getElementById('quiz-result-text');
+    const resultLink = document.getElementById('quiz-result-link');
+    const restart = document.getElementById('quiz-restart');
+    let step = 0;
+    let answers = [];
+    const destinations = {
+      rko: ['/offers/#rko', 'Предложения по регистрации ИП и РКО', 'Сравните предложения банков и выберите подходящий вариант для открытия счета.'],
+      mobile: ['/offers/#mobile', 'Мобильная связь', 'Посмотрите предложение Т-Мобайл и условия переноса номера от другого оператора.'],
+      insurance: ['/offers/#insurance', 'Страхование', 'Откройте каталог и посмотрите доступные страховые предложения.'],
+      site: ['/site/', 'Разработка сайта', 'Расскажите о своем бизнесе — обсудим структуру сайта и подключение оплаты.']
+    };
+    const render = () => {
+      const percent = Math.round(step / questions.length * 100);
+      stepLabel.textContent = 'Шаг ' + (step + 1) + ' из ' + questions.length;
+      progressLabel.textContent = percent + '%';
+      progressBar.style.width = percent + '%';
+      questionTitle.textContent = questions[step].title;
+      options.replaceChildren();
+      questions[step].options.forEach(([value, label]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'quiz-option';
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          answers[step] = value;
+          step += 1;
+          if (step < questions.length) render();
+          else showResult();
+        });
+        options.append(button);
+      });
+      options.hidden = false;
+      result.hidden = true;
+    };
+    const showResult = () => {
+      const destination = destinations[answers[0]] || destinations.rko;
+      stepLabel.textContent = 'Готово';
+      progressLabel.textContent = '100%';
+      progressBar.style.width = '100%';
+      questionTitle.textContent = 'Подбор завершен';
+      options.hidden = true;
+      resultTitle.textContent = destination[1];
+      resultText.textContent = destination[2];
+      resultLink.href = destination[0];
+      resultLink.textContent = answers[0] === 'site' ? 'Обсудить сайт' : 'Открыть предложения';
+      result.hidden = false;
+    };
+    restart.addEventListener('click', () => { step = 0; answers = []; render(); });
+    render();
+  })();
+</script>

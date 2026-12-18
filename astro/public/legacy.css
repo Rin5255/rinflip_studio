@@ -811,16 +811,3 @@ nav a:hover::after,nav a:focus-visible::after{right:0}
 @media(max-width:640px){
   .home-mobile-nav{margin-left:0}
 }
-
-
-/* Мягкое появление заголовка: сохраняем появление по словам, убираем ощущение,
-   будто текст меняет размер или подстраивает строки при загрузке. */
-.hero h1 .w{
-  animation:heroWordReveal .52s cubic-bezier(.22,.75,.25,1) both;
-  animation-delay:calc(.08s + var(--i) * .045s);
-  backface-visibility:hidden;
-}
-@keyframes heroWordReveal{
-  from{opacity:0;transform:translate3d(0,.14em,0);filter:blur(1.5px)}
-  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-}

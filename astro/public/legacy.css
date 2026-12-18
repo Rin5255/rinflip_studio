@@ -811,3 +811,21 @@ nav a:hover::after,nav a:focus-visible::after{right:0}
 @media(max-width:640px){
   .home-mobile-nav{margin-left:0}
 }
+
+
+/* Дополнительный блок заявки на страхование ипотеки */
+.insurance-choice{display:grid;gap:12px}
+.oform .insurance-toggle{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.oform .insurance-toggle>input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+.insurance-toggle span{display:grid;gap:4px}
+.insurance-toggle strong{font-size:15px;color:var(--text)}
+.insurance-toggle small,.insurance-fields-head span,.insurance-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.insurance-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.insurance-fields[hidden]{display:none}
+.insurance-fields-head,.insurance-note{grid-column:1/-1}
+.insurance-fields-head{display:grid;gap:4px}
+.insurance-fields-head strong{font-size:15px}
+.oform .insurance-fields input,.oform .insurance-fields select{font:400 15px/1.4 Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);width:100%;min-height:46px}
+.oform .insurance-fields input:focus,.oform .insurance-fields select:focus{outline:none;border-color:var(--accent);background:var(--card)}
+.insurance-note{margin:0}
+@media(max-width:640px){.insurance-fields{grid-template-columns:1fr;padding:15px}}

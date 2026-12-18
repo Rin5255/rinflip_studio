@@ -270,6 +270,34 @@ var INTRO_ONCE = false;   // true — показывать заставку од
         <label class="full">Что нужно (необязательно)
           <textarea class="ym-disable-keys" id="fTask" name="message" rows="3" maxlength="1000" placeholder="Например: сайт для кофейни с оплатой картой и СБП"></textarea>
         </label>
+        <div class="full insurance-choice">
+          <label class="insurance-toggle" for="fMortgage">
+            <input id="fMortgage" name="mortgage_insurance" type="checkbox" value="yes">
+            <span><strong>Нужно страхование ипотеки</strong><small>Поможем разобраться с условиями и обсудить подходящие варианты.</small></span>
+          </label>
+          <div class="insurance-fields" id="mortgageFields" hidden>
+            <div class="insurance-fields-head"><strong>Информация для подбора</strong><span>Заполните то, что уже знаете. Остальное уточним при общении.</span></div>
+            <label>В каком банке ипотека?
+              <input class="ym-disable-keys" id="fMortgageBank" name="mortgage_bank" type="text" maxlength="120" placeholder="Например, Сбер, ВТБ, Дом.РФ">
+            </label>
+            <label>Что нужно застраховать?
+              <select id="fMortgageType" name="mortgage_type">
+                <option value="">Выберите вариант</option>
+                <option value="Недвижимость">Недвижимость</option>
+                <option value="Жизнь и здоровье">Жизнь и здоровье</option>
+                <option value="Недвижимость и жизнь">Недвижимость и жизнь</option>
+                <option value="Пока не знаю, нужна консультация">Пока не знаю, нужна консультация</option>
+              </select>
+            </label>
+            <label>Остаток ипотечного кредита (примерно)
+              <input class="ym-disable-keys" id="fMortgageSum" name="mortgage_sum" type="text" inputmode="numeric" maxlength="40" placeholder="Например, 3 500 000 ₽">
+            </label>
+            <label>Когда заканчивается текущий полис?
+              <input class="ym-disable-keys" id="fMortgageDate" name="mortgage_date" type="text" maxlength="80" placeholder="Например, в марте 2027 или полиса пока нет">
+            </label>
+            <p class="insurance-note">Не отправляйте здесь паспортные данные, номера договоров и сканы документов — если понадобится, обсудим безопасный способ передачи отдельно.</p>
+          </div>
+        </div>
         <input id="fHp" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label class="full consent"><input id="fConsent" type="checkbox"><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
         <div class="full">
@@ -1045,21 +1073,42 @@ mail.href = "mailto:" + contacts.email; mail.textContent = contacts.email;
 // Форма заявки
 const orderForm = document.getElementById("orderForm");
 const fMsg = document.getElementById("fMsg");
+const mortgageToggle = document.getElementById("fMortgage");
+const mortgageFields = document.getElementById("mortgageFields");
+mortgageToggle.addEventListener("change", () => {
+  mortgageFields.hidden = !mortgageToggle.checked;
+  if (!mortgageToggle.checked) mortgageFields.querySelectorAll("input,select").forEach(el => { el.value = ""; el.classList.remove("err"); el.removeAttribute("aria-invalid"); });
+});
 orderForm.addEventListener("input", e => { if (e.target.classList.contains("err")){ e.target.classList.remove("err"); e.target.removeAttribute("aria-invalid"); } });
 orderForm.addEventListener("submit", async e => {
   e.preventDefault();
   if (document.getElementById("fHp").value) return;   // защита от ботов
   const nameEl = document.getElementById("fName"), contactEl = document.getElementById("fContact");
-  const data = { name: nameEl.value.trim(), contact: contactEl.value.trim(), task: document.getElementById("fTask").value.trim() };
+  const data = {
+    name: nameEl.value.trim(),
+    contact: contactEl.value.trim(),
+    task: document.getElementById("fTask").value.trim(),
+    mortgage: mortgageToggle.checked,
+    mortgageBank: document.getElementById("fMortgageBank").value.trim(),
+    mortgageType: document.getElementById("fMortgageType").value,
+    mortgageSum: document.getElementById("fMortgageSum").value.trim(),
+    mortgageDate: document.getElementById("fMortgageDate").value.trim()
+  };
   nameEl.classList.toggle("err", !data.name);
   contactEl.classList.toggle("err", !data.contact);
   nameEl.setAttribute("aria-invalid", String(!data.name));
   contactEl.setAttribute("aria-invalid", String(!data.contact));
   fMsg.className = "fmsg";
   if (!data.name || !data.contact){ fMsg.classList.add("bad"); fMsg.textContent = "Укажите имя и телефон или Telegram."; return; }
+  if (data.mortgage && !data.mortgageBank && !data.mortgageType){ fMsg.classList.add("bad"); fMsg.textContent = "Для заявки на страхование укажите банк или вид страхования."; return; }
   if (!document.getElementById("fConsent").checked){ fMsg.classList.add("bad"); fMsg.textContent = "Подтвердите согласие на обработку персональных данных."; return; }
-  const body = `Имя: ${data.name}\nКонтакт: ${data.contact}\nЗадача: ${data.task || "—"}`;
-  const mailto = "mailto:" + contacts.email + "?subject=" + encodeURIComponent("Заявка на сайт") + "&body=" + encodeURIComponent(body);
+  const mortgageMessage = data.mortgage
+    ? `\n\nЗАПРОС: СТРАХОВАНИЕ ИПОТЕКИ\nБанк: ${data.mortgageBank || "не указан"}\nЧто застраховать: ${data.mortgageType || "нужна консультация"}\nОстаток кредита: ${data.mortgageSum || "не указан"}\nОкончание полиса: ${data.mortgageDate || "не указано"}`
+    : "";
+  const fullMessage = `${data.task || "Без описания"}${mortgageMessage}`;
+  const subject = data.mortgage ? "Заявка на страхование ипотеки" : "Заявка с сайта RinFlip Studio";
+  const body = `Имя: ${data.name}\nКонтакт: ${data.contact}\nЗадача: ${fullMessage}`;
+  const mailto = "mailto:" + contacts.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   const btn = orderForm.querySelector("button[type=submit]");
   btn.disabled = true; btn.textContent = "Отправляем…";
   try{
@@ -1068,11 +1117,16 @@ orderForm.addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         access_key: contacts.web3formsKey,
-        subject: "Заявка с сайта RinFlip Studio",
+        subject,
         from_name: "RinFlip Studio",
         name: data.name,
         contact: data.contact,
-        message: data.task || "Без описания",
+        message: fullMessage,
+        request_type: data.mortgage ? "Страхование ипотеки" : "Обычная заявка",
+        mortgage_bank: data.mortgageBank,
+        mortgage_type: data.mortgageType,
+        mortgage_sum: data.mortgageSum,
+        mortgage_policy_end: data.mortgageDate,
         consent: "yes",
         botcheck: document.getElementById("fHp").value
       })

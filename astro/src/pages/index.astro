@@ -1,0 +1,141 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { offers, categories, works, faq } from '../data/site-data.js';
+
+const title = 'RinFlip Studio — сервисы и сайты для бизнеса';
+const description = 'Подбор сервисов для бизнеса, банковских предложений, страхования и разработка сайтов с подключением онлайн-оплаты.';
+const featuredOffers = offers.slice(0, 4);
+const featuredWorks = works.slice(0, 3);
+const featuredFaq = faq.slice(0, 4);
+const visibleCategories = categories.filter((item) => item.id !== 'all');
+---
+<SiteLayout title={title} description={description} canonical="https://rinflipstudio.ru/">
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <span class="eyebrow"><span class="status-dot"></span> Сервисы для бизнеса в одном месте</span>
+        <h1>Всё, чтобы запустить бизнес, <span>а не искать, с чего начать.</span></h1>
+        <p class="lead">Подбираем полезные сервисы, помогаем разобраться с предложениями партнеров и создаём сайты, на которых удобно принимать заявки и оплату.</p>
+        <div class="hero-actions">
+          <a class="button" href="/offers/">Смотреть предложения <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="/site/">Нужен сайт под ключ</a>
+        </div>
+        <div class="hero-proof">
+          <div><strong>01</strong><span>Финансовые сервисы</span></div>
+          <div><strong>02</strong><span>Подбор решений</span></div>
+          <div><strong>03</strong><span>Сайты и онлайн-оплата</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Снежинка RinFlip Studio">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-flake-wrap"><img src="/flake.webp" alt="" class="hero-flake" fetchpriority="high" /></div>
+        <span class="hero-chip chip-top">Бизнес-сервисы</span>
+        <span class="hero-chip chip-bottom">RinFlip Studio</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-strip" aria-label="Направления работы">
+    <div class="container home-strip-inner">
+      <span>Подбор партнерских сервисов</span><i></i><span>Регистрация ИП и РКО</span><i></i><span>Страхование</span><i></i><span>Разработка сайтов</span>
+    </div>
+  </section>
+
+  <section class="page-section home-section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Чем помогаем</span><h2>Основные направления</h2></div>
+        <p>Не нужно искать всё по отдельности. Выберите задачу — мы покажем подходящий раздел.</p>
+      </div>
+      <div class="card-grid home-service-grid">
+        <a class="content-card home-service-card" href="/offers/">
+          <span class="card-icon">↗</span><span class="service-index">01 / СЕРВИСЫ</span>
+          <h3>Финансовые решения</h3><p>Регистрация ИП, расчетные счета, карты и сервисы для повседневной работы бизнеса.</p><span class="card-link">Перейти к предложениям <b>→</b></span>
+        </a>
+        <a class="content-card home-service-card" href="/offers/#mobile">
+          <span class="card-icon">⌁</span><span class="service-index">02 / СВЯЗЬ</span>
+          <h3>Мобильная связь</h3><p>Тарифы и дополнительные возможности мобильных операторов, включая перенос номера.</p><span class="card-link">Выбрать связь <b>→</b></span>
+        </a>
+        <a class="content-card home-service-card" href="/offers/">
+          <span class="card-icon">◇</span><span class="service-index">03 / ЗАЩИТА</span>
+          <h3>Страхование</h3><p>Страховые продукты и помощь с выбором подходящего варианта под вашу ситуацию.</p><span class="card-link">Смотреть варианты <b>→</b></span>
+        </a>
+        <a class="content-card home-service-card" href="/site/">
+          <span class="card-icon">⌘</span><span class="service-index">04 / РАЗРАБОТКА</span>
+          <h3>Сайты под ключ</h3><p>Разработка сайта для бизнеса, формы заявок и подключение приема платежей.</p><span class="card-link">Подробнее о разработке <b>→</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section home-offers-section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Каталог</span><h2>Актуальные предложения</h2></div>
+        <p>Сравните основные условия и откройте подробности на отдельной странице каталога.</p>
+      </div>
+      <div class="home-category-row">
+        {visibleCategories.map((category) => <a class="home-category" href="/offers/"><span>{category.label}</span><small>{category.desc || 'Предложения партнеров'}</small></a>)}
+      </div>
+      <div class="offer-grid home-featured-offers">
+        {featuredOffers.map((offer) => <article class="offer-card">
+          <div class="offer-top">
+            {(offer.logo || offer.details?.image) && <img class="offer-logo" src={'/' + (offer.logo || offer.details.image)} alt="" loading="lazy" decoding="async" />}
+            <div><div class="pill-row">{offer.badges.map((badge) => <span class="pill">{badge}</span>)}</div><h2>{offer.name}</h2></div>
+          </div>
+          <ul>{offer.features.slice(0, 3).map((feature) => <li>{feature}</li>)}</ul>
+          <p><strong>Подходит:</strong> {offer.audience}</p>
+          <div class="offer-actions"><a class="button button-small" href="/offers/">Подробнее</a></div>
+          {offer.advertiser && <p class="legal-note">Реклама. {offer.advertiser}{offer.inn ? ' · ИНН ' + offer.inn : ''}{offer.eridText ? ' · ' + offer.eridText : ''}</p>}
+        </article>)}
+      </div>
+      <div class="home-center-action"><a class="button" href="/offers/">Открыть весь каталог <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container home-site-banner">
+      <div class="home-site-art"><div class="site-art-window"><div class="site-art-bar"><i></i><i></i><i></i></div><div class="site-art-content"><span></span><b></b><b></b><em></em></div></div><span class="site-art-tag">Сайт + оплата</span></div>
+      <div class="home-site-copy"><span class="eyebrow">Разработка под задачу</span><h2>Сайт, который не просто выглядит хорошо, а помогает продавать</h2><p>Создадим сайт для магазина, кофейни или сферы услуг. Продуманный путь клиента, адаптация под телефон, формы заявок и подключение оплаты картой или СБП.</p><div class="hero-actions"><a class="button" href="/site/">Как проходит разработка</a><a class="text-link" href="/works/">Посмотреть демо-проекты →</a></div></div>
+    </div>
+  </section>
+
+  <section class="page-section home-works-section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Портфолио</span><h2>Примеры сайтов</h2></div><p>Демонстрационные концепты для разных направлений бизнеса. Они показывают возможную структуру и подачу.</p></div>
+      <div class="work-grid">
+        {featuredWorks.map((work) => <article class="work-card">
+          <div class="work-cover"><img src={'/' + work.key + '-hero.webp'} alt={'Демо-сайт «' + work.name + '»'} loading="lazy" decoding="async" /></div>
+          <div class="work-body"><span class="eyebrow">{work.niche} · демо</span><h2>{work.name}</h2><p>{work.desc}</p><div class="feature-list">{work.feats.slice(0, 3).map((feature) => <span class="pill">{feature}</span>)}</div></div>
+        </article>)}
+      </div>
+      <div class="home-center-action"><a class="button button-secondary" href="/works/">Все примеры работ</a></div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Понятный процесс</span><h2>Как мы работаем</h2></div><p>От первого вопроса до выбранного решения или готового сайта — без лишних шагов.</p></div>
+      <div class="steps-grid home-steps">
+        <article class="step-card"><h3>Рассказываете о задаче</h3><p>Выбираете направление или описываете, что хотите запустить.</p></article>
+        <article class="step-card"><h3>Сравниваем варианты</h3><p>Показываем подходящие предложения и объясняем важные условия.</p></article>
+        <article class="step-card"><h3>Переходите к запуску</h3><p>Оформляете сервис у партнера или обсуждаете с нами разработку сайта.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section home-faq-section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">FAQ</span><h2>Частые вопросы</h2></div><a class="text-link" href="/faq/">Все вопросы и ответы →</a></div>
+      <div class="faq-list">{featuredFaq.map((item) => <details class="faq-item"><summary>{item.q}</summary><div class="faq-answer" set:html={item.a}></div></details>)}</div>
+    </div>
+  </section>
+
+  <section class="page-section home-last-cta">
+    <div class="container cta-band">
+      <div><span class="eyebrow">Давайте обсудим</span><h2>Не уверены, с чего начать?</h2><p>Расскажите о своей задаче. Поможем сориентироваться и подскажем следующий шаг.</p></div>
+      <a class="button" href="/contacts/">Обсудить задачу <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</SiteLayout>

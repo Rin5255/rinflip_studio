@@ -76,7 +76,7 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
         <p>Сравните основные условия и откройте подробности на отдельной странице каталога.</p>
       </div>
       <div class="home-category-row">
-        {visibleCategories.map((category) => <a class="home-category" href="/offers/"><span>{category.label}</span><small>{category.desc || 'Предложения партнеров'}</small></a>)}
+        {visibleCategories.map((category) => <a class="home-category" href={'/offers/#' + category.id}><span>{category.label}</span><small>{category.desc || 'Предложения партнеров'}</small></a>)}
       </div>
       <div class="offer-grid home-featured-offers">
         {featuredOffers.map((offer) => <article class="offer-card">

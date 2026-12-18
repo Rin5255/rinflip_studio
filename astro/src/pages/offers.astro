@@ -60,15 +60,16 @@ const filters = categories.filter((category) => category.id !== 'all');
 <script is:inline>
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const offerCards = [...document.querySelectorAll('#offer-grid [data-categories]')];
-  const initialFilter = location.hash.startsWith('#') ? location.hash.slice(1).replace(/^filter-/, '') : '';
-  const initialButton = filterButtons.find((button) => button.dataset.filter === initialFilter);
-  if (initialButton) initialButton.click();
-  filterButtons.forEach((button) => button.addEventListener('click', () => {
+  const applyFilter = (button) => {
     const selected = button.dataset.filter;
     filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
     offerCards.forEach((card) => {
       const categories = (card.dataset.categories || '').split(' ');
       card.hidden = selected !== 'all' && !categories.includes(selected);
     });
-  }));
+  };
+  filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button)));
+  const initialFilter = location.hash.startsWith('#') ? location.hash.slice(1).replace(/^filter-/, '') : '';
+  const initialButton = filterButtons.find((button) => button.dataset.filter === initialFilter);
+  if (initialButton) applyFilter(initialButton);
 </script>

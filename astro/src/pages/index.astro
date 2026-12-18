@@ -259,6 +259,7 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
     const fuggler = document.getElementById('home-fuggler');
     const fugglerInner = document.getElementById('home-fuggler-inner');
     if (!intro || !comp || !target) return;
+    root.classList.add('home-intro-active');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const flakes = [];
@@ -291,6 +292,7 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
       }, 450);
     };
     if (reduced) {
+      root.classList.remove('home-intro-active');
       intro.remove();
       if (fuggler) fuggler.classList.add('is-visible');
     } else {

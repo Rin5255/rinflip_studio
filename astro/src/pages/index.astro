@@ -4,7 +4,7 @@ import { offers, categories, works, faq } from '../data/site-data.js';
 
 const title = 'RinFlip Studio — сервисы и сайты для бизнеса';
 const description = 'Подбор сервисов для бизнеса, банковских предложений, страхования и разработка сайтов с подключением онлайн-оплаты.';
-const featuredOffers = offers.slice(0, 4);
+const featuredOffers = [...offers.filter((offer) => offer.categories.includes('rko')).slice(0, 2), ...offers.filter((offer) => offer.categories.includes('mobile')).slice(0, 1), ...offers.filter((offer) => !offer.categories.includes('rko') && !offer.categories.includes('mobile')).slice(0, 1)];
 const featuredWorks = works.slice(0, 3);
 const featuredFaq = faq.slice(0, 4);
 const visibleCategories = categories.filter((item) => item.id !== 'all');

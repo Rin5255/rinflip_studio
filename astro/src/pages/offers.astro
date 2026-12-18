@@ -16,7 +16,7 @@ const filters = categories.filter((category) => category.id !== 'all');
     <div class="section-head"><div><h2>Партнерские предложения</h2><p>Фильтруйте карточки по категориям. Условия и юридическая информация сохранены из текущего каталога.</p></div></div>
     <div class="filter-row" role="group" aria-label="Фильтр предложений">
       <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Все предложения</button>
-      {filters.map((category) => <button class="filter-button" type="button" data-filter={category.id} aria-pressed="false">{category.label}</button>)}
+      {filters.map((category) => <button class="filter-button" type="button" data-filter={category.id} id={'filter-' + category.id} aria-pressed="false">{category.label}</button>)}
     </div>
     <div class="offer-grid" id="offer-grid">
       {offers.map((offer) => {
@@ -60,6 +60,9 @@ const filters = categories.filter((category) => category.id !== 'all');
 <script is:inline>
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const offerCards = [...document.querySelectorAll('#offer-grid [data-categories]')];
+  const initialFilter = location.hash.startsWith('#') ? location.hash.slice(1).replace(/^filter-/, '') : '';
+  const initialButton = filterButtons.find((button) => button.dataset.filter === initialFilter);
+  if (initialButton) initialButton.click();
   filterButtons.forEach((button) => button.addEventListener('click', () => {
     const selected = button.dataset.filter;
     filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));

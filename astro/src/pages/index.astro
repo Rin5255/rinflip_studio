@@ -10,6 +10,15 @@ const featuredFaq = faq.slice(0, 4);
 const visibleCategories = categories.filter((item) => item.id !== 'all');
 ---
 <SiteLayout title={title} description={description} canonical="https://rinflipstudio.ru/">
+  <div class="home-intro" id="home-intro" aria-label="Анимация снежинки">
+    <div class="home-intro-bg"></div>
+    <div class="home-intro-snow" id="home-intro-snow"></div>
+    <div class="home-intro-comp" id="home-intro-comp">
+      <img src="/flake.webp" alt="" />
+    </div>
+  </div>
+  <div class="home-snow" id="home-snow" aria-hidden="true"></div>
+  <button class="home-snow-toggle" id="home-snow-toggle" type="button" aria-label="Включить или выключить снег" title="Снег">❄</button>
   <section class="home-hero">
     <div class="container home-hero-grid">
       <div class="home-hero-copy">
@@ -29,7 +38,12 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
       <div class="hero-visual" aria-label="Снежинка RinFlip Studio">
         <div class="hero-orbit orbit-one"></div>
         <div class="hero-orbit orbit-two"></div>
-        <div class="hero-flake-wrap"><img src="/flake.webp" alt="" class="hero-flake" fetchpriority="high" /></div>
+        <div class="hero-flake-wrap home-perch" id="home-perch">
+          <img src="/flake.webp" alt="" class="hero-flake" fetchpriority="high" />
+          <button class="home-fuggler" id="home-fuggler" type="button" aria-label="Прыгнуть Fuggler">
+            <span class="home-fuggler-inner" id="home-fuggler-inner"><img src="/fuggler-snowman.png" alt="" draggable="false" /></span>
+          </button>
+        </div>
         <span class="hero-chip chip-top">Бизнес-сервисы</span>
         <span class="hero-chip chip-bottom">RinFlip Studio</span>
       </div>
@@ -232,5 +246,107 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
     };
     restart.addEventListener('click', () => { step = 0; answers = []; render(); });
     render();
+  })();
+</script>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const intro = document.getElementById('home-intro');
+    const comp = document.getElementById('home-intro-comp');
+    const target = document.getElementById('home-perch');
+    const snowLayer = document.getElementById('home-intro-snow');
+    const fuggler = document.getElementById('home-fuggler');
+    const fugglerInner = document.getElementById('home-fuggler-inner');
+    if (!intro || !comp || !target) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flakes = [];
+    for (let i = 0; i < (window.innerWidth < 640 ? 14 : 24); i++) {
+      const flake = document.createElement('i');
+      const size = 3 + Math.random() * 6;
+      flake.className = 'home-intro-flake';
+      flake.style.left = (Math.random() * 100) + '%';
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+      flake.style.animationDuration = (7 + Math.random() * 7) + 's';
+      flake.style.animationDelay = (-Math.random() * 10) + 's';
+      snowLayer.append(flake);
+      flakes.push(flake);
+    }
+    const bounds = target.getBoundingClientRect();
+    const size = bounds.width;
+    const scale = Math.max(1.25, Math.min(2.6, window.innerHeight * .62 / size, window.innerWidth * .78 / size));
+    comp.style.width = comp.style.height = size + 'px';
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const transform = (x, y, s) => 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + s + ')';
+    const finish = () => {
+      intro.classList.add('is-fading');
+      window.setTimeout(() => {
+        intro.remove();
+        root.classList.remove('home-intro-active');
+        if (fuggler) fuggler.classList.add('is-visible');
+      }, 450);
+    };
+    if (reduced) {
+      intro.remove();
+      if (fuggler) fuggler.classList.add('is-visible');
+    } else {
+      comp.animate([
+        { transform: transform(centerX, centerY, scale * .35), opacity: 0 },
+        { transform: transform(centerX, centerY, scale), opacity: 1 }
+      ], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+      const spin = comp.animate(
+        [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }],
+        { duration: 1150, delay: 100, easing: 'cubic-bezier(.12,.6,.2,1)', fill: 'both' }
+      );
+      window.setTimeout(() => {
+        const rect = target.getBoundingClientRect();
+        const current = getComputedStyle(comp).transform;
+        comp.animate([
+          { transform: current === 'none' ? transform(centerX, centerY, scale) : current },
+          { transform: transform(rect.left + rect.width / 2, rect.top + rect.height / 2, 1) }
+        ], { duration: 650, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'both' });
+        intro.querySelector('.home-intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: 100, fill: 'both' });
+        snowLayer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both' });
+        window.setTimeout(finish, 680);
+      }, 1280);
+      intro.addEventListener('click', () => {
+        spin.cancel();
+        finish();
+      }, { once: true });
+    }
+
+    if (fuggler && fugglerInner) {
+      const jump = () => fugglerInner.animate([
+        { transform: 'translateY(0) scale(1,1)' },
+        { transform: 'scale(1.1,.9)', offset: .25 },
+        { transform: 'translateY(-12%) scale(.95,1.08)', offset: .55 },
+        { transform: 'translateY(0) scale(1,1)' }
+      ], { duration: 600, easing: 'ease-out' });
+      fuggler.addEventListener('click', jump);
+    }
+
+    const snow = document.getElementById('home-snow');
+    const toggle = document.getElementById('home-snow-toggle');
+    if (snow && toggle) {
+      for (let i = 0; i < 32; i++) {
+        const flake = document.createElement('i');
+        const px = 2 + Math.random() * 5;
+        flake.className = 'home-falling-flake';
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.width = flake.style.height = px + 'px';
+        flake.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+        flake.style.animationDuration = (9 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (-Math.random() * 18) + 's';
+        snow.append(flake);
+      }
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('home-no-snow');
+        toggle.setAttribute('aria-pressed', String(document.body.classList.contains('home-no-snow')));
+      });
+    }
   })();
 </script>

@@ -263,7 +263,7 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const flakes = [];
-    for (let i = 0; i < (window.innerWidth < 640 ? 14 : 24); i++) {
+    for (let i = 0; i < (window.innerWidth < 640 ? 8 : 14); i++) {
       const flake = document.createElement('i');
       const size = 3 + Math.random() * 6;
       flake.className = 'home-intro-flake';
@@ -278,44 +278,49 @@ const visibleCategories = categories.filter((item) => item.id !== 'all');
     }
     const bounds = target.getBoundingClientRect();
     const size = bounds.width;
-    const scale = Math.max(1.25, Math.min(2.6, window.innerHeight * .62 / size, window.innerWidth * .78 / size));
+    const scale = Math.max(1.25, Math.min(2.35, window.innerHeight * .58 / size, window.innerWidth * .72 / size));
     comp.style.width = comp.style.height = size + 'px';
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
-    const transform = (x, y, s) => 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + s + ')';
+    const transform = (x, y, s) => 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%) scale(' + s + ')';
     const finish = () => {
       intro.classList.add('is-fading');
       window.setTimeout(() => {
         intro.remove();
         root.classList.remove('home-intro-active');
         if (fuggler) fuggler.classList.add('is-visible');
-      }, 450);
+      }, 320);
     };
     if (reduced) {
       root.classList.remove('home-intro-active');
       intro.remove();
       if (fuggler) fuggler.classList.add('is-visible');
     } else {
-      comp.animate([
-        { transform: transform(centerX, centerY, scale * .35), opacity: 0 },
-        { transform: transform(centerX, centerY, scale), opacity: 1 }
-      ], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+      const rect = target.getBoundingClientRect();
+      const landingX = rect.left + rect.width / 2;
+      const landingY = rect.top + rect.height / 2;
+      const travel = comp.animate([
+        { transform: transform(centerX, centerY, scale * .38), opacity: 0, offset: 0 },
+        { transform: transform(centerX, centerY, scale), opacity: 1, offset: .18 },
+        { transform: transform(centerX, centerY, scale), opacity: 1, offset: .48 },
+        { transform: transform(landingX, landingY, 1), opacity: 1, offset: 1 }
+      ], {
+        duration: 1850,
+        easing: 'cubic-bezier(.22,.72,.2,1)',
+        fill: 'both'
+      });
       const spin = comp.querySelector('img').animate(
         [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }],
-        { duration: 1150, delay: 100, easing: 'cubic-bezier(.12,.6,.2,1)', fill: 'both' }
+        { duration: 1050, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'both' }
       );
-      window.setTimeout(() => {
-        const rect = target.getBoundingClientRect();
-        const current = getComputedStyle(comp).transform;
-        comp.animate([
-          { transform: current === 'none' ? transform(centerX, centerY, scale) : current },
-          { transform: transform(rect.left + rect.width / 2, rect.top + rect.height / 2, 1) }
-        ], { duration: 650, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'both' });
-        intro.querySelector('.home-intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: 100, fill: 'both' });
-        snowLayer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both' });
-        window.setTimeout(finish, 680);
-      }, 1280);
+      travel.onfinish = () => {
+        spin.cancel();
+        intro.querySelector('.home-intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'both' });
+        snowLayer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: 'both' });
+        finish();
+      };
       intro.addEventListener('click', () => {
+        travel.cancel();
         spin.cancel();
         finish();
       }, { once: true });

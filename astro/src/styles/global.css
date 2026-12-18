@@ -399,3 +399,27 @@ body.home-no-snow .home-snow-toggle { color:var(--muted); }
 @media(max-width:760px) {
   .home-fuggler { top:17% !important; width:clamp(48px,10vw,62px) !important; }
 }
+
+
+/* Не показываем неподвижную снежинку под анимированной: один видимый объект за раз */
+html.home-intro-active .home-perch > .hero-flake {
+  visibility:hidden !important;
+}
+.home-intro-comp {
+  contain:layout paint;
+  backface-visibility:hidden;
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+}
+.home-intro-comp img {
+  display:block;
+  backface-visibility:hidden;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.home-intro-bg,.home-intro-snow {
+  will-change:opacity;
+}
+.home-intro-flake {
+  box-shadow:none;
+}

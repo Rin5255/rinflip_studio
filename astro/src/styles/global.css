@@ -371,3 +371,31 @@ body.home-no-snow .home-snow-toggle { color:var(--muted); }
   .home-intro { display:none; }
   .home-falling-flake,.home-intro-flake { animation:none; }
 }
+
+
+/* Снежинка без стеклянного шара: Fuggler стоит прямо на верхнем луче */
+.hero-orbit { display:none !important; }
+.hero-flake-wrap.home-perch {
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.home-perch::before { display:none !important; }
+.home-perch .hero-flake-wrap { background:transparent !important; }
+.home-perch .hero-flake {
+  filter:drop-shadow(0 8px 18px rgba(56,189,248,.24));
+}
+.home-fuggler {
+  left:50% !important;
+  top:17% !important;
+  transform:translate(-50%,-88%) !important;
+  width:clamp(54px,5.5vw,74px) !important;
+}
+.home-fuggler img {
+  filter:drop-shadow(0 3px 4px rgba(10,16,32,.48)) !important;
+}
+@media(max-width:760px) {
+  .home-fuggler { top:17% !important; width:clamp(48px,10vw,62px) !important; }
+}

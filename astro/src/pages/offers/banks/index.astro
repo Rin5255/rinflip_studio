@@ -14,6 +14,14 @@ import { countLabel } from '../../../lib/utils.js';
 const page = CATEGORY_PAGES.banks;
 const rko = offersByCategory('rko');
 const cards = offersByCategory('cards');
+// на странице два блока, и часть офферов попадает в оба: id-якорь оставляем только у первого
+const seenAnchors = new Set<string>();
+const anchorFor = (slug: string): string | false => {
+  if (seenAnchors.has(slug)) return false;
+  seenAnchors.add(slug);
+  return slug;
+};
+
 const groups = [
   { title: 'Регистрация ИП и расчётный счёт', description: 'Открытие счёта и помощь с регистрацией бизнеса.', items: rko },
   { title: 'Дебетовые карты', description: 'Карты с кэшбэком и бесплатным обслуживанием.', items: cards },
@@ -78,7 +86,7 @@ const breadcrumbsLd = {
             <span class="catalog-count">{countLabel(group.items.length)}</span>
           </div>
           <div class="offer-grid">
-            {group.items.map((offer) => <OfferCard offer={offer} />)}
+            {group.items.map((offer) => <OfferCard offer={offer} anchor={anchorFor(offer.slug)} />)}
           </div>
         </div>
       </section>

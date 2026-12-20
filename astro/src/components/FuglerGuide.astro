@@ -1,0 +1,40 @@
+---
+// Фуглер-помощник: сидит в углу и молчит, пока на него не нажмут.
+// После нажатия облетает экран и выдаёт подсказки по текущей странице.
+// Подсказки и логику полёта см. в /fugler.js
+---
+
+<div class="fugler-guide" data-fugler-guide>
+  <div class="fg-bubble" id="fg-bubble" data-fg-bubble role="dialog" aria-label="Подсказка Фуглера" hidden>
+    <div class="fg-head">
+      <span class="fg-ava" aria-hidden="true">
+        <img src="/fuggler-winter.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
+      </span>
+      <strong>Фуглер подсказывает</strong>
+      <button class="fg-close" type="button" data-fg-close aria-label="Скрыть подсказку">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <p class="fg-text" data-fg-text aria-live="polite"></p>
+    <div class="fg-actions">
+      <a class="fg-link" data-fg-link hidden></a>
+      <button class="fg-next" type="button" data-fg-next>Ещё подсказка</button>
+    </div>
+  </div>
+
+  <button
+    class="fg-mascot"
+    type="button"
+    data-fg-toggle
+    aria-expanded="false"
+    aria-controls="fg-bubble"
+    aria-label="Фуглер — талисман студии и помощник по сайту. Нажмите, и он подскажет, где что лежит"
+    title="Нажмите — Фуглер подскажет, с чего начать"
+  >
+    <span class="fg-halo" aria-hidden="true"></span>
+    <img src="/fuggler-winter.webp" alt="" width="132" height="132" loading="lazy" decoding="async" />
+    <span class="fg-badge" aria-hidden="true">?</span>
+  </button>
+</div>

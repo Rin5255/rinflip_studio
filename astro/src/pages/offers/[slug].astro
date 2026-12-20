@@ -44,6 +44,7 @@ const breadcrumbsLd = {
       items={[{ href: '/offers/', label: 'Предложения' }, { label: offer.name }]}
     />
     <div class="page-hero-meta">
+      {offer.top && <span class="pill pill--top">№{offer.top} в подборке RinFlip</span>}
       {offer.badges?.map((badge: string) => <span class="pill">{badge}</span>)}
       {offer.audience && <span class="pill pill--muted">{offer.audience}</span>}
     </div>

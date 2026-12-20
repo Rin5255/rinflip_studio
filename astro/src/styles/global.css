@@ -1086,3 +1086,47 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   21. Метки целевого действия (ЦД): простое / среднее / непростое
+   ========================================================================== */
+.cd-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform 0.2s var(--ease);
+}
+.cd-chip::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+}
+.cd-chip--light { color: #0f766e; background: #d8f5ec; border-color: #a7e3d2; }
+.cd-chip--medium { color: #9a5b06; background: #fdf0d5; border-color: #f2d9a6; }
+.cd-chip--heavy { color: #7c3a1d; background: #fbe9e2; border-color: #f0cdbf; }
+:root[data-theme="dark"] .cd-chip--light { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.34); }
+:root[data-theme="dark"] .cd-chip--medium { color: #fcd34d; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.34); }
+:root[data-theme="dark"] .cd-chip--heavy { color: #fca98a; background: rgba(239, 68, 68, 0.13); border-color: rgba(239, 68, 68, 0.3); }
+.top-card:hover .cd-chip { transform: translateY(-1px); }
+
+/* та же метка внутри пилюли каталога */
+.pill--cd { font-weight: 800; }
+.pill--cd-light { color: #0f766e; background: #d8f5ec; border-color: #a7e3d2; }
+.pill--cd-medium { color: #9a5b06; background: #fdf0d5; border-color: #f2d9a6; }
+.pill--cd-heavy { color: #7c3a1d; background: #fbe9e2; border-color: #f0cdbf; }
+:root[data-theme="dark"] .pill--cd-light { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.34); }
+:root[data-theme="dark"] .pill--cd-medium { color: #fcd34d; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.34); }
+:root[data-theme="dark"] .pill--cd-heavy { color: #fca98a; background: rgba(239, 68, 68, 0.13); border-color: rgba(239, 68, 68, 0.3); }
+
+/* строка ЦД в карточке витрины */
+.top-cd {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted);
+}
+
+/* блок ЦД на странице оффера */
+.cd-block {
+  border-left: 3px solid var(--brand);
+  background: linear-gradient(100deg, rgba(14, 165, 233, 0.07), transparent 65%);
+}
+.cd-block-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; font-size: 16px; }
+.cd-block p:last-child { margin-bottom: 0; }

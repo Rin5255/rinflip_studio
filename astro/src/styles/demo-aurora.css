@@ -322,3 +322,32 @@
 @media (prefers-reduced-motion: reduce) {
   .aur-blob, .aur-stars, .aur-hero-media img, .aur-float, .aur-marquee, .aur-success-mark { animation: none !important; }
 }
+
+/* ---------- телефон ---------- */
+@media (max-width: 720px) {
+  /* анимация размытых пятен — самая дорогая операция на телефоне:
+     пятна остаются, но статичными */
+  .aur-blob, .aur-stars, .aur-hero-media img, .aur-float { animation: none; }
+  .aur-marquee { animation-duration: 60s; }
+}
+@media (max-width: 560px) {
+  /* 16px в полях: iOS не приближает страницу при фокусе */
+  .aur-field input { font-size: 16px; }
+  .aur-hero-inner { padding-block: 30px 26px; }
+  .aur-hero h1 { font-size: 29px; }
+  .aur-hero-media img { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .aur-float { padding: 10px 13px; font-size: 11.5px; }
+  .aur-float--rating { left: 6px; top: 8%; }
+  .aur-float--stock { right: 6px; }
+  .aur-panel { padding: 16px; border-radius: 18px; }
+  .aur-opt { padding: 12px 13px; gap: 11px; }
+  .aur-opt-name { font-size: 14px; }
+  .aur-size { padding: 12px 13px; }
+  .aur-extra { padding: 12px 13px; }
+  .aur-summary { padding: 18px; border-radius: 20px; }
+  .aur-review { flex: 0 0 min(300px, 84vw); }
+  .aur-dialog-inner { padding: 20px; }
+  .aur-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .aur-section { padding-block: 40px; }
+  .aur-final { border-radius: 22px; }
+}

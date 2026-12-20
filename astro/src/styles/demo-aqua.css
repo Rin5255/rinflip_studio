@@ -296,3 +296,27 @@
 @media (prefers-reduced-motion: reduce) {
   .aq-marquee { animation: none; }
 }
+
+/* ---------- телефон ---------- */
+@media (max-width: 560px) {
+  /* 16px в полях: iOS не приближает страницу при фокусе */
+  .aq-field input { font-size: 16px; }
+  .aq-top { padding-block: 12px; gap: 8px 12px; }
+  .aq-logo { font-size: 16px; }
+  .aq-logo span { width: 30px; height: 30px; border-radius: 9px; font-size: 14px; }
+  .aq-phone { font-size: 13px; }
+  .aq-hero-inner { padding-block: 26px 20px; }
+  .aq-hero h1 { font-size: 27px; max-width: none; }
+  .aq-hero-actions .aq-btn { flex: 1 1 auto; }
+  .aq-card { padding: 16px 15px; border-radius: 18px; }
+  .aq-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .aq-slot { min-height: 44px; padding: 10px 4px; font-size: 13px; }
+  .aq-day { min-height: 40px; }
+  .aq-nav-buttons { flex-wrap: wrap; }
+  .aq-nav-buttons .aq-btn { flex: 1 1 auto; }
+  .aq-review { width: 240px; padding: 15px; }
+  .aq-total b { font-size: 23px; }
+  .aq-section { padding-block: 40px; }
+  .aq-final { border-radius: 20px; }
+  .aq-done { padding: 24px 12px; }
+}

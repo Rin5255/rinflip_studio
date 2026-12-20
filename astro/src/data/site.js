@@ -1,0 +1,69 @@
+// Общие настройки сайта: контакты, интеграции, оператор, навигация.
+// Меняя контакт или ключ формы здесь, вы меняете их на всех страницах сразу.
+
+export const SITE = {
+  name: 'RinFlip Studio',
+  tagline: 'Сервисы для бизнеса',
+  url: 'https://rinflipstudio.ru',
+  lang: 'ru',
+  description:
+    'Подбор банковских и платежных решений для бизнеса: РКО, регистрация ИП, интернет-эквайринг, страхование и сайты с приемом оплаты.',
+  contacts: {
+    telegram: 'https://t.me/flyzes_hg',
+    telegramLabel: '@flyzes_hg',
+    email: 'rinflip_studio@mail.ru',
+  },
+  // Отправка заявок. Ключ Web3Forms публичный по своей природе —
+  // в личном кабинете сервиса стоит ограничить домен отправки.
+  form: {
+    endpoint: 'https://api.web3forms.com/submit',
+    key: '4f6eaf3a-407c-451c-8f2c-699de6478cec',
+    subject: 'Заявка с сайта RinFlip Studio',
+    mortgageSubject: 'Заявка на страхование ипотеки — RinFlip Studio',
+  },
+  metrika: {
+    id: 114885905,
+    counterVar: 'disableYaCounter114885905',
+  },
+  operator: {
+    name: 'Магсумов Риналь Русланович',
+    status: 'самозанятый',
+    inn: '164514332838',
+    email: 'rinflip_studio@mail.ru',
+    policyDate: '3 декабря 2026 г.',
+  },
+};
+
+// Основная навигация. Первый уровень — по разделам сайта.
+export const NAV = [
+  { href: '/', label: 'Главная' },
+  { href: '/offers/', label: 'Предложения' },
+  { href: '/site/', label: 'Сайты' },
+  { href: '/works/', label: 'Работы' },
+  { href: '/faq/', label: 'Вопросы' },
+  { href: '/contacts/', label: 'Контакты' },
+];
+
+// Подразделы каталога — используются в шапке каталога и в мобильном меню.
+export const CATALOG_NAV = [
+  { href: '/offers/', label: 'Все предложения' },
+  { href: '/offers/banks/', label: 'Банки и счета' },
+  { href: '/offers/mobile/', label: 'Мобильная связь' },
+  { href: '/offers/insurance/', label: 'Страхование' },
+  { href: '/offers/subscriptions/', label: 'Подписки' },
+];
+
+// Все статические маршруты — для sitemap.xml и внутренних проверок.
+export const ROUTES = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/offers/', changefreq: 'weekly', priority: '0.9' },
+  { path: '/offers/banks/', changefreq: 'weekly', priority: '0.8' },
+  { path: '/offers/mobile/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/offers/insurance/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/offers/subscriptions/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/site/', changefreq: 'monthly', priority: '0.9' },
+  { path: '/works/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/faq/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/contacts/', changefreq: 'yearly', priority: '0.6' },
+  { path: '/privacy/', changefreq: 'yearly', priority: '0.3' },
+];

@@ -1,0 +1,28 @@
+---
+import { QUIZ } from '../data/content.js';
+---
+
+<div class="quiz" data-quiz>
+  <div class="quiz-top">
+    <div class="quiz-progress" role="none"><span data-quiz-bar></span></div>
+    <span class="quiz-label" data-quiz-label>Шаг 1 из {QUIZ.steps.length}</span>
+  </div>
+
+  <h3 class="quiz-question" data-quiz-question>{QUIZ.steps[0].question}</h3>
+  <div class="quiz-options" data-quiz-options></div>
+
+  <div class="quiz-nav">
+    <button class="button button-ghost button-small" type="button" data-quiz-back hidden>Назад</button>
+    <button class="button button-secondary button-small" type="button" data-quiz-restart hidden>Начать заново</button>
+  </div>
+
+  <noscript>
+    <p class="quiz-hint">
+      Подбор работает с включённым JavaScript. Все предложения доступны в <a class="text-link" href="/offers/">каталоге</a>.
+    </p>
+  </noscript>
+  <p class="quiz-hint">Подбор бесплатный. На этом шаге мы не собираем персональные данные.</p>
+</div>
+
+<script is:inline type="application/json" id="quiz-data" set:html={JSON.stringify(QUIZ)}></script>
+<script is:inline src="/home.js" defer></script>

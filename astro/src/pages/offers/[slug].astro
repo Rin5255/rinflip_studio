@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers, legalFor, categoryById, CATEGORY_PATHS } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return offers.map((offer) => ({ params: { slug: offer.slug }, props: { offer } }));
+}
+
+const { offer } = Astro.props;
+const category = categoryById(offer.categories[0]);
+const categoryHref = CATEGORY_PATHS[offer.categories[0]] || '/offers/';
+const details = offer.details || {};
+const isExternal = Boolean(offer.url);
+const topic = offer.leadTopic || `Заявка: ${offer.name}`;
+const ctaHref = isExternal ? offer.url : `/contacts/?topic=${encodeURIComponent(topic)}#form`;
+const related = offers.filter((item) => item.slug !== offer.slug && item.categories[0] === offer.categories[0]).slice(0, 2);
+
+const title = `${offer.name} — условия и как оформить`;
+const description =
+  (details.lead || offer.features?.[0] || offer.name).slice(0, 155) +
+  ' Подбор бесплатный, условия устанавливает партнёр.';
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: offer.name, item: `${SITE.url}/offers/${offer.slug}/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow={category?.label || 'Предложение'} title={offer.name} lead={details.lead}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: offer.name }]}
+    />
+    <div class="page-hero-meta">
+      {offer.badges?.map((badge: string) => <span class="pill">{badge}</span>)}
+      {offer.audience && <span class="pill pill--muted">{offer.audience}</span>}
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container detail-layout">
+      <div class="detail-sections">
+        {
+          details.image && (
+            <div class="detail-block detail-block--media media-card">
+              <img
+                src={`/${details.image}`}
+                alt={`${offer.name}: рекламный материал партнёра`}
+                width="800"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )
+        }
+
+        {
+          details.sections?.map((section: any) => (
+            <div class="detail-block">
+              <h2>{section.title}</h2>
+              <ul>
+                {section.items.map((item: string) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+
+        {
+          details.images?.length > 0 && (
+            <div class="detail-block">
+              <h2>Материалы партнёра</h2>
+              <div class="detail-gallery">
+                {details.images.map((src: string) => (
+                  <img
+                    src={`/${src}`}
+                    alt={`${offer.name}: баннер партнёра`}
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          details.gallery?.length > 0 && (
+            <div class="detail-block">
+              <h2>Как это выглядит</h2>
+              <div class="detail-gallery">
+                {details.gallery.map((image: any) => (
+                  <img
+                    src={`/${image.src}`}
+                    alt={image.cap || offer.name}
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+              {details.galleryNote && <p class="small muted mt-sm">{details.galleryNote}</p>}
+            </div>
+          )
+        }
+
+        {
+          details.note && (
+            <p class="small muted">{details.note}</p>
+          )
+        }
+      </div>
+
+      <aside class="detail-aside">
+        <div class="detail-block">
+          <h2>Что важно знать</h2>
+          <ul class="feature-list">
+            {offer.features?.map((feature: string) => <li>{feature}</li>)}
+          </ul>
+          {offer.promo && <p class="small muted mt-md">Промокод: <strong>{offer.promo}</strong></p>}
+          <div class="hero-actions mt-lg">
+            <a
+              class="button button-wide"
+              href={ctaHref}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'sponsored noopener' : undefined}
+            >
+              {isExternal ? 'Перейти на сайт партнёра' : 'Оставить заявку'}
+            </a>
+            <a class="button button-secondary button-wide" href={`/contacts/?topic=${encodeURIComponent(`Вопрос по предложению: ${offer.name}`)}#form`}>
+              Задать вопрос
+            </a>
+          </div>
+        </div>
+
+        <div class="detail-block">
+          <h2>Реклама</h2>
+          <p class="legal-note">{legalFor(offer)}</p>
+          <p class="small muted mt-sm">
+            Условия продукта и решение по заявке определяет партнёр. Информация не является публичной офертой.
+          </p>
+        </div>
+
+        <div class="detail-block">
+          <h2>Вернуться в каталог</h2>
+          <p class="small muted">Больше вариантов в этом направлении.</p>
+          <a class="link-arrow" href={categoryHref}>Смотреть ещё</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section section--soft section--tight">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Похожие предложения</h2>
+              <p>Из той же категории — можно сравнить условия.</p>
+            </div>
+          </div>
+          <div class="offer-grid">
+            {related.map((item: any) => <OfferCard offer={item} compact={true} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    title="Нужна помощь с выбором?"
+    text="Расскажите задачу — сравним условия и подскажем, что подойдёт именно вам."
+    primary={{ href: '/contacts/', label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

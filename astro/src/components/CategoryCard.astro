@@ -1,0 +1,20 @@
+---
+import { categoryPath } from '../data/offers.js';
+import { countLabel } from '../lib/utils.js';
+
+interface Props {
+  category: { id: string; label: string; desc?: string };
+  count: number;
+}
+const { category, count } = Astro.props;
+const href = categoryPath(category.id);
+---
+
+<a class="category-card" href={href}>
+  <div class="category-top">
+    <h3>{category.label}</h3>
+    <span class="category-count">{countLabel(count)}</span>
+  </div>
+  {category.desc && <p>{category.desc}</p>}
+  <span class="category-arrow">Смотреть предложения →</span>
+</a>

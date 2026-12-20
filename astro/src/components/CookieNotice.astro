@@ -1,0 +1,14 @@
+---
+import { SITE } from '../data/site.js';
+---
+
+<aside class="cookie-notice" id="cookie-notice" role="dialog" aria-label="Уведомление о cookie" data-metrika={SITE.metrika.id}>
+  <p>
+    Мы используем файлы cookie и «Яндекс Метрику», чтобы сайт работал лучше. Аналитика подключается только с вашего
+    согласия. Подробнее — в <a href="/privacy/">политике конфиденциальности</a>.
+  </p>
+  <div class="cookie-actions">
+    <button class="button button-small" type="button" data-cookie="yes">Принять</button>
+    <button class="button button-ghost button-small" type="button" data-cookie="no">Отказаться</button>
+  </div>
+</aside>

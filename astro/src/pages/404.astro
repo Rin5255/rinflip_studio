@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site.js';
+
+const links = [
+  { href: '/offers/', label: 'Каталог предложений' },
+  { href: '/site/', label: 'Разработка сайтов' },
+  { href: '/works/', label: 'Портфолио' },
+  { href: '/faq/', label: 'Частые вопросы' },
+];
+---
+
+<BaseLayout
+  title="Страница не найдена"
+  description="Такой страницы нет. Вернитесь на главную или выберите нужный раздел."
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1>Такой страницы нет</h1>
+      <p class="lead">
+        Возможно, ссылка устарела или в адресе опечатка. Вот что можно посмотреть вместо неё.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/">На главную</a>
+        <a class="button button-secondary" href={SITE.contacts.telegram} target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <h2 class="visually-hidden">Полезные разделы</h2>
+      <div class="grid grid-4">
+        {links.map((link) => <a class="category-card" href={link.href}><h3>{link.label}</h3><span class="category-arrow">Перейти →</span></a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

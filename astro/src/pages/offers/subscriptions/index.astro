@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CatalogTabs from '../../../components/CatalogTabs.astro';
+import OfferCard from '../../../components/OfferCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { offersByCategory } from '../../../data/offers.js';
+import { CATEGORY_PAGES } from '../../../data/content.js';
+import { SITE } from '../../../data/site.js';
+
+const page = CATEGORY_PAGES.subscriptions;
+const items = offersByCategory('subs');
+const steps = [
+  { step: '01', title: 'Переходите по ссылке', text: 'Промокод и условия активации указаны на странице партнёра.' },
+  { step: '02', title: 'Активируете промокод', text: 'Вводите его в личном кабинете сервиса — подписка подключается к вашему аккаунту.' },
+  { step: '03', title: 'Смотрите и слушаете', text: 'Подписка действует в течение оплаченного периода; продление — по желанию.' },
+];
+
+const title = 'Мультиподписки по промокоду: Кинопоиск и другие сервисы';
+const description =
+  'Подписки на Кинопоиск и другие сервисы по промокоду: фильмы, сериалы, музыка и книги в одной подписке. Как активировать промокод и кому подходит акция.';
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: page.title, item: `${SITE.url}/offers/subscriptions/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Подписки' }]}
+    />
+    <div class="page-hero-meta">
+      <span class="pill">промокод</span>
+      <span class="pill pill--muted">Кинопоиск</span>
+    </div>
+  </PageHero>
+
+  <div class="container">
+    <CatalogTabs />
+  </div>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Предложение</h2>
+          <p>Промокод и срок действия акции указаны в карточке и на странице сервиса.</p>
+        </div>
+      </div>
+      <div class="offer-grid">{items.map((offer) => <OfferCard offer={offer} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Как активировать промокод</h2>
+          <p>Три шага. Условия акции, срок действия и список сервисов определяет партнёр.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {steps.map((item) => (
+          <article class="card">
+            <span class="card-icon">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Важно</span>
+        <h2>Кому подходит акция</h2>
+        <p class="lead">
+          Промокоды рассчитаны на новых пользователей или тех, кто не был подписчиком длительное время. Если акция не
+          сработала, сервис предложит стандартные условия — их можно посмотреть перед оплатой.
+        </p>
+        <a class="link-arrow" href="/offers/">Другие предложения</a>
+      </div>
+      <div class="card">
+        <h3>Что мы не делаем</h3>
+        <ul class="feature-list">
+          <li>Не продаём подписки напрямую — оформление идёт на стороне сервиса</li>
+          <li>Не запрашиваем данные вашего аккаунта</li>
+          <li>Не обещаем безлимитный доступ: условия задаёт партнёр</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Нужна другая подписка или сервис?"
+    text="Напишите, что ищете, — подскажем доступные варианты у партнёров."
+    primary={{ href: '/contacts/', label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

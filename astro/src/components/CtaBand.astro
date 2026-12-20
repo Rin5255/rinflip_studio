@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  primary: { href: string; label: string; external?: boolean };
+  secondary?: { href: string; label: string; external?: boolean };
+}
+const { title, text, primary, secondary } = Astro.props;
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="hero-actions">
+        <a
+          class="button"
+          href={primary.href}
+          target={primary.external ? '_blank' : undefined}
+          rel={primary.external ? 'noopener' : undefined}
+        >
+          {primary.label}
+        </a>
+        {
+          secondary && (
+            <a
+              class="button button-secondary"
+              href={secondary.href}
+              target={secondary.external ? '_blank' : undefined}
+              rel={secondary.external ? 'noopener' : undefined}
+            >
+              {secondary.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

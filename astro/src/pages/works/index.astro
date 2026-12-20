@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { WORKS_PAGE } from '../../data/content.js';
+import { works } from '../../data/works.js';
+import { SITE } from '../../data/site.js';
+
+const page = WORKS_PAGE;
+
+const title = 'Портфолио: концепты сайтов для бизнеса';
+const description =
+  'Шесть концептов сайтов: кофейня с онлайн-заказом, цветочный магазин, студия, школа, бар и языковая школа. Структура, типографика и сценарии заказа.';
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Портфолио', item: `${SITE.url}/works/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Портфолио' }]} />
+    <div class="page-hero-meta">
+      <span class="pill">{works.length} концептов</span>
+      <span class="pill pill--muted">адаптив</span>
+      <span class="pill pill--muted">заявки и оплата</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Шесть концептов</h2>
+          <p>Разверните карточку, чтобы посмотреть описание и фрагменты страниц.</p>
+        </div>
+      </div>
+      <div class="work-grid">
+        {works.map((work) => <WorkCard work={work} />)}
+      </div>
+      <p class="small muted mt-lg">{page.note}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft section--tight">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Подход</span>
+        <h2>Что общего у этих проектов</h2>
+        <p class="lead">
+          Понятная структура, аккуратная типографика и один главный сценарий на экране. Никаких каруселей ради каруселей
+          и декоративных блоков, которые мешают читать.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="benefit">
+          <h3>Сценарий вместо украшений</h3>
+          <p>Сначала — что человек должен сделать, потом — как это выглядит.</p>
+        </article>
+        <article class="benefit">
+          <h3>Мобильный первый</h3>
+          <p>Каждый концепт проверен на узких экранах: кнопки, формы, меню.</p>
+        </article>
+        <article class="benefit">
+          <h3>Готово к запуску</h3>
+          <p>Формы, оплата и аналитика подключаются на этапе сборки, а не «потом».</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Сделаем сайт под вашу задачу"
+    text="Покажем похожие сценарии и предложим структуру. Оценка стоимости — после брифа, без скрытых доплат."
+    primary={{ href: '/site/', label: 'Как мы работаем' }}
+    secondary={{ href: '/contacts/?topic=' + encodeURIComponent('Нужен сайт') + '#form', label: 'Оставить заявку' }}
+  />
+</BaseLayout>

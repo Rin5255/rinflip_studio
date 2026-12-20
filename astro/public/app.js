@@ -1,0 +1,224 @@
+/* Базовые сценарии: тема, мобильное меню, cookie и аналитика, снег, Фуглер. */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const store = {
+    get(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    },
+  };
+
+  /* ---------- тема ---------- */
+  const themeButton = document.querySelector('[data-theme-toggle]');
+  const applyThemeLabel = () => {
+    if (!themeButton) return;
+    const isDark = root.dataset.theme === 'dark';
+    themeButton.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    themeButton.setAttribute('title', isDark ? 'Светлая тема' : 'Тёмная тема');
+  };
+  if (themeButton) {
+    applyThemeLabel();
+    themeButton.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      store.set('theme', next);
+      applyThemeLabel();
+    });
+  }
+
+  /* ---------- мобильное меню ---------- */
+  const mobileNav = document.querySelector('[data-mobile-nav]');
+  if (mobileNav) {
+    mobileNav.addEventListener('click', (event) => {
+      if (event.target.closest('a') && !event.target.closest('summary')) mobileNav.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') mobileNav.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (mobileNav.open && !mobileNav.contains(event.target)) mobileNav.open = false;
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) mobileNav.open = false;
+    });
+  }
+
+  /* ---------- cookie и Яндекс.Метрика ---------- */
+  const notice = document.getElementById('cookie-notice');
+  const metrikaId = Number(notice?.dataset?.metrika || 0);
+
+  const loadMetrika = () => {
+    if (window.__rfMetrika || !metrikaId) return;
+    window.__rfMetrika = true;
+    window.ym =
+      window.ym ||
+      function () {
+        (window.ym.a = window.ym.a || []).push(arguments);
+      };
+    window.ym.l = Number(new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://mc.yandex.ru/metrika/tag.js';
+    script.onload = () => {
+      window.ym(metrikaId, 'init', {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true,
+      });
+    };
+    document.head.appendChild(script);
+  };
+
+  const showNotice = () => notice && notice.classList.add('is-visible');
+  const hideNotice = () => notice && notice.classList.remove('is-visible');
+
+  if (notice) {
+    const choice = store.get('cookie_consent');
+    if (choice === 'yes') loadMetrika();
+    else if (choice !== 'no') showNotice();
+
+    notice.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-cookie]');
+      if (!button) return;
+      const value = button.getAttribute('data-cookie');
+      store.set('cookie_consent', value);
+      hideNotice();
+      if (value === 'yes') loadMetrika();
+    });
+  }
+
+  document.querySelectorAll('[data-cookie-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      hideNotice();
+      showNotice();
+      notice?.querySelector('[data-cookie]')?.focus();
+    });
+  });
+
+  /* ---------- снег ---------- */
+  const snowLayer = document.getElementById('snow-layer');
+  const snowCanvas = document.getElementById('snow-canvas');
+  const snowToggle = document.querySelector('[data-snow-toggle]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let snowRunning = false;
+  let snowFrame = 0;
+  let flakes = [];
+  let ctx = null;
+  let snowW = 0;
+  let snowH = 0;
+
+  const buildFlake = () => ({
+    x: Math.random() * snowW,
+    y: Math.random() * snowH,
+    r: 0.8 + Math.random() * 1.8,
+    vy: 0.25 + Math.random() * 0.7,
+    vx: -0.18 + Math.random() * 0.36,
+    a: 0.25 + Math.random() * 0.45,
+    phase: Math.random() * Math.PI * 2,
+  });
+
+  const paintSnow = () => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, snowW, snowH);
+    for (const flake of flakes) {
+      flake.phase += 0.01;
+      flake.y += flake.vy;
+      flake.x += flake.vx + Math.sin(flake.phase) * 0.22;
+      if (flake.y - flake.r > snowH) {
+        flake.y = -flake.r;
+        flake.x = Math.random() * snowW;
+      }
+      if (flake.x < -flake.r) flake.x = snowW + flake.r;
+      if (flake.x > snowW + flake.r) flake.x = -flake.r;
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(163, 216, 250, ${flake.a})`;
+      ctx.fill();
+    }
+    snowFrame = window.requestAnimationFrame(paintSnow);
+  };
+
+  const resizeSnow = () => {
+    if (!snowCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowW = window.innerWidth;
+    snowH = window.innerHeight;
+    snowCanvas.width = Math.floor(snowW * dpr);
+    snowCanvas.height = Math.floor(snowH * dpr);
+    ctx = snowCanvas.getContext('2d');
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.max(14, Math.min(46, Math.round(snowW / 30)));
+    flakes = Array.from({ length: count }, buildFlake);
+  };
+
+  const startSnow = () => {
+    if (!snowLayer || !snowCanvas || snowRunning || reduceMotion.matches) return;
+    if (typeof window.requestAnimationFrame !== 'function') return;
+    snowRunning = true;
+    snowLayer.hidden = false;
+    resizeSnow();
+    snowFrame = window.requestAnimationFrame(paintSnow);
+  };
+
+  const stopSnow = () => {
+    snowRunning = false;
+    window.cancelAnimationFrame(snowFrame);
+    if (snowLayer) snowLayer.hidden = true;
+  };
+
+  const syncSnowButton = () => {
+    if (!snowToggle) return;
+    const on = store.get('snow') !== 'off' && !reduceMotion.matches;
+    snowToggle.setAttribute('aria-pressed', String(on));
+    snowToggle.textContent = on ? 'Снег включён' : 'Снег выключен';
+  };
+
+  if (snowToggle) {
+    syncSnowButton();
+    snowToggle.addEventListener('click', () => {
+      const on = store.get('snow') === 'off';
+      store.set('snow', on ? 'on' : 'off');
+      if (on) startSnow();
+      else stopSnow();
+      syncSnowButton();
+    });
+  }
+
+  if (snowCanvas && store.get('snow') !== 'off') startSnow();
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    if (!snowRunning) return;
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resizeSnow, 180);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (snowRunning) stopSnow();
+    } else if (snowToggle && store.get('snow') !== 'off') {
+      startSnow();
+    }
+  });
+
+  reduceMotion.addEventListener?.('change', () => {
+    if (reduceMotion.matches) stopSnow();
+    else if (snowToggle && store.get('snow') !== 'off') startSnow();
+    syncSnowButton();
+  });
+
+  /* ---------- Фуглер ---------- */
+  const fuggler = document.querySelector('[data-fuggler]');
+  if (fuggler) {
+    fuggler.addEventListener('click', () => {
+      if (fuggler.classList.contains('is-jumping')) return;
+      fuggler.classList.add('is-jumping');
+      window.setTimeout(() => fuggler.classList.remove('is-jumping'), 650);
+    });
+  }
+})();

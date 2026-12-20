@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CatalogTabs from '../../../components/CatalogTabs.astro';
+import OfferCard from '../../../components/OfferCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { offersByCategory, soonWithoutOffers } from '../../../data/offers.js';
+import { CATEGORY_PAGES } from '../../../data/content.js';
+import { SITE } from '../../../data/site.js';
+
+const page = CATEGORY_PAGES.insurance;
+const items = offersByCategory('insurance');
+const mortgage = page.mortgage;
+// Ипотеку оформляем через форму — в «скоро» её не дублируем.
+const soon = soonWithoutOffers.filter((item) => item.name !== 'Страхование ипотеки');
+
+const title = 'Страхование: ОСАГО, КАСКО и страхование ипотеки';
+const description =
+  'Подбор и оформление ОСАГО и КАСКО, помощь со страхованием ипотеки: что застраховать, какие документы нужны, как продлить полис. Заявка без лишних данных.';
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: page.title, item: `${SITE.url}/offers/insurance/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Страхование' }]}
+    />
+    <div class="page-hero-meta">
+      <span class="pill">ОСАГО</span>
+      <span class="pill">КАСКО</span>
+      <span class="pill pill--muted">ипотека</span>
+    </div>
+  </PageHero>
+
+  <div class="container">
+    <CatalogTabs />
+  </div>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Полисы для автомобиля</h2>
+          <p>Помогаем подобрать полис и оформить заявку. Итоговую стоимость рассчитывает страховая компания.</p>
+        </div>
+      </div>
+      <div class="offer-grid">{items.map((offer) => <OfferCard offer={offer} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Ипотека</span>
+        <h2>{mortgage.title}</h2>
+        <p class="lead">{mortgage.text}</p>
+        <ul class="feature-list feature-list--spaced">
+          {mortgage.bullets.map((bullet: string) => <li>{bullet}</li>)}
+        </ul>
+        <a class="button" href={mortgage.cta.href}>{mortgage.cta.label}</a>
+      </div>
+      <div class="card">
+        <h3>Что потребуется для заявки</h3>
+        <ul class="feature-list">
+          <li>Название банка, в котором оформлена ипотека</li>
+          <li>Что нужно застраховать: недвижимость, жизнь и здоровье или всё сразу</li>
+          <li>Примерный остаток кредита</li>
+          <li>Когда заканчивается текущий полис</li>
+        </ul>
+        <p class="small muted mt-sm">
+          Паспортные данные, номер кредитного договора и сканы документов на этом этапе не нужны.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>{page.soonTitle}</h2>
+          <p>Эти направления пока подбираем вручную — можно оставить заявку сейчас.</p>
+        </div>
+        <a class="link-arrow" href="/contacts/">Оставить заявку</a>
+      </div>
+      <ul class="soon-list">
+        {soon.map((item) => (
+          <li class="soon-item">
+            <strong>{item.name}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Не уверены, какой полис нужен?"
+    text="Опишите ситуацию — объясним разницу между программами и подскажем, что требует банк."
+    primary={{ href: '/contacts/?topic=' + encodeURIComponent('Нужна консультация по страхованию') + '#form', label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

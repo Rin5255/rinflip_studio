@@ -3,7 +3,6 @@
 (() => {
   'use strict';
 
-  const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsIo = 'IntersectionObserver' in window;
 

@@ -1,5 +1,5 @@
-// Шесть демонстрационных концептов. Разметка макета собирается компонентом WorkMock.astro,
-// картинки лежат в public: ${key}-hero.webp и ${key}-item-1..4.webp.
+// Шесть демонстрационных концептов. Картинки лежат в public:
+// ${key}-hero.webp (800×676) и ${key}-item-1..4.webp (400×300).
 export const works = [
   {
     key: "svechi",

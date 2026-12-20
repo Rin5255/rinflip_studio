@@ -296,6 +296,38 @@ p:last-child { margin-bottom: 0; }
 html:not(.js) .hero-fuggler { opacity: 1; transform: none; pointer-events: auto; }
 .hero-fuggler img { width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(8, 13, 24, 0.35)); -webkit-user-drag: none; user-select: none; }
 .hero-fuggler.is-jumping img { animation: fugglerJump 0.6s var(--ease); }
+
+/* Фуглер живой: слегка покачивается, реагирует на курсор и иногда трюкачит */
+.hero-fuggler { transform-origin: 50% 100%; will-change: transform; cursor: pointer; }
+.hero-fuggler img {
+  transform: rotate(var(--fuggler-tilt, 0deg)) translateY(var(--fuggler-lift, 0px));
+  transition: transform 0.28s var(--ease);
+}
+.hero-fuggler.is-alive { animation: fugglerIdle 5.4s ease-in-out infinite; }
+@keyframes fugglerIdle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  32% { transform: translateY(-3px) rotate(-1.6deg); }
+  68% { transform: translateY(-1px) rotate(1.6deg); }
+}
+.hero-fuggler.is-trick-spin { animation: fugglerTrickSpin 1.35s var(--ease); }
+@keyframes fugglerTrickSpin {
+  0% { transform: none; }
+  55% { transform: translateY(-16px) rotate(360deg); }
+  100% { transform: none; }
+}
+.hero-fuggler.is-trick-squash { animation: fugglerTrickSquash 1.15s var(--ease); }
+@keyframes fugglerTrickSquash {
+  0%, 100% { transform: none; }
+  25% { transform: scaleY(0.86) scaleX(1.08); }
+  62% { transform: translateY(-18px) scaleY(1.06) scaleX(0.96); }
+}
+.hero-fuggler.is-trick-sway { animation: fugglerTrickSway 1.45s var(--ease); }
+@keyframes fugglerTrickSway {
+  0%, 100% { transform: none; }
+  18% { transform: rotate(-9deg); }
+  46% { transform: rotate(9deg); }
+  72% { transform: rotate(-5deg); }
+}
 @keyframes flakeTurn { to { transform: rotate(360deg); } }
 @keyframes fugglerJump {
   0%, 100% { transform: translateY(0) rotate(0); }
@@ -708,7 +740,7 @@ html.intro-done .hero-perch { opacity: 1; transition: none; }
   .intro { display: none !important; }
   .snow-layer { display: none !important; }
   .hero-perch img { animation: none; }
-  .hero-fuggler, .hero-fuggler img { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+  .hero-fuggler, .hero-fuggler img { opacity: 1 !important; transform: none !important; pointer-events: auto !important; animation: none !important; }
 }
 @media print {
   .site-header, .site-footer, .cookie-notice, .snow-layer, .intro, .hero-actions, .quiz-nav { display: none !important; }

@@ -59,16 +59,17 @@
 
     const animation = introFlake.animate(
       [
-        { transform: `translate(${startX}px, ${startY}px) scale(.68) rotate(0deg)`, opacity: 0, offset: 0 },
-        { transform: `translate(${startX}px, ${startY}px) scale(1) rotate(140deg)`, opacity: 1, offset: 0.3 },
-        { transform: `translate(${startX}px, ${startY}px) scale(1.04) rotate(320deg)`, opacity: 1, offset: 0.52 },
+        { transform: `translate(${startX}px, ${startY}px) scale(.62) rotate(-30deg)`, opacity: 0, offset: 0 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1) rotate(150deg)`, opacity: 1, offset: 0.24 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1.05) rotate(330deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1.02) rotate(420deg)`, opacity: 1, offset: 0.62 },
         {
-          transform: `translate(${targetX}px, ${targetY}px) scale(${scale}) rotate(430deg)`,
+          transform: `translate(${targetX}px, ${targetY}px) scale(${scale}) rotate(540deg)`,
           opacity: 1,
           offset: 1,
         },
       ],
-      { duration: 1500, easing: 'cubic-bezier(.36,0,.24,1)', fill: 'both' }
+      { duration: 2200, easing: 'cubic-bezier(.34,0,.22,1)', fill: 'both' }
     );
 
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>

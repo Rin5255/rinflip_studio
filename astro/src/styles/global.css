@@ -263,7 +263,7 @@ p:last-child { margin-bottom: 0; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(620px 320px at 82% 4%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 72%),
-    radial-gradient(520px 300px at 4% 88%, color-mix(in srgb, #6366f1 9%, transparent), transparent 74%);
+    radial-gradient(520px 300px at 4% 88%, color-mix(in srgb, #f0b429 11%, transparent), transparent 74%);
 }
 .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: clamp(26px, 4vw, 52px); align-items: center; }
 .hero-copy h1 { max-width: 15ch; }
@@ -810,7 +810,7 @@ html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22p
 .read-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 90; pointer-events: none; background: transparent; }
 .read-progress span {
   display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
-  background: linear-gradient(90deg, var(--brand), #a78bfa);
+  background: linear-gradient(90deg, #38bdf8 0 68%, #f7c948 68% 100%);
   transition: transform 0.12s linear;
 }
 
@@ -837,7 +837,7 @@ html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22p
   pointer-events: none; z-index: 0;
   background:
     radial-gradient(closest-side, color-mix(in srgb, var(--brand) 20%, transparent), transparent 78%) 78% 8% / 46% 60% no-repeat,
-    radial-gradient(closest-side, color-mix(in srgb, #a78bfa 18%, transparent), transparent 78%) 12% 84% / 42% 54% no-repeat;
+    radial-gradient(closest-side, color-mix(in srgb, #f7c948 20%, transparent), transparent 78%) 12% 84% / 42% 54% no-repeat;
   opacity: 0.9;
 }
 .hero > * { position: relative; z-index: 1; }
@@ -956,9 +956,9 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .top-band-glow {
   position: absolute; inset: -30% -20% auto -20%; height: 520px; z-index: -1;
   background:
-    radial-gradient(38% 55% at 22% 40%, rgba(14, 165, 233, 0.22), transparent 70%),
-    radial-gradient(32% 50% at 74% 30%, rgba(139, 92, 246, 0.16), transparent 72%),
-    radial-gradient(30% 45% at 50% 66%, rgba(16, 185, 129, 0.14), transparent 74%);
+    radial-gradient(38% 55% at 22% 40%, rgba(14, 165, 233, 0.2), transparent 70%),
+    radial-gradient(32% 50% at 74% 30%, rgba(247, 201, 72, 0.18), transparent 72%),
+    radial-gradient(30% 45% at 50% 66%, rgba(148, 163, 184, 0.16), transparent 74%);
 }
 :root[data-theme="dark"] .top-band-glow { opacity: 0.72; }
 @keyframes topGlowDrift {
@@ -987,7 +987,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 /* анимированная рамка при наведении и фокусе внутри */
 .top-card::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(139, 92, 246, 0.7), rgba(16, 185, 129, 0.8));
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(247, 201, 72, 0.8), rgba(148, 163, 184, 0.75));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity 0.3s var(--ease); pointer-events: none;
@@ -1006,7 +1006,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   position: absolute; top: 12px; right: 14px;
   display: grid; place-items: center; width: 34px; height: 34px;
   border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
   box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
   animation: topRankPulse 4.2s var(--ease) infinite;
 }
@@ -1015,8 +1015,12 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   border: 2px solid rgba(14, 165, 233, 0.4);
   animation: topRankHalo 4.2s var(--ease) infinite;
 }
-.top-card:nth-child(1) .top-rank { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 18px rgba(239, 68, 68, 0.34); }
-.top-card:nth-child(1) .top-rank::after { border-color: rgba(239, 68, 68, 0.42); }
+.top-card:nth-child(1) .top-rank { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34); color: #241a02; }
+.top-card:nth-child(1) .top-rank::after { border-color: rgba(245, 158, 11, 0.42); }
+.top-card:nth-child(3) .top-rank,
+.top-card:nth-child(4) .top-rank { background: linear-gradient(135deg, #a8b3c4, #6b7a90); box-shadow: 0 6px 16px rgba(100, 116, 139, 0.28); }
+.top-card:nth-child(3) .top-rank::after,
+.top-card:nth-child(4) .top-rank::after { border-color: rgba(148, 163, 184, 0.42); }
 @keyframes topRankPulse {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-3px) rotate(-4deg); }
@@ -1074,7 +1078,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 /* метка места в подборке «Самые выгодные» на странице оффера */
 .pill--top {
   color: #fff; border-color: transparent;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
   box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
   font-weight: 700;
 }
@@ -1253,7 +1257,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .process-num {
   display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 10px;
   border-radius: 50%; font-size: 12.5px; font-weight: 800; color: #fff;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
 }
 .process-item h3 { margin: 0 0 6px; font-size: 16px; }
 .process-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
@@ -1400,7 +1404,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .fg-badge {
   position: absolute; top: -2px; right: -2px; width: 23px; height: 23px;
   display: grid; place-items: center; border-radius: 50%;
-  background: linear-gradient(140deg, var(--brand), #6366f1); color: #fff;
+  background: linear-gradient(140deg, #38bdf8, #0284c7); color: #fff;
   font-size: 12px; font-weight: 800; line-height: 1;
   box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
   animation: fgBadge 3.2s ease-in-out infinite;
@@ -1494,7 +1498,7 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .section-head h2 { position: relative; padding-bottom: 14px; }
 .section-head h2::after {
   content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--brand), color-mix(in srgb, #6366f1 70%, transparent));
+  background: linear-gradient(90deg, #38bdf8 0 62%, #f7c948 62% 100%);
   transform-origin: left; animation: ruleGrow 0.8s var(--ease) both;
 }
 @keyframes ruleGrow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
@@ -1570,9 +1574,9 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.62) 100%);
   --glass-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
   --glass-blur: 16px;
-  --aurora-1: #7dd3fc;
-  --aurora-2: #c4b5fd;
-  --aurora-3: #a7f3d0;
+  --aurora-1: #e8edf4;
+  --aurora-2: #bfe3fb;
+  --aurora-3: #fbe7a8;
 }
 :root[data-theme="dark"] {
   --glass-bg: rgba(18, 28, 47, 0.5);
@@ -1582,9 +1586,9 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   --glass-top: rgba(255, 255, 255, 0.14);
   --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(125, 211, 252, 0.09) 100%);
   --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-  --aurora-1: #0ea5e9;
-  --aurora-2: #8b5cf6;
-  --aurora-3: #10b981;
+  --aurora-1: #2a3444;
+  --aurora-2: #0e7bb5;
+  --aurora-3: #b47b1a;
 }
 
 /* фон, который просвечивает сквозь стекло.
@@ -1593,9 +1597,9 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .aurora-bg {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    radial-gradient(52vmax 48vmax at 6% -10%, color-mix(in srgb, var(--aurora-1) 58%, transparent), transparent 64%),
-    radial-gradient(46vmax 44vmax at 94% 0%, color-mix(in srgb, var(--aurora-2) 46%, transparent), transparent 66%),
-    radial-gradient(50vmax 46vmax at 64% 106%, color-mix(in srgb, var(--aurora-3) 46%, transparent), transparent 68%);
+    radial-gradient(52vmax 48vmax at 6% -10%, color-mix(in srgb, var(--aurora-1) 80%, transparent), transparent 66%),
+    radial-gradient(46vmax 44vmax at 92% 2%, color-mix(in srgb, var(--aurora-2) 42%, transparent), transparent 66%),
+    radial-gradient(50vmax 46vmax at 62% 104%, color-mix(in srgb, var(--aurora-3) 46%, transparent), transparent 68%);
   opacity: 0.9;
 }
 :root[data-theme="dark"] .aurora-bg { opacity: 0.75; }

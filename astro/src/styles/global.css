@@ -288,7 +288,7 @@ p:last-child { margin-bottom: 0; }
 }
 .hero-fuggler {
   position: relative; z-index: 2; width: clamp(74px, 8vw, 96px);
-  margin-bottom: -14px; padding: 0; border: 0; background: none;
+  margin-bottom: 0; padding: 0; border: 0; background: none;
   opacity: 0; transform: translateY(8px) scale(0.94); pointer-events: none;
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
@@ -296,11 +296,6 @@ p:last-child { margin-bottom: 0; }
 html:not(.js) .hero-fuggler { opacity: 1; transform: none; pointer-events: auto; }
 .hero-fuggler img { width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(8, 13, 24, 0.35)); -webkit-user-drag: none; user-select: none; }
 .hero-fuggler.is-jumping img { animation: fugglerJump 0.6s var(--ease); }
-.hero-scene-note {
-  margin-top: 22px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--card); color: var(--muted); font-size: 12px; text-align: center;
-}
-.hero-scene-note strong { color: var(--text); }
 @keyframes flakeTurn { to { transform: rotate(360deg); } }
 @keyframes fugglerJump {
   0%, 100% { transform: translateY(0) rotate(0); }
@@ -684,7 +679,6 @@ html.intro-done .hero-perch { opacity: 1; transition: none; }
   .quiz-options { grid-template-columns: 1fr; }
   .contact-form { grid-template-columns: 1fr; }
   .mortgage-fields { grid-template-columns: 1fr; }
-  .hero-scene-note { display: none; }
   .work-cover { aspect-ratio: 16 / 10; }
   .page-hero h1 { max-width: none; }
 }

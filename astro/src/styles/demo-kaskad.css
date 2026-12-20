@@ -13,8 +13,11 @@
   --ks-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   background: var(--ks-bg);
   color: var(--ks-ink);
+  color-scheme: light;
 }
-.ks h1, .ks h2, .ks h3 { letter-spacing: -0.03em; }
+.ks h1, .ks h2, .ks h3, .ks h4 { letter-spacing: -0.03em; }
+.ks h1, .ks h2, .ks h3, .ks h4 { color: var(--ks-ink); }
+.ks .ks-final h2, .ks .ks-final h3 { color: #fff; }
 .ks-wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
 .ks-section { padding-block: clamp(44px, 6vw, 84px); position: relative; }
 .ks-eyebrow {

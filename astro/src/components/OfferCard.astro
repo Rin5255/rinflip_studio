@@ -5,8 +5,11 @@ import { translit } from '../lib/utils.js';
 interface Props {
   offer: Record<string, any>;
   compact?: boolean;
+  /** якорь карточки; false — не выводить id (когда оффер на странице повторяется) */
+  anchor?: string | false;
 }
-const { offer, compact = false } = Astro.props;
+const { offer, compact = false, anchor } = Astro.props;
+const anchorId = anchor === false ? undefined : anchor || offer.slug;
 
 const detailHref = `/offers/${offer.slug}/`;
 const isExternal = Boolean(offer.url);
@@ -32,7 +35,7 @@ const searchIndex = `${baseIndex} ${translit(baseIndex)}`.replace(/\s+/g, ' ').t
 <article
   class="offer-card"
   data-reveal
-  id={offer.slug}
+  id={anchorId}
   data-offer-card
   data-category={offer.categories.join(' ')}
   data-search={searchIndex}

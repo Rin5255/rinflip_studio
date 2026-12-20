@@ -1,0 +1,62 @@
+---
+// Галерея со свайпом: горизонтальная прокрутка со снапом, кнопки, точки и счётчик.
+// Работает и мышью (перетаскивание), и пальцем, и с клавиатуры.
+interface Item {
+  src: string;
+  cap?: string;
+}
+
+interface Props {
+  items: Item[];
+  label?: string;
+  note?: string;
+  eager?: boolean;
+}
+
+const { items, label = 'Галерея', note, eager = false } = Astro.props;
+---
+
+<div class="swipe" data-gallery>
+  <div
+    class="swipe-track"
+    data-track
+    role="group"
+    aria-roledescription="карусель"
+    aria-label={label}
+    tabindex="0"
+  >
+    {
+      items.map((item, index) => (
+        <figure class="swipe-slide" data-slide>
+          <img
+            src={`/${item.src}`}
+            alt={item.cap || `${label}: снимок ${index + 1}`}
+            width="800"
+            height="600"
+            loading={eager && index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            draggable="false"
+          />
+          {item.cap && <figcaption>{item.cap}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="swipe-ui">
+    <button class="swipe-btn" type="button" data-prev aria-label="Предыдущий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"></path>
+      </svg>
+    </button>
+    <div class="swipe-dots" data-dots aria-hidden="true"></div>
+    <span class="swipe-count" data-count aria-live="polite">1 / {items.length}</span>
+    <button class="swipe-btn" type="button" data-next aria-label="Следующий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+
+  {note && <p class="small muted mt-sm">{note}</p>}
+</div>

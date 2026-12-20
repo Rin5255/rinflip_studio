@@ -1,6 +1,6 @@
 // Публикация собранного сайта в корень репозитория (GitHub Pages legacy: ветка test, путь /).
 // Использование: npm run publish:root   → сборка + копирование dist/* в корень репозитория.
-import { cp, readdir } from 'node:fs/promises';
+import { cp, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,10 @@ if (!existsSync(dist)) {
 const copy = async (from, to) => {
   await cp(from, to, { recursive: true, force: true });
 };
+
+// Собранные стили и скрипты имеют хеш в имени: старые версии удаляем, чтобы не копился мусор.
+const assetsDir = path.join(root, 'assets');
+if (existsSync(assetsDir)) await rm(assetsDir, { recursive: true, force: true });
 
 // Обновляем только то, что есть в сборке; исходники (astro/) и служебные файлы не трогаем.
 const entries = await readdir(dist, { withFileTypes: true });

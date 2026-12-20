@@ -10,7 +10,7 @@ const { category, count } = Astro.props;
 const href = categoryPath(category.id);
 ---
 
-<a class="category-card" href={href}>
+<a class="category-card" href={href} data-reveal>
   <div class="category-top">
     <h3>{category.label}</h3>
     <span class="category-count">{countLabel(count)}</span>

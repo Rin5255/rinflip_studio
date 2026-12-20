@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import OfferCard from '../../components/OfferCard.astro';
+import SwipeGallery from '../../components/SwipeGallery.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { offers, legalFor, categoryById, CATEGORY_PATHS } from '../../data/offers.js';
 import { SITE } from '../../data/site.js';
@@ -53,7 +54,7 @@ const breadcrumbsLd = {
       <div class="detail-sections">
         {
           details.image && (
-            <div class="detail-block detail-block--media media-card">
+            <div class="detail-block detail-block--media media-card" data-reveal>
               <img
                 src={`/${details.image}`}
                 alt={`${offer.name}: рекламный материал партнёра`}
@@ -68,7 +69,7 @@ const breadcrumbsLd = {
 
         {
           details.sections?.map((section: any) => (
-            <div class="detail-block">
+            <div class="detail-block" data-reveal>
               <h2>{section.title}</h2>
               <ul>
                 {section.items.map((item: string) => <li>{item}</li>)}
@@ -79,7 +80,7 @@ const breadcrumbsLd = {
 
         {
           details.images?.length > 0 && (
-            <div class="detail-block">
+            <div class="detail-block" data-reveal>
               <h2>Материалы партнёра</h2>
               <div class="detail-gallery">
                 {details.images.map((src: string) => (
@@ -99,21 +100,15 @@ const breadcrumbsLd = {
 
         {
           details.gallery?.length > 0 && (
-            <div class="detail-block">
+            <div class="detail-block" data-reveal>
               <h2>Как это выглядит</h2>
-              <div class="detail-gallery">
-                {details.gallery.map((image: any) => (
-                  <img
-                    src={`/${image.src}`}
-                    alt={image.cap || offer.name}
-                    width="400"
-                    height="300"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
-              </div>
-              {details.galleryNote && <p class="small muted mt-sm">{details.galleryNote}</p>}
+              <p class="small muted">Листайте свайпом, стрелками или точками — все варианты по кругу.</p>
+              <SwipeGallery
+                items={details.gallery}
+                label={`${offer.name}: варианты оформления`}
+                note={details.galleryNote}
+                eager={true}
+              />
             </div>
           )
         }

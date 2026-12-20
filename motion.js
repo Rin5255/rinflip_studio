@@ -1,5 +1,5 @@
-/* Анимации интерфейса: появление блоков при прокрутке, прогресс чтения,
-   «сжатие» шапки, параллакс, наклон карточек и счётчики чисел. */
+/* Анимации интерфейса: появление блоков при прокрутке,
+   «сжатие» шапки, наклон карточек и счётчики чисел. */
 (() => {
   'use strict';
 
@@ -7,35 +7,15 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsIo = 'IntersectionObserver' in window;
 
-  /* ---------- прогресс чтения ---------- */
-  const progress = document.createElement('div');
-  progress.className = 'read-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  progress.innerHTML = '<span></span>';
-  document.body.append(progress);
-  const progressBar = progress.firstElementChild;
-
   /* ---------- шапка при прокрутке ---------- */
   const header = document.querySelector('.site-header');
 
   let scrollFrame = 0;
-  let scrollHeight = 0;
-
-  const measure = () => {
-    scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-  };
 
   const onScroll = () => {
     scrollFrame = 0;
     const y = window.scrollY || 0;
-
     if (header) header.classList.toggle('is-scrolled', y > 10);
-
-    if (progressBar) {
-      if (scrollHeight <= 0) measure();
-      const ratio = scrollHeight > 0 ? Math.min(1, Math.max(0, y / scrollHeight)) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
-    }
   };
 
   window.addEventListener(
@@ -45,15 +25,7 @@
     },
     { passive: true },
   );
-  window.addEventListener(
-    'resize',
-    () => {
-      measure();
-      onScroll();
-    },
-    { passive: true },
-  );
-  measure();
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
   /* ---------- каскадное появление блоков ---------- */

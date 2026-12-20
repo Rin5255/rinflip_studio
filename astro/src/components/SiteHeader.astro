@@ -16,7 +16,8 @@ const telegram = SITE.contacts.telegram;
       </span>
     </a>
 
-    <nav class="main-nav" aria-label="Основная навигация">
+    <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
+      <span class="nav-lens" data-nav-lens aria-hidden="true"></span>
       {
         NAV.map((item) => (
           <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>

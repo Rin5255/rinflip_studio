@@ -183,12 +183,8 @@ p:last-child { margin-bottom: 0; }
   color: var(--muted); font-size: 14px; font-weight: 600;
   transition: color 0.16s var(--ease), background 0.16s var(--ease);
 }
-.main-nav a:hover { color: var(--text); background: var(--bg-soft); }
-.main-nav a[aria-current="page"] { color: var(--text); background: var(--bg-soft); }
-.main-nav a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
-  border-radius: 2px; background: var(--brand);
-}
+.main-nav a:hover { color: var(--text); }
+.main-nav a[aria-current="page"] { color: var(--text); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .theme-toggle, .menu-toggle {
   width: 40px; height: 40px; display: grid; place-items: center;
@@ -1503,15 +1499,6 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 }
 @keyframes ruleGrow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 
-/* подчёркивание в меню */
-.main-nav a { position: relative; }
-.main-nav a::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px;
-  background: var(--brand); transform: scaleX(0); transform-origin: left;
-  transition: transform 0.22s var(--ease);
-}
-.main-nav a:hover::after, .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
-
 /* мягкое свечение у карточек при наведении */
 .offer-card:hover, .post-card:hover, .tool-card:hover, .category-card:hover, .work-card:hover, .top-card:hover {
   border-color: color-mix(in srgb, var(--brand) 42%, var(--line-strong));
@@ -1723,4 +1710,88 @@ body { background-color: transparent; }
     backdrop-filter: none;
     background: var(--card);
   }
+}
+
+/* ==========================================================================
+   35. Навигация как «жидкое стекло» (капсула + плавающая линза)
+   ========================================================================== */
+.main-nav {
+  position: relative;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 85%, transparent);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 78%, transparent), color-mix(in srgb, var(--card) 56%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--glass-top) 90%, transparent),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(15, 23, 42, 0.07);
+  isolation: isolate;
+}
+:root[data-theme="dark"] .main-nav {
+  background: linear-gradient(180deg, rgba(30, 44, 70, 0.72), rgba(16, 26, 46, 0.58));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+/* светлая грань сверху капсулы — как блик на стекле */
+.main-nav::before {
+  content: ""; position: absolute; inset: 1px 1px auto; height: 55%; border-radius: 999px 999px 40% 40% / 999px 999px 100% 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+  opacity: 0.5; pointer-events: none; z-index: 0;
+}
+:root[data-theme="dark"] .main-nav::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent); opacity: 0.8; }
+
+.main-nav a {
+  position: relative; z-index: 2;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: none;
+  transition: color 0.2s var(--ease);
+}
+
+/* сама линза: переезжает под курсор и возвращается к активному пункту */
+.nav-lens {
+  position: absolute; top: 5px; left: 0; z-index: 1;
+  height: calc(100% - 10px); width: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent);
+  border-radius: 999px;
+  background:
+    radial-gradient(120% 140% at 20% 0%, rgba(255, 255, 255, 0.65), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 26%, transparent), color-mix(in srgb, var(--brand) 12%, transparent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(14, 165, 233, 0.18);
+  opacity: 0;
+  transform: translateX(0);
+  transition:
+    transform 0.34s cubic-bezier(0.34, 1.16, 0.64, 1),
+    width 0.34s cubic-bezier(0.34, 1.16, 0.64, 1),
+    opacity 0.2s var(--ease);
+  pointer-events: none;
+  will-change: transform, width;
+}
+.nav-lens.is-on { opacity: 1; }
+:root[data-theme="dark"] .nav-lens {
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  background:
+    radial-gradient(120% 140% at 22% 0%, rgba(255, 255, 255, 0.22), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 30%, transparent), color-mix(in srgb, var(--brand) 14%, transparent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* на узких экранах капсула уступает место кнопке меню */
+@media (max-width: 1080px) {
+  .main-nav { gap: 0; }
+  .main-nav a { padding: 7px 10px; font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-lens { transition: opacity 0.15s linear; }
 }

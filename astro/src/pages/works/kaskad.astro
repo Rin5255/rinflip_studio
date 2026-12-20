@@ -1,0 +1,545 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/demo-kaskad.css';
+import { SITE } from '../../data/site.js';
+
+const levels = [
+  { id: 'novice', label: 'Новичок', hint: 'первый раз на доске', extra: 0 },
+  { id: 'confident', label: 'Уверенный', hint: 'уже встаю, хочу поворот', extra: 600 },
+];
+
+const formats = [
+  { id: 'solo', label: 'Индивидуально', hint: 'инструктор только ваш' },
+  { id: 'group', label: 'Мини-группа', hint: 'до 4 человек, веселее и дешевле' },
+];
+
+const packages = [
+  { id: 1, label: '1 занятие', hint: 'попробовать', discount: 0 },
+  { id: 3, label: '3 занятия', hint: '−12 %', discount: 0.12 },
+  { id: 5, label: '5 занятий', hint: '−20 %', discount: 0.2 },
+];
+
+const days = [
+  { id: '26.12', label: 'сб, 26 дек', hint: 'осталось 6 мест' },
+  { id: '27.12', label: 'вс, 27 дек', hint: 'осталось 3 места' },
+  { id: '30.12', label: 'ср, 30 дек', hint: 'осталось 8 мест' },
+];
+
+const slots = [
+  { id: '08:00', label: '08:00', hint: 'рассвет, самая ровная вода' },
+  { id: '10:00', label: '10:00', hint: 'осталось 2 места' },
+  { id: '17:00', label: '17:00', hint: 'осталось 1 место' },
+];
+
+const boards = [
+  { icon: '🏄', name: 'Софтборд 8’0', text: 'Мягкая, прощает ошибки — на ней встают 9 из 10 новичков.', price: 'включён в занятие' },
+  { icon: '🌊', name: 'Лонгборд 9’2', text: 'Для ровного катания вдоль берега и первых поворотов.', price: 'включён' },
+  { icon: '⚡', name: 'Хардборд 6’4', text: 'Для тех, кто уже уверенно стоит и хочет скорость.', price: '+500 ₽' },
+];
+
+const flow = [
+  { title: 'Теория на берегу — 10 минут', text: 'Как лежать на доске, грести, вставать и падать безопасно. Без лекций на час.' },
+  { title: 'Разминка и вода', text: 'Заходим вместе с инструктором, ловим первую волну на мелководье.' },
+  { title: 'Практика с подсказками', text: 'Инструктор рядом: поправляет стойку и подсказывает, когда грести.' },
+  { title: 'Фото и разбор', text: 'Снимаем вашу волну на видео, разбираем и отправляем в тот же день.' },
+];
+
+const reviews = [
+  { text: 'Встала на доску на третьей попытке. Инструктор спокойный, без «давай-давай, ты сможешь» — просто объясняет.', name: 'Настя, Москва' },
+  { text: 'Пришли вдвоём, взяли мини-группу на 3 занятия. Дешевле, чем по одному, и веселее падать.', name: 'Дима и Лена, Казань' },
+  { text: 'Записались за день, всё подтвердили в мессенджере. Доски и гидрокостюмы чистые, размеры есть.', name: 'Артём, Екатеринбург' },
+  { text: 'Утро в 8 — идеально: вода как стекло, людей почти нет. Видео прислали вечером, приятно.', name: 'Ксюша, Сочи' },
+];
+
+const title = 'Kaskad — демо-сайт сёрф-школы с бронью за три шага';
+const description =
+  'Демонстрационный сайт сёрф-школы: выбор уровня, пакета и времени, живой расчёт цены и бронирование без звонков. Пример проекта RinFlip Studio.';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  url: `${SITE.url}/works/kaskad/`,
+  description,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={ld} noindex>
+  <div class="ks">
+    <!-- герой -->
+    <section class="ks-hero">
+      <div class="ks-wrap ks-hero-inner">
+        <div>
+          <span class="ks-eyebrow"><b>Демо</b> · сёрф-школа в Адлере</span>
+          <h1>Первый раз на доске — <em>уже в эту субботу</em></h1>
+          <p class="ks-lead">
+            Учим кататься с нуля на спокойной воде. Инструктор рядом, доска и гидрокостюм включены, фото вашей волны — в
+            подарок.
+          </p>
+          <div class="ks-hero-actions">
+            <a class="ks-btn ks-btn--primary" href="#booking">Забронировать занятие</a>
+            <a class="ks-btn ks-btn--ghost" href="#boards">Какие доски даём</a>
+          </div>
+
+          <ul class="ks-facts">
+            <li><strong data-count="2400">2 400</strong><span>учеников за сезон</span></li>
+            <li><strong data-count="92" data-suffix=" %">92 %</strong><span>встают на доску за занятие</span></li>
+            <li><strong data-count="4.9" data-decimals="1">4,9</strong><span>оценка на картах</span></li>
+          </ul>
+        </div>
+
+        <div class="ks-hero-media">
+          <figure>
+            <img src="/demo-kaskad.webp" alt="Сёрфер на бирюзовой волне на рассвете" width="1248" height="832" fetchpriority="high" decoding="async" />
+          </figure>
+          <div class="ks-hero-badge">Ближайшее окно<b>сб, 26 дек · 10:00</b></div>
+        </div>
+      </div>
+
+      <div class="ks-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0 58c120-26 240 26 360 26s240-52 360-52 240 52 360 52 240-26 360-26v90H0Z" fill="#f4fbfa"></path>
+          <path d="M0 68c120-24 240 22 360 22s240-46 360-46 240 46 360 46 240-22 360-22v90H0Z" fill="#eef8f6" opacity="0.75"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- бронирование -->
+    <section class="ks-section ks-booking" id="booking">
+      <div class="ks-wrap">
+        <span class="ks-eyebrow">Бронирование</span>
+        <h2 style="margin:12px 0 0; font-size:clamp(26px,3.4vw,40px)">Три шага — и место ваше</h2>
+        <p class="ks-lead" style="margin-top:8px">Без звонков и «мы вам перезвоним»: цена видна сразу, подтверждение приходит на телефон.</p>
+
+        <div class="ks-booking-grid">
+          <div class="ks-card">
+            <div class="ks-steps" aria-hidden="true">
+              <span class="ks-step-dot is-active"></span>
+              <span class="ks-step-dot"></span>
+              <span class="ks-step-dot"></span>
+            </div>
+
+            <!-- шаг 1 -->
+            <div class="ks-step-panel is-active" data-step="1">
+              <h3>Шаг 1. Уровень и формат</h3>
+              <p>Выберите, что ближе — цену пересчитаем сразу.</p>
+
+              <div class="ks-group">
+                <span>Ваш уровень</span>
+                <div class="ks-chips">
+                  {
+                    levels.map((level, i) => (
+                      <button class="ks-chip" type="button" data-level={level.id} data-extra={level.extra} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        {level.label}
+                        <small>{level.hint}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-group">
+                <span>Формат</span>
+                <div class="ks-chips">
+                  {
+                    formats.map((format, i) => (
+                      <button class="ks-chip" type="button" data-format={format.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        {format.label}
+                        <small>{format.hint}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-group" data-participants-wrap hidden>
+                <span>Сколько вас</span>
+                <div class="ks-chips">
+                  {
+                    [2, 3, 4].map((n, i) => (
+                      <button class="ks-chip" type="button" data-participants={n} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        {n} человека
+                        <small>{n === 2 ? '−8 %' : n === 3 ? '−12 %' : '−16 %'}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-group">
+                <span>Пакет</span>
+                <div class="ks-chips">
+                  {
+                    packages.map((pack, i) => (
+                      <button class="ks-chip" type="button" data-package={pack.id} data-discount={pack.discount} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        {pack.label}
+                        <small>{pack.hint}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-nav">
+                <button class="ks-btn ks-btn--coral" type="button" data-next>Выбрать дату</button>
+              </div>
+            </div>
+
+            <!-- шаг 2 -->
+            <div class="ks-step-panel" data-step="2">
+              <h3>Шаг 2. Когда удобно</h3>
+              <p>Утро — самая спокойная вода, вечер — самая тёплая.</p>
+
+              <div class="ks-group">
+                <span>Дата</span>
+                <div class="ks-chips">
+                  {
+                    days.map((day) => (
+                      <button class="ks-chip" type="button" data-day={day.id} aria-pressed="false">
+                        {day.label}
+                        <small>{day.hint}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-group">
+                <span>Время</span>
+                <div class="ks-chips">
+                  {
+                    slots.map((slot) => (
+                      <button class="ks-chip" type="button" data-slot={slot.id} aria-pressed="false">
+                        {slot.label}
+                        <small>{slot.hint}</small>
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="ks-nav">
+                <button class="ks-btn ks-btn--ghost" type="button" data-back>Назад</button>
+                <button class="ks-btn ks-btn--coral" type="button" data-next disabled>К контактам</button>
+              </div>
+            </div>
+
+            <!-- шаг 3 -->
+            <div class="ks-step-panel" data-step="3">
+              <h3>Шаг 3. Куда прислать подтверждение</h3>
+              <p>Перезвоним, уточним размер гидрокостюма и пришлём точку встречи.</p>
+
+              <div class="ks-fields">
+                <label class="ks-field">Имя
+                  <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться" />
+                </label>
+                <label class="ks-field">Телефон
+                  <input type="tel" name="phone" autocomplete="tel" required placeholder="+7 900 000-00-00" />
+                </label>
+              </div>
+
+              <div class="ks-nav">
+                <button class="ks-btn ks-btn--ghost" type="button" data-back>Назад</button>
+                <button class="ks-btn ks-btn--primary" type="button" data-book disabled>Забронировать</button>
+              </div>
+              <p class="ks-price-note">Демо: данные никуда не отправляются, оплата не списывается.</p>
+            </div>
+
+            <!-- успех -->
+            <div class="ks-step-panel" data-step="done">
+              <div class="ks-success">
+                <span class="ks-success-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>
+                <h3>Место забронировано</h3>
+                <p style="margin:0;color:var(--ks-muted);font-size:14px" data-summary-line>—</p>
+                <span class="ks-code">KS-<span data-code>0000</span></span>
+                <p style="margin:0;color:var(--ks-muted);font-size:13px">
+                  Что взять: купальник, полотенце, солнцезащитный крем. Доска и гидрокостюм — наши.
+                </p>
+                <button class="ks-btn ks-btn--ghost" type="button" data-restart>Записаться ещё раз</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ks-price" aria-label="Расчёт стоимости">
+            <h3>Расчёт стоимости</h3>
+            <div data-price-rows></div>
+            <div class="ks-total">
+              <span data-total-label>За человека</span>
+              <strong data-total>3 500 ₽</strong>
+            </div>
+            <div class="ks-price-row" data-group-total hidden><span>Всего за группу</span><b data-group-sum>—</b></div>
+            <div class="ks-free"><span aria-hidden="true">🎁</span> Фото и видео вашей волны — бесплатно</div>
+            <p class="ks-price-note">Отмена бесплатно за 12 часов. Перенос — в один клик в мессенджере.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- доски -->
+    <section class="ks-section" id="boards">
+      <div class="ks-wrap">
+        <span class="ks-eyebrow">Снаряжение</span>
+        <h2 style="margin:12px 0 0; font-size:clamp(26px,3.4vw,40px)">Доску подберём под вас</h2>
+        <p class="ks-lead" style="margin-top:8px">Всё включено в занятие — доплата только за жёсткую доску для опытных.</p>
+        <div class="ks-boards">
+          {
+            boards.map((board) => (
+              <article class="ks-board" data-tilt="5" data-reveal>
+                <span class="ks-board-icon" aria-hidden="true">{board.icon}</span>
+                <h3>{board.name}</h3>
+                <p>{board.text}</p>
+                <b>{board.price}</b>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- как проходит -->
+    <section class="ks-section" style="padding-top:0">
+      <div class="ks-wrap">
+        <span class="ks-eyebrow">Как проходит</span>
+        <h2 style="margin:12px 0 0; font-size:clamp(26px,3.4vw,40px)">Час, после которого вы стоите на доске</h2>
+        <div class="ks-flow">
+          {
+            flow.map((item, i) => (
+              <article class="ks-flow-item" data-reveal>
+                <span class="ks-flow-num" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- отзывы -->
+    <section class="ks-section ks-reviews">
+      <div class="ks-wrap">
+        <span class="ks-eyebrow">Отзывы</span>
+        <h2 style="margin:12px 0 0; font-size:clamp(26px,3.4vw,40px)">Приходят попробовать — возвращаются кататься</h2>
+      </div>
+      <div class="ks-wrap marquee" style="margin-top:24px">
+        <div class="ks-marquee">
+          {
+            [0, 1].map((copy) => (
+              <div class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {reviews.map((review) => (
+                  <article class="ks-review">
+                    <span class="ks-stars" aria-hidden="true">★★★★★</span>
+                    <p>{review.text}</p>
+                    <footer>{review.name}</footer>
+                  </article>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- финал -->
+    <section class="ks-section">
+      <div class="ks-wrap">
+        <div class="ks-final">
+          <span class="ks-eyebrow">Это демо-концепт</span>
+          <h2>Хотите такую же бронь без звонков?</h2>
+          <p>Соберём сайт с онлайн-записью, оплатой и напоминаниями. Покажем прототип до разработки — вы увидите, как всё работает.</p>
+          <div class="ks-hero-actions">
+            <a class="ks-btn ks-btn--coral" href={`/contacts/?topic=${encodeURIComponent('Хочу сайт как демо «Kaskad»')}#form`}>Обсудить проект</a>
+            <a class="ks-btn ks-btn--ghost" href="/works/">Другие работы</a>
+          </div>
+        </div>
+        <p class="ks-disclaimer">
+          Демонстрационный проект RinFlip Studio. Школа, цены и отзывы вымышлены, бронь не создаётся — интерфейс показывает
+          сценарий реального сайта.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const page = document.querySelector('.ks');
+    if (page) {
+      const state = {
+        level: 'novice',
+        levelExtra: 0,
+        format: 'solo',
+        participants: 2,
+        lessons: 1,
+        lessonDiscount: 0,
+        day: null,
+        slot: null,
+        step: 1,
+      };
+
+      const BASE = 3500;
+      const GROUP_DISCOUNT = { 2: 0.08, 3: 0.12, 4: 0.16 };
+      const rub = (value) => `${Math.round(value).toLocaleString('ru-RU')} ₽`;
+
+      const panels = Array.from(page.querySelectorAll('.ks-step-panel'));
+      const dots = Array.from(page.querySelectorAll('.ks-step-dot'));
+      const priceRows = page.querySelector('[data-price-rows]');
+      const totalEl = page.querySelector('[data-total]');
+      const totalLabel = page.querySelector('[data-total-label]');
+      const groupRow = page.querySelector('[data-group-total]');
+      const groupSum = page.querySelector('[data-group-sum]');
+      const participantsWrap = page.querySelector('[data-participants-wrap]');
+      const nextButtons = Array.from(page.querySelectorAll('[data-next]'));
+      const backButtons = Array.from(page.querySelectorAll('[data-back]'));
+      const bookBtn = page.querySelector('[data-book]');
+      const nameInput = page.querySelector('input[name="name"]');
+      const phoneInput = page.querySelector('input[name="phone"]');
+
+      const groupDiscount = () => (state.format === 'group' ? GROUP_DISCOUNT[state.participants] || 0 : 0);
+      const perPerson = () => {
+        const base = (BASE + state.levelExtra) * state.lessons;
+        return Math.round(base * (1 - state.lessonDiscount) * (1 - groupDiscount()));
+      };
+      const groupTotal = () => (state.format === 'group' ? perPerson() * state.participants : perPerson());
+
+      const renderPrice = () => {
+        const rows = [];
+        rows.push([`Занятие · ${state.level === 'novice' ? 'новичок' : 'уверенный'}`, rub(BASE + state.levelExtra)]);
+        if (state.lessons > 1) {
+          rows.push([`Пакет ${state.lessons} занятий`, `−${Math.round(state.lessonDiscount * 100)} %`]);
+        }
+        if (state.format === 'group') {
+          rows.push([`Мини-группа · ${state.participants} чел.`, `−${Math.round(groupDiscount() * 100)} %`]);
+        }
+        if (priceRows) {
+          priceRows.innerHTML = rows
+            .map(([label, value], i) => `<div class="ks-price-row${i > 0 ? ' is-discount' : ''}"><span>${label}</span><b>${value}</b></div>`)
+            .join('');
+        }
+        if (totalEl) {
+          totalEl.textContent = rub(perPerson());
+          totalEl.classList.add('is-bump');
+          setTimeout(() => totalEl.classList.remove('is-bump'), 200);
+        }
+        if (totalLabel) totalLabel.textContent = state.format === 'group' ? 'За человека' : 'Итого';
+        if (groupRow) groupRow.hidden = state.format !== 'group';
+        if (groupSum) groupSum.textContent = rub(groupTotal());
+      };
+
+      const goToStep = (step) => {
+        state.step = step;
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.step === String(step)));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === step - 1);
+          dot.classList.toggle('is-done', i < step - 1);
+        });
+        const card = page.querySelector('.ks-card');
+        if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      const togglePressed = (selector, active) => {
+        page.querySelectorAll(selector).forEach((el) => el.setAttribute('aria-pressed', String(el === active)));
+      };
+
+      page.querySelectorAll('[data-level]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.level = btn.dataset.level;
+          state.levelExtra = Number(btn.dataset.extra || 0);
+          togglePressed('[data-level]', btn);
+          renderPrice();
+        });
+      });
+
+      page.querySelectorAll('[data-format]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.format;
+          togglePressed('[data-format]', btn);
+          if (participantsWrap) participantsWrap.hidden = state.format !== 'group';
+          renderPrice();
+        });
+      });
+
+      page.querySelectorAll('[data-participants]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.participants = Number(btn.dataset.participants);
+          togglePressed('[data-participants]', btn);
+          renderPrice();
+        });
+      });
+
+      page.querySelectorAll('[data-package]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lessons = Number(btn.dataset.package);
+          state.lessonDiscount = Number(btn.dataset.discount || 0);
+          togglePressed('[data-package]', btn);
+          renderPrice();
+        });
+      });
+
+      page.querySelectorAll('[data-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.day = btn.dataset.day;
+          togglePressed('[data-day]', btn);
+          updateAvailability();
+        });
+      });
+
+      page.querySelectorAll('[data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.slot = btn.dataset.slot;
+          togglePressed('[data-slot]', btn);
+          updateAvailability();
+        });
+      });
+
+      function updateAvailability() {
+        const ready = Boolean(state.day && state.slot);
+        const stepTwoNext = page.querySelector('.ks-step-panel[data-step="2"] [data-next]');
+        if (stepTwoNext) stepTwoNext.disabled = !ready;
+      }
+
+      nextButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.step === 2 && (!state.day || !state.slot)) return;
+          goToStep(Math.min(3, state.step + 1));
+        });
+      });
+
+      backButtons.forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Math.max(1, state.step - 1)));
+      });
+
+      const refreshBookState = () => {
+        if (!bookBtn) return;
+        bookBtn.disabled = !(nameInput?.value.trim() && phoneInput?.value.trim());
+      };
+      nameInput?.addEventListener('input', refreshBookState);
+      phoneInput?.addEventListener('input', refreshBookState);
+
+      bookBtn?.addEventListener('click', () => {
+        const code = document.querySelector('[data-code]');
+        if (code) code.textContent = String(Math.floor(1000 + Math.random() * 8999));
+        const summary = document.querySelector('[data-summary-line]');
+        if (summary) {
+          const level = state.level === 'novice' ? 'новичок' : 'уверенный';
+          const format = state.format === 'group' ? `мини-группа, ${state.participants} чел.` : 'индивидуально';
+          summary.textContent = `${state.day} · ${state.slot} · ${level}, ${format} · ${state.lessons} занятие(я) · ${rub(perPerson())} за человека`;
+        }
+        goToStep('done');
+      });
+
+      page.querySelector('[data-restart]')?.addEventListener('click', () => {
+        state.day = null;
+        state.slot = null;
+        updateAvailability();
+        page.querySelectorAll('[data-day], [data-slot]').forEach((el) => el.setAttribute('aria-pressed', 'false'));
+        goToStep(1);
+      });
+
+      renderPrice();
+    }
+  </script>
+</BaseLayout>

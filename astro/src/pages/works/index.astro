@@ -10,6 +10,30 @@ import { SITE } from '../../data/site.js';
 
 const page = WORKS_PAGE;
 
+// Два интерактивных демо-сайта: отдельные страницы с реальной логикой.
+const demos = [
+  {
+    href: '/works/aurora/',
+    name: 'Aurora',
+    tag: 'Демо · свечи ручной работы',
+    title: 'Конфигуратор аромата и корзина',
+    text: 'Выбор аромата, объёма и упаковки с живым пересчётом цены, набор из нескольких свечей и оформление заказа в один экран.',
+    pills: ['Конфигуратор', 'Корзина', 'Цена в реальном времени'],
+    image: '/demo-aurora-set.webp',
+    alt: 'Три свечи Aurora в стеклянных банках на светлом фоне',
+  },
+  {
+    href: '/works/kaskad/',
+    name: 'Kaskad',
+    tag: 'Демо · сёрф-школа',
+    title: 'Бронь в три шага',
+    text: 'Уровень, пакет занятий и время — цена пересчитывается сразу, свободные места показаны честно, подтверждение приходит на телефон.',
+    pills: ['Онлайн-запись', 'Расчёт цены', 'Свободные места'],
+    image: '/demo-kaskad.webp',
+    alt: 'Сёрфер на бирюзовой волне на рассвете',
+  },
+];
+
 const title = 'Портфолио: концепты сайтов для бизнеса';
 const description =
   'Шесть концептов сайтов: кофейня с онлайн-заказом, цветочный магазин, студия, школа, бар и языковая школа. Структура, типографика и сценарии заказа.';
@@ -29,10 +53,52 @@ const breadcrumbsLd = {
     <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Портфолио' }]} />
     <div class="page-hero-meta">
       <span class="pill">{works.length} концептов</span>
+      <span class="pill">2 живых демо</span>
       <span class="pill pill--muted">адаптив</span>
       <span class="pill pill--muted">заявки и оплата</span>
     </div>
   </PageHero>
+
+  <section class="section section--tight" id="demos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Живые демо</span>
+          <h2>Два сайта, которые можно потрогать</h2>
+          <p>Не картинки, а рабочие прототипы: выбирайте, листайте, считайте цену — всё реагирует как на настоящем сайте.</p>
+        </div>
+      </div>
+      <div class="demo-grid">
+        {
+          demos.map((demo) => (
+            <article class="demo-card" data-tilt="3" data-reveal>
+              <a class="demo-card-media" href={demo.href} aria-label={`Открыть демо ${demo.name}`}>
+                <span class="demo-card-tag">{demo.tag}</span>
+                <span class="demo-card-live">живое демо</span>
+                <img src={demo.image} alt={demo.alt} width="1248" height="832" loading="lazy" decoding="async" />
+              </a>
+              <div class="demo-card-body">
+                <h3>{demo.name} — {demo.title}</h3>
+                <p>{demo.text}</p>
+                <div class="pill-row">
+                  {demo.pills.map((pill) => <span class="pill pill--muted">{pill}</span>)}
+                </div>
+                <div class="demo-card-actions">
+                  <a class="button button-small" href={demo.href}>Открыть демо</a>
+                  <a
+                    class="button button-secondary button-small"
+                    href={'/contacts/?topic=' + encodeURIComponent(`Хочу сайт как демо «${demo.name}»`) + '#form'}
+                  >
+                    Хочу такой
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="section section--tight">
     <div class="container">

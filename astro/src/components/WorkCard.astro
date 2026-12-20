@@ -10,7 +10,7 @@ const images = workImages(work.key);
 const topic = `Нужен сайт похожий на «${work.name}» (${work.niche})`;
 ---
 
-<article class="work-card" id={work.key}>
+<article class="work-card" id={work.key} data-reveal>
   <div class="work-cover">
     <img
       src={images.hero}

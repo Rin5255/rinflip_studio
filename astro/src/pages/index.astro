@@ -18,6 +18,18 @@ const categories = activeCategories;
 const homeWorks = works.slice(0, 3);
 const homeFaq = faq.slice(0, 4);
 
+// бегущая строка под героем: коротко о том, с чем приходим
+const marqueeItems = [
+  ['Расчётный счёт', 'бесплатно'],
+  ['Регистрация ИП', '0 ₽'],
+  ['Эквайринг и оплата', 'онлайн'],
+  ['Страхование', 'ОСАГО, КАСКО'],
+  ['Мобильная связь', 'для бизнеса'],
+  ['Подписки', 'со скидкой'],
+  ['Сайт с оплатой', 'под ключ'],
+  ['Карты с кэшбэком', 'до 15 %'],
+];
+
 const title = 'RinFlip Studio — сервисы для бизнеса: счета, связь, страхование и сайты';
 const description =
   'Подбор расчётного счёта и регистрации ИП, мобильная связь, карты с кэшбэком, подписки и страхование. Разработка сайтов с приёмом оплаты. Подбор бесплатный.';
@@ -52,6 +64,24 @@ const faqLd = {
       </div>
 
       <HeroScene />
+    </div>
+  </section>
+
+  <section class="marquee-section" aria-label="Что подбираем">
+    <div class="container">
+      <div class="marquee">
+        <div class="marquee-track">
+          {
+            [0, 1].map((copy) => (
+              <div class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {marqueeItems.map(([label, hint]) => (
+                  <span class="marquee-chip">{label} <span>{hint}</span></span>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
 
@@ -118,7 +148,10 @@ const faqLd = {
           <li>Оплата картой и по СБП через платёжного провайдера</li>
           <li>Скорость, SEO-база и понятная админка для правок</li>
         </ul>
-        <a class="button" href="/site/">Как мы делаем сайты</a>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="button" href="/site/">Как мы делаем сайты</a>
+          <a class="button button-secondary" href="/works/#demos">Два живых демо</a>
+        </div>
       </div>
       <div class="media-card">
         <img

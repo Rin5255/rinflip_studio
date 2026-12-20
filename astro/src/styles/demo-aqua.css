@@ -13,8 +13,12 @@
   --aq-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   background: var(--aq-bg);
   color: var(--aq-ink);
+  color-scheme: light;
 }
-.aq h1, .aq h2, .aq h3 { letter-spacing: -0.03em; }
+.aq h1, .aq h2, .aq h3, .aq h4 { letter-spacing: -0.03em; }
+/* заголовки не должны наследовать цвет темы сайта: у демо своя палитра */
+.aq h1, .aq h2, .aq h3, .aq h4 { color: var(--aq-ink); }
+.aq .aq-final h2, .aq .aq-final h3 { color: #fff; }
 .aq-wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
 .aq-section { padding-block: clamp(44px, 6vw, 82px); position: relative; }
 .aq-eyebrow {

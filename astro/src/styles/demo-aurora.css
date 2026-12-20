@@ -14,9 +14,11 @@
   --aur-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   background: var(--aur-bg);
   color: var(--aur-ink);
+  color-scheme: dark;
 }
 .aur * { box-sizing: border-box; }
-.aur h1, .aur h2, .aur h3 { letter-spacing: -0.03em; }
+.aur h1, .aur h2, .aur h3, .aur h4 { letter-spacing: -0.03em; }
+.aur h1, .aur h2, .aur h3, .aur h4 { color: var(--aur-ink); }
 .aur a { color: inherit; }
 
 /* общая обёртка секций */

@@ -143,7 +143,7 @@ const breadcrumbsLd = {
         </div>
 
         <div class="detail-block">
-          <h2>Реклама</h2>
+          <h2>{offer.advertiser || offer.legal ? 'Реклама' : 'Правовая информация'}</h2>
           <p class="legal-note">{legalFor(offer)}</p>
           <p class="small muted mt-sm">
             Условия продукта и решение по заявке определяет партнёр. Информация не является публичной офертой.

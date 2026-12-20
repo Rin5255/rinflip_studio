@@ -146,12 +146,5 @@
   });
   render();
 
-  // Фиксируем событие выбора в аналитике, если счётчик подключён
-  document.addEventListener('click', (event) => {
-    const target = event.target.closest('[data-goal]');
-    if (!target) return;
-    if (typeof window.ym === 'function') {
-      try { window.ym(window.__rfMetrikaId || 114885905, 'reachGoal', target.dataset.goal, { offer: target.dataset.offer || '' }); } catch (e) {}
-    }
-  });
+  // Клики по ссылкам с data-goal считает goals.js — здесь дублировать не нужно.
 })();

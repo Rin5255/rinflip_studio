@@ -132,9 +132,8 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     <div class="snow-layer" id="snow-layer" hidden aria-hidden="true"><canvas id="snow-canvas"></canvas></div>
     <script is:inline src="/goals.js" defer></script>
     <script is:inline src="/nav.js" defer></script>
-    <script is:inline src="/fugler.js" defer></script>
+    {!path.startsWith('/works/') && <script is:inline src="/fugler.js" defer></script>}
     <script is:inline src="/app.js" defer></script>
     <script is:inline src="/motion.js" defer></script>
-    <script is:inline src="/gallery.js" defer></script>
   </body>
 </html>

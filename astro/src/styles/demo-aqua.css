@@ -220,7 +220,6 @@
 .aq-srow span { color: var(--aq-muted); }
 .aq-srow b { font-weight: 700; }
 .aq-srow.is-discount b { color: #0f766e; }
-.aq-srow.is-empty span { color: #a9b8d1; }
 .aq-total {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   padding-top: 14px; border-top: 1px dashed var(--aq-line); font-size: 14px; font-weight: 700;

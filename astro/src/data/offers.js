@@ -1004,7 +1004,6 @@ export const activeCategories = categories.filter(
 export const offersByCategory = (id) =>
   id === "all" ? offers : offers.filter((o) => o.categories.includes(id));
 
-export const offerBySlug = (slug) => offers.find((o) => o.slug === slug);
 
 /** Категории, которые ещё не наполнены, но уже анонсированы в «Скоро в каталоге». */
 export const soonWithoutOffers = soon.filter(

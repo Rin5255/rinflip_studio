@@ -1,5 +1,5 @@
 ---
-import { legalFor, SEARCH_ALIASES, CATEGORY_SEARCH, categoryById, CD_LEVELS } from '../data/offers.js';
+import { legalFor, SEARCH_ALIASES, CATEGORY_SEARCH, categoryById } from '../data/offers.js';
 import { translit } from '../lib/utils.js';
 
 interface Props {
@@ -22,7 +22,6 @@ const baseIndex = [
   categoryLabels,
   ...(offer.badges || []),
   offer.cd || '',
-  CD_LEVELS[offer.cdLevel]?.label || '',
   ...(offer.features || []),
 ]
   .join(' ')
@@ -58,14 +57,7 @@ const searchIndex = `${baseIndex} ${translit(baseIndex)}`.replace(/\s+/g, ' ').t
     }
     <div>
       <h3><a href={detailHref}>{offer.name}</a></h3>
-      <div class="pill-row">
-        {offer.cd && (
-          <span class={`pill pill--cd pill--cd-${offer.cdLevel}`} title={CD_LEVELS[offer.cdLevel]?.label}>
-            {CD_LEVELS[offer.cdLevel]?.pill}
-          </span>
-        )}
-        {offer.badges?.map((badge: string) => <span class="pill">{badge}</span>)}
-      </div>
+      <div class="pill-row">{offer.badges?.map((badge: string) => <span class="pill">{badge}</span>)}</div>
     </div>
   </div>
 

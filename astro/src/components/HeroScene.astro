@@ -1,0 +1,37 @@
+---
+// Сцена героя: снежинка-пьедестал, Фуглер и полноэкранное интро.
+// Интро показывается только если в <html data-intro="on"> и не отключены анимации.
+---
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-flake" id="intro-flake">
+    <img src="/flake-420.webp" alt="" width="420" height="420" decoding="sync" fetchpriority="high" />
+  </div>
+  <p class="intro-hint">RinFlip Studio</p>
+</div>
+
+<div class="hero-scene" data-hero-scene>
+  <div class="hero-perch" data-hero-perch>
+    <img
+      id="hero-flake"
+      src="/flake-420.webp"
+      alt="Снежинка — знак RinFlip Studio"
+      width="420"
+      height="420"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </div>
+
+  <button
+    class="hero-fuggler"
+    type="button"
+    data-fuggler
+    aria-label="Фуглер — талисман студии. Нажмите, чтобы он подпрыгнул"
+    title="Нажмите — Фуглер подпрыгнет"
+  >
+    <img src="/fuggler.webp" alt="Фуглер — талисман студии" width="520" height="520" loading="lazy" decoding="async" />
+  </button>
+
+  <p class="hero-scene-note">Снежинка — знак студии, <strong>Фуглер</strong> — на страже</p>
+</div>

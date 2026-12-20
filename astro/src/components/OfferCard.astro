@@ -1,0 +1,87 @@
+---
+import { legalFor, SEARCH_ALIASES, CATEGORY_SEARCH, categoryById } from '../data/offers.js';
+import { translit } from '../lib/utils.js';
+
+interface Props {
+  offer: Record<string, any>;
+  compact?: boolean;
+}
+const { offer, compact = false } = Astro.props;
+
+const detailHref = `/offers/${offer.slug}/`;
+const isExternal = Boolean(offer.url);
+const ctaHref = isExternal
+  ? offer.url
+  : `/contacts/?topic=${encodeURIComponent(`Заявка: ${offer.name}`)}#form`;
+const categoryLabels = offer.categories
+  .map((id: string) => `${categoryById(id)?.label || ''} ${CATEGORY_SEARCH[id] || ''}`)
+  .join(' ');
+const baseIndex = [
+  offer.name,
+  offer.audience,
+  SEARCH_ALIASES[offer.slug] || '',
+  categoryLabels,
+  ...(offer.badges || []),
+  ...(offer.features || []),
+]
+  .join(' ')
+  .toLowerCase();
+const searchIndex = `${baseIndex} ${translit(baseIndex)}`.replace(/\s+/g, ' ').trim();
+---
+
+<article
+  class="offer-card"
+  id={offer.slug}
+  data-offer-card
+  data-category={offer.categories.join(' ')}
+  data-search={searchIndex}
+>
+  <div class="offer-head">
+    {
+      offer.logo ? (
+        <img
+          class="offer-logo"
+          src={`/${offer.logo}`}
+          alt={offer.name}
+          width="56"
+          height="56"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span class="offer-logo offer-logo--text" aria-hidden="true">{offer.name.slice(0, 1)}</span>
+      )
+    }
+    <div>
+      <h3><a href={detailHref}>{offer.name}</a></h3>
+      <div class="pill-row">{offer.badges?.map((badge: string) => <span class="pill">{badge}</span>)}</div>
+    </div>
+  </div>
+
+  {offer.details?.lead && <p class="offer-lead">{offer.details.lead}</p>}
+
+  {
+    !compact && (
+      <ul class="feature-list">
+        {offer.features?.slice(0, 5).map((feature: string) => <li>{feature}</li>)}
+      </ul>
+    )
+  }
+
+  {offer.audience && <p class="offer-audience">Кому подходит: {offer.audience}</p>}
+
+  <div class="offer-actions">
+    <a
+      class="button button-small"
+      href={ctaHref}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'sponsored noopener' : undefined}
+    >
+      {isExternal ? 'На сайт партнёра' : 'Оставить заявку'}
+      {isExternal && <span aria-hidden="true">↗</span>}
+    </a>
+    <a class="button button-secondary button-small" href={detailHref}>Подробнее</a>
+  </div>
+
+  <p class="legal-note">{legalFor(offer)}</p>
+</article>

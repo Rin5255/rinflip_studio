@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { faq } from '../../data/faq.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Частые вопросы о подборе сервисов и разработке сайтов';
+const description =
+  'Ответы на частые вопросы: платный ли подбор, сколько стоит открыть счёт, кто принимает решение, как оформить ОСАГО, что нужно для сайта с оплатой и безопасно ли оставлять данные.';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Частые вопросы', item: `${SITE.url}/faq/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[faqLd, breadcrumbsLd]}>
+  <PageHero
+    eyebrow="Вопросы и ответы"
+    title="Частые вопросы"
+    lead="Про подбор сервисов, документы, страхование и сайты. Если ответа нет — напишите, ответим лично."
+  >
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Частые вопросы' }]} />
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div>
+        <h2>Коротко о главном</h2>
+        <p class="lead">
+          Мы не банк и не страховая компания: подбираем варианты, объясняем условия и помогаем пройти заявку. Решение
+          всегда принимает партнёр.
+        </p>
+        <div class="note-card">
+          <h3>Не нашли свой вопрос?</h3>
+          <p>Напишите — ответим и, если нужно, добавим вопрос в этот раздел.</p>
+          <a class="button button-small mt-sm" href="/contacts/">Задать вопрос</a>
+        </div>
+      </div>
+      <FaqList items={faq} id="faq-all" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Готовы обсудить задачу?"
+    text="Оставьте заявку или напишите в Telegram — подскажем, с чего начать."
+    primary={{ href: '/contacts/', label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

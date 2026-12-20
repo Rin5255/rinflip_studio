@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE_PAGE } from '../../data/content.js';
+import { works } from '../../data/works.js';
+import { faq } from '../../data/faq.js';
+import { SITE } from '../../data/site.js';
+
+const page = SITE_PAGE;
+const siteFaq = faq.filter((item) => /сайт|оплат|данн/i.test(item.q)).slice(0, 3);
+const previews = works.slice(0, 3);
+
+const title = 'Разработка сайтов с заявками и онлайн-оплатой';
+const description =
+  'Сайты услуг, лендинги, каталоги и небольшие интернет-магазины: адаптив, формы заявок, приём оплаты, SEO-основа и аналитика. Этапы работы и примеры концептов.';
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Разработка сайтов',
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  areaServed: 'RU',
+  description,
+  url: `${SITE.url}/site/`,
+};
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Разработка сайтов', item: `${SITE.url}/site/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[serviceLd, breadcrumbsLd]}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Разработка сайтов' }]} />
+    <div class="page-hero-meta">
+      <span class="pill">адаптив</span>
+      <span class="pill">формы и заявки</span>
+      <span class="pill">онлайн-оплата</span>
+      <span class="pill pill--muted">SEO-основа</span>
+    </div>
+    <div class="hero-actions">
+      <a class="button" href="#zayavka">Обсудить проект</a>
+      <a class="button button-secondary" href="/works/">Смотреть концепты</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Какие сайты делаем</h2>
+          <p>Начинаем с задачи, а не с шаблона. Формат выбираем под то, как люди будут искать и покупать.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {page.types.map((type) => (
+          <article class="card">
+            <h3>{type.title}</h3>
+            <p>{type.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Что входит в работу</h2>
+          <p>Не только вёрстка: разбираемся со сценариями, оплатой и тем, что происходит после заявки.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {page.features.map((feature, index) => (
+          <article class="card">
+            <span class="card-icon">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Оплата</span>
+        <h2>Приём платежей на сайте</h2>
+        <p class="lead">
+          Подключаем платёжного провайдера, настраиваем сценарий оплаты и уведомления: чек, письмо клиенту, сообщение вам
+          о новом заказе.
+        </p>
+        <ul class="feature-list feature-list--spaced">
+          <li>Оплата картой, по СБП и через платёжные ссылки</li>
+          <li>Проверка статуса платежа и повторные попытки</li>
+          <li>Комиссию и условия определяет провайдер — показываем их до подключения</li>
+          <li>Без хранения данных карт на сайте</li>
+        </ul>
+      </div>
+      <div class="media-card">
+        <img
+          src="/flora-hero.webp"
+          alt="Пример сайта цветочного магазина с каталогом и оформлением заказа"
+          width="800"
+          height="676"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Мобильные и SEO</span>
+        <h2>Быстро на телефоне, понятно поисковикам</h2>
+        <p class="lead">
+          Сайт проектируем сразу под мобильный экран: крупные кнопки, короткие формы, читаемый текст. Техническую базу
+          для поиска делаем на этапе сборки.
+        </p>
+        <ul class="feature-list feature-list--spaced">
+          <li>Адаптивная сетка и проверка на реальных размерах экранов</li>
+          <li>Оптимизация изображений и шрифтов, аккуратные анимации</li>
+          <li>Заголовки, метатеги, микроразметка, sitemap.xml и robots.txt</li>
+          <li>Счётчик аналитики и цели по заявкам — по вашему согласию</li>
+        </ul>
+        <p class="small muted">{page.seoNote}</p>
+      </div>
+      <div class="media-card">
+        <img
+          src="/asana-hero.webp"
+          alt="Пример сайта студии йоги с расписанием и записью"
+          width="800"
+          height="676"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Этапы работы</h2>
+          <p>Пять шагов от брифа до запуска. На каждом этапе видно, что уже сделано и что дальше.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {page.process.map((item) => (
+          <article class="card">
+            <span class="card-icon">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="small muted mt-lg">{page.pricing}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Концепты, которые можно посмотреть</h2>
+          <p>Так выглядит подход к структуре и типографике. Каждый концепт можно развернуть и изучить детали.</p>
+        </div>
+        <a class="link-arrow" href="/works/">Все концепты</a>
+      </div>
+      <div class="work-grid">{previews.map((work) => <WorkCard work={work} />)}</div>
+    </div>
+  </section>
+
+  {
+    siteFaq.length > 0 && (
+      <section class="section">
+        <div class="container split">
+          <div>
+            <span class="eyebrow">Вопросы</span>
+            <h2>Про сайты и оплату</h2>
+            <p class="lead">Коротко о том, что чаще всего спрашивают до начала работы.</p>
+            <a class="link-arrow" href="/faq/">Все вопросы</a>
+          </div>
+          <FaqList items={siteFaq} id="site-faq" />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--soft" id="zayavka">
+    <div class="container contact-layout">
+      <div>
+        <span class="eyebrow">Заявка</span>
+        <h2>Расскажите о проекте</h2>
+        <p class="lead">
+          Опишите задачу в двух-трёх предложениях: что за бизнес, что должен делать сайт, есть ли материалы. Ответим и
+          предложим формат работы.
+        </p>
+        <div class="note-card mt-lg">
+          <h3>Что будет дальше</h3>
+          <p>Зададим уточняющие вопросы, предложим структуру и назовём сроки. Оценка стоимости — после брифа.</p>
+        </div>
+        <ul class="contact-links mt-lg">
+          <li>
+            <a class="contact-link" href={SITE.contacts.telegram} target="_blank" rel="noopener">
+              <strong>Telegram</strong>
+              <small>{SITE.contacts.telegramLabel} · быстрее всего</small>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href={`mailto:${SITE.contacts.email}`}>
+              <strong>Электронная почта</strong>
+              <small>{SITE.contacts.email}</small>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <ContactForm
+        formId="site-form"
+        heading="Заявка на сайт"
+        intro="Достаточно имени и контакта. Не отправляйте документы и паспортные данные."
+        defaultTopic="Нужен сайт"
+      />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Хотите сначала обсудить идею?"
+    text="Напишите в Telegram — ответим на вопросы и скажем, с чего лучше начать."
+    primary={{ href: SITE.contacts.telegram, label: 'Написать в Telegram', external: true }}
+    secondary={{ href: '/contacts/', label: 'Все контакты' }}
+  />
+</BaseLayout>

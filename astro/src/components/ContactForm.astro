@@ -1,0 +1,118 @@
+---
+import { SITE } from '../data/site.js';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  defaultTopic?: string;
+  formId?: string;
+}
+const {
+  heading = 'Оставить заявку',
+  intro = 'Заполните обязательные поля. Не отправляйте паспортные данные, номера договоров и сканы документов.',
+  defaultTopic = '',
+  formId = 'contact-form',
+} = Astro.props;
+
+const mortgageId = `${formId}-mortgage`;
+const fieldsId = `${formId}-mortgage-fields`;
+const statusId = `${formId}-status`;
+
+// Значения для страхового сценария остались прежними: их понимает интеграция Web3Forms.
+const mortgageTypes = ['Недвижимость', 'Жизнь и здоровье', 'Недвижимость и жизнь', 'Пока нужна консультация'];
+---
+
+<div class="contact-card">
+  <h2>{heading}</h2>
+  <p class="form-intro">{intro}</p>
+
+  <form
+    class="contact-form"
+    id={formId}
+    data-contact-form
+    data-key={SITE.form.key}
+    data-subject={SITE.form.subject}
+    data-mortgage-subject={SITE.form.mortgageSubject}
+    novalidate
+  >
+    <label>
+      Имя
+      <input type="text" name="name" autocomplete="name" maxlength="100" required placeholder="Как к вам обращаться" />
+    </label>
+    <label>
+      Телефон или Telegram
+      <input type="text" name="contact" autocomplete="tel" maxlength="100" required placeholder="+7 900 000-00-00 или @username" />
+    </label>
+    <label class="full">
+      Что нужно
+      <textarea
+        name="message"
+        rows="4"
+        maxlength="1000"
+        placeholder="Например: подобрать расчётный счёт или сделать сайт с оплатой"
+        data-topic-field>{defaultTopic}</textarea>
+    </label>
+
+    <div class="full mortgage-request">
+      <label class="mortgage-toggle">
+        <input type="checkbox" name="mortgage_insurance" id={mortgageId} value="yes" data-mortgage-toggle />
+        <span>
+          <strong>Нужно страхование ипотеки</strong>
+          <small>Добавим к заявке банк, вид страхования и срок полиса.</small>
+        </span>
+      </label>
+
+      <div class="mortgage-fields" id={fieldsId} data-mortgage-fields hidden>
+        <label>
+          Банк
+          <input type="text" name="mortgage_bank" maxlength="120" placeholder="Например, название банка" />
+        </label>
+        <label>
+          Что нужно застраховать
+          <select name="mortgage_type">
+            <option value="">Выберите вариант</option>
+            {mortgageTypes.map((type) => <option value={type}>{type}</option>)}
+          </select>
+        </label>
+        <label>
+          Примерный остаток кредита
+          <input type="text" name="mortgage_balance" inputmode="numeric" maxlength="80" placeholder="Можно указать приблизительно" />
+        </label>
+        <label>
+          Когда заканчивается текущий полис
+          <input type="date" name="mortgage_policy_end" />
+        </label>
+        <p class="form-hint">
+          Указывайте только общие сведения. Паспортные данные, номер кредитного договора и документы не нужны.
+        </p>
+      </div>
+    </div>
+
+    <label class="honeypot" aria-hidden="true">
+      Не заполняйте это поле
+      <input type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+    </label>
+
+    <label class="full consent">
+      <input type="checkbox" name="consent" value="yes" required />
+      <span>
+        Согласен(на) на обработку персональных данных и ознакомлен(а) с
+        <a href="/privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a>.
+      </span>
+    </label>
+
+    <div class="full">
+      <button class="button button-wide" type="submit" data-submit>Отправить заявку</button>
+      <p class="form-status" id={statusId} role="status" aria-live="polite" data-status></p>
+      <noscript>
+        <p class="form-hint">
+          Для отправки формы нужен JavaScript. Можно написать напрямую:
+          <a href={SITE.contacts.telegram} target="_blank" rel="noopener">Telegram</a> или
+          <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>.
+        </p>
+      </noscript>
+    </div>
+  </form>
+</div>
+
+<script is:inline src="/form.js" defer></script>

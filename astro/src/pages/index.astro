@@ -1,359 +1,210 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { offers, categories, works, faq } from '../data/site-data.js';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Quiz from '../components/Quiz.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import OfferCard from '../components/OfferCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { HERO, BENEFITS, PROCESS, OFFERS_CTA } from '../data/content.js';
+import { activeCategories, offers } from '../data/offers.js';
+import { faq } from '../data/faq.js';
+import { works } from '../data/works.js';
+import { SITE } from '../data/site.js';
 
-const title = 'RinFlip Studio — сервисы и сайты для бизнеса';
-const description = 'Подбор сервисов для бизнеса, банковских предложений, страхования и разработка сайтов с подключением онлайн-оплаты.';
-const featuredOffers = [...offers.filter((offer) => offer.categories.includes('rko')).slice(0, 2), ...offers.filter((offer) => offer.categories.includes('mobile')).slice(0, 1), ...offers.filter((offer) => !offer.categories.includes('rko') && !offer.categories.includes('mobile')).slice(0, 1)];
-const featuredWorks = works.slice(0, 3);
-const featuredFaq = faq.slice(0, 4);
-const visibleCategories = categories.filter((item) => item.id !== 'all');
+const featuredSlugs = ['tochka-rko', 't-mobile', 'ozon-card', 'kinopoisk'];
+const featured = featuredSlugs.map((slug) => offers.find((offer) => offer.slug === slug)).filter(Boolean);
+const categories = activeCategories;
+const homeWorks = works.slice(0, 3);
+const homeFaq = faq.slice(0, 4);
+
+const title = 'RinFlip Studio — сервисы для бизнеса: счета, связь, страхование и сайты';
+const description =
+  'Подбор расчётного счёта и регистрации ИП, мобильная связь, карты с кэшбэком, подписки и страхование. Разработка сайтов с приёмом оплаты. Подбор бесплатный.';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
-<SiteLayout title={title} description={description} canonical="https://rinflipstudio.ru/">
-  <div class="home-intro" id="home-intro" aria-label="Анимация снежинки">
-    <div class="home-intro-bg"></div>
-    <div class="home-intro-snow" id="home-intro-snow"></div>
-    <div class="home-intro-comp" id="home-intro-comp">
-      <img src="/flake.webp" alt="" />
-    </div>
-  </div>
-  <div class="home-snow" id="home-snow" aria-hidden="true"></div>
-  <button class="home-snow-toggle" id="home-snow-toggle" type="button" aria-label="Включить или выключить снег" title="Снег">❄</button>
-  <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> Сервисы для бизнеса в одном месте</span>
-        <h1>Всё, чтобы запустить бизнес, <span>а не искать, с чего начать.</span></h1>
-        <p class="lead">Подбираем полезные сервисы, помогаем разобраться с предложениями партнеров и создаём сайты, на которых удобно принимать заявки и оплату.</p>
+
+<BaseLayout title={title} description={description} intro={true} jsonLd={faqLd}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">{HERO.eyebrow}</span>
+        <h1>{HERO.title} <span class="title-accent">{HERO.accent}</span></h1>
+        <p class="lead">{HERO.lead}</p>
         <div class="hero-actions">
-          <a class="button" href="/offers/">Смотреть предложения <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="/site/">Нужен сайт под ключ</a>
+          <a class="button" href={HERO.primary.href}>{HERO.primary.label}</a>
+          <a class="button button-secondary" href={HERO.secondary.href}>{HERO.secondary.label}</a>
         </div>
-        <div class="hero-proof">
-          <div><strong>01</strong><span>Финансовые сервисы</span></div>
-          <div><strong>02</strong><span>Подбор решений</span></div>
-          <div><strong>03</strong><span>Сайты и онлайн-оплата</span></div>
-        </div>
+        <ul class="hero-facts">
+          {HERO.facts.map((fact) => (
+            <li><strong>{fact.value}</strong><span>{fact.label}</span></li>
+          ))}
+        </ul>
       </div>
-      <div class="hero-visual" aria-label="Снежинка RinFlip Studio">
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-flake-wrap home-perch" id="home-perch">
-          <img src="/flake.webp" alt="" class="hero-flake" fetchpriority="high" />
-          <button class="home-fuggler" id="home-fuggler" type="button" aria-label="Прыгнуть Fuggler">
-            <span class="home-fuggler-inner" id="home-fuggler-inner"><img src="/fuggler-snowman.png" alt="" draggable="false" /></span>
-          </button>
-        </div>
-        <span class="hero-chip chip-top">Бизнес-сервисы</span>
-        <span class="hero-chip chip-bottom">RinFlip Studio</span>
-      </div>
+
+      <HeroScene />
     </div>
   </section>
 
-  <section class="home-strip" aria-label="Направления работы">
-    <div class="container home-strip-inner">
-      <span>Подбор партнерских сервисов</span><i></i><span>Регистрация ИП и РКО</span><i></i><span>Страхование</span><i></i><span>Разработка сайтов</span>
-    </div>
-  </section>
-
-  <section class="page-section home-quiz-section">
-    <div class="container home-quiz-layout">
-      <div><span class="eyebrow">Быстрый подбор</span><h2>Не знаете, с чего начать?</h2><p class="lead">Ответьте на три коротких вопроса — подскажем, с какого раздела лучше начать.</p></div>
-      <div class="home-quiz" id="home-quiz">
-        <div class="quiz-topline"><span id="quiz-step-label">Шаг 1 из 3</span><span id="quiz-progress-label">0%</span></div>
-        <div class="quiz-progress"><i id="quiz-progress-bar"></i></div>
-        <h3 id="quiz-question">Что хотите решить в первую очередь?</h3>
-        <div class="quiz-options" id="quiz-options">
-          <button type="button" data-answer="rko">Открыть ИП или расчетный счет</button>
-          <button type="button" data-answer="mobile">Подобрать мобильную связь</button>
-          <button type="button" data-answer="insurance">Найти страхование</button>
-          <button type="button" data-answer="site">Создать сайт с оплатой</button>
-        </div>
-        <div class="quiz-result" id="quiz-result" hidden>
-          <span class="pill">Ваш следующий шаг</span><h3 id="quiz-result-title">Посмотрите подходящий раздел</h3><p id="quiz-result-text"></p>
-          <div class="hero-actions"><a class="button" id="quiz-result-link" href="/offers/">Перейти к разделу</a><button class="button button-secondary" type="button" id="quiz-restart">Пройти заново</button></div>
-        </div>
+  <section class="section section--soft" id="podbor">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Подбор</span>
+        <h2>Подберите сервис за три шага</h2>
+        <p class="lead">
+          Ответьте на пару вопросов — покажем, с чего начать: счёт, регистрация ИП, карта или сайт. Без анкет и звонков.
+        </p>
+        <a class="link-arrow" href="/offers/">Посмотреть все предложения</a>
       </div>
+      <Quiz />
     </div>
   </section>
 
-  <section class="page-section home-section">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <div><span class="eyebrow">Чем помогаем</span><h2>Основные направления</h2></div>
-        <p>Не нужно искать всё по отдельности. Выберите задачу — мы покажем подходящий раздел.</p>
+        <div>
+          <h2>Направления</h2>
+          <p>Пять категорий: от регистрации ИП до страхования и подписок. Все предложения — от проверенных партнёров.</p>
+        </div>
+        <a class="link-arrow" href="/offers/">Весь каталог</a>
       </div>
-      <div class="card-grid home-service-grid">
-        <a class="content-card home-service-card" href="/offers/">
-          <span class="card-icon">↗</span><span class="service-index">01 / СЕРВИСЫ</span>
-          <h3>Финансовые решения</h3><p>Регистрация ИП, расчетные счета, карты и сервисы для повседневной работы бизнеса.</p><span class="card-link">Перейти к предложениям <b>→</b></span>
-        </a>
-        <a class="content-card home-service-card" href="/offers/#mobile">
-          <span class="card-icon">⌁</span><span class="service-index">02 / СВЯЗЬ</span>
-          <h3>Мобильная связь</h3><p>Тарифы и дополнительные возможности мобильных операторов, включая перенос номера.</p><span class="card-link">Выбрать связь <b>→</b></span>
-        </a>
-        <a class="content-card home-service-card" href="/offers/">
-          <span class="card-icon">◇</span><span class="service-index">03 / ЗАЩИТА</span>
-          <h3>Страхование</h3><p>Страховые продукты и помощь с выбором подходящего варианта под вашу ситуацию.</p><span class="card-link">Смотреть варианты <b>→</b></span>
-        </a>
-        <a class="content-card home-service-card" href="/site/">
-          <span class="card-icon">⌘</span><span class="service-index">04 / РАЗРАБОТКА</span>
-          <h3>Сайты под ключ</h3><p>Разработка сайта для бизнеса, формы заявок и подключение приема платежей.</p><span class="card-link">Подробнее о разработке <b>→</b></span>
-        </a>
+      <div class="grid grid-3">
+        {categories.map((category) => (
+          <CategoryCard
+            category={category}
+            count={offers.filter((offer) => offer.categories.includes(category.id)).length}
+          />
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="page-section home-offers-section">
+  <section class="section section--soft">
     <div class="container">
       <div class="section-head">
-        <div><span class="eyebrow">Каталог</span><h2>Актуальные предложения</h2></div>
-        <p>Сравните основные условия и откройте подробности на отдельной странице каталога.</p>
+        <div>
+          <h2>Что выбирают чаще всего</h2>
+          <p>Четыре предложения, с которых удобно начать. Условия и тарифы устанавливают партнёры.</p>
+        </div>
+        <a class="link-arrow" href="/offers/">Все 11 предложений</a>
       </div>
-      <div class="home-category-row">
-        {visibleCategories.map((category) => <a class="home-category" href={'/offers/#' + category.id}><span>{category.label}</span><small>{category.desc || 'Предложения партнеров'}</small></a>)}
+      <div class="offer-grid">
+        {featured.map((offer) => <OfferCard offer={offer} compact={false} />)}
       </div>
-      <div class="offer-grid home-featured-offers">
-        {featuredOffers.map((offer) => <article class="offer-card">
-          <div class="offer-top">
-            {(offer.logo || offer.details?.image) && <img class="offer-logo" src={'/' + (offer.logo || offer.details.image)} alt="" loading="lazy" decoding="async" />}
-            <div><div class="pill-row">{offer.badges.map((badge) => <span class="pill">{badge}</span>)}</div><h2>{offer.name}</h2></div>
-          </div>
-          <ul>{offer.features.slice(0, 3).map((feature) => <li>{feature}</li>)}</ul>
-          <p><strong>Подходит:</strong> {offer.audience}</p>
-          <div class="offer-actions"><a class="button button-small" href="/offers/">Подробнее</a></div>
-          {offer.advertiser && <p class="legal-note">Реклама. {offer.advertiser}{offer.inn ? ' · ИНН ' + offer.inn : ''}{offer.eridText ? ' · ' + offer.eridText : ''}</p>}
-        </article>)}
-      </div>
-      <div class="home-center-action"><a class="button" href="/offers/">Открыть весь каталог <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
-  <section class="page-section">
-    <div class="container home-site-banner">
-      <div class="home-site-art"><div class="site-art-window"><div class="site-art-bar"><i></i><i></i><i></i></div><div class="site-art-content"><span></span><b></b><b></b><em></em></div></div><span class="site-art-tag">Сайт + оплата</span></div>
-      <div class="home-site-copy"><span class="eyebrow">Разработка под задачу</span><h2>Сайт, который не просто выглядит хорошо, а помогает продавать</h2><p>Создадим сайт для магазина, кофейни или сферы услуг. Продуманный путь клиента, адаптация под телефон, формы заявок и подключение оплаты картой или СБП.</p><div class="hero-actions"><a class="button" href="/site/">Как проходит разработка</a><a class="text-link" href="/works/">Посмотреть демо-проекты →</a></div></div>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Разработка сайтов</span>
+        <h2>Сайт, который объясняет продукт и собирает заявки</h2>
+        <p class="lead">
+          Проектируем структуру, собираем адаптивный сайт, подключаем формы, онлайн-оплату и аналитику. Без конструкторов
+          и лишних скриптов.
+        </p>
+        <ul class="feature-list feature-list--spaced">
+          <li>Лендинги, сайты услуг, каталоги и небольшие магазины</li>
+          <li>Оплата картой и по СБП через платёжного провайдера</li>
+          <li>Скорость, SEO-база и понятная админка для правок</li>
+        </ul>
+        <a class="button" href="/site/">Как мы делаем сайты</a>
+      </div>
+      <div class="media-card">
+        <img
+          src="/zerno-hero.webp"
+          alt="Пример сайта кофейни с меню и онлайн-заказом"
+          width="800"
+          height="676"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   </section>
 
-  <section class="page-section home-works-section">
+  <section class="section section--soft">
     <div class="container">
-      <div class="section-head"><div><span class="eyebrow">Портфолио</span><h2>Примеры сайтов</h2></div><p>Демонстрационные концепты для разных направлений бизнеса. Они показывают возможную структуру и подачу.</p></div>
+      <div class="section-head">
+        <div>
+          <h2>Концепты сайтов</h2>
+          <p>Демонстрационные проекты: структура, типографика и сценарии заказа. Контент вымышленный, это не работы клиентов.</p>
+        </div>
+        <a class="link-arrow" href="/works/">Смотреть портфолио</a>
+      </div>
       <div class="work-grid">
-        {featuredWorks.map((work) => <article class="work-card">
-          <div class="work-cover"><img src={'/' + work.key + '-hero.webp'} alt={'Демо-сайт «' + work.name + '»'} loading="lazy" decoding="async" /></div>
-          <div class="work-body"><span class="eyebrow">{work.niche} · демо</span><h2>{work.name}</h2><p>{work.desc}</p><div class="feature-list">{work.feats.slice(0, 3).map((feature) => <span class="pill">{feature}</span>)}</div></div>
-        </article>)}
-      </div>
-      <div class="home-center-action"><a class="button button-secondary" href="/works/">Все примеры работ</a></div>
-    </div>
-  </section>
-
-  <section class="page-section">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">Понятный процесс</span><h2>Как мы работаем</h2></div><p>От первого вопроса до выбранного решения или готового сайта — без лишних шагов.</p></div>
-      <div class="steps-grid home-steps">
-        <article class="step-card"><h3>Рассказываете о задаче</h3><p>Выбираете направление или описываете, что хотите запустить.</p></article>
-        <article class="step-card"><h3>Сравниваем варианты</h3><p>Показываем подходящие предложения и объясняем важные условия.</p></article>
-        <article class="step-card"><h3>Переходите к запуску</h3><p>Оформляете сервис у партнера или обсуждаете с нами разработку сайта.</p></article>
+        {homeWorks.map((work) => <WorkCard work={work} />)}
       </div>
     </div>
   </section>
 
-  <section class="page-section home-faq-section">
+  <section class="section">
     <div class="container">
-      <div class="section-head"><div><span class="eyebrow">FAQ</span><h2>Частые вопросы</h2></div><a class="text-link" href="/faq/">Все вопросы и ответы →</a></div>
-      <div class="faq-list">{featuredFaq.map((item) => <details class="faq-item"><summary>{item.q}</summary><div class="faq-answer" set:html={item.a}></div></details>)}</div>
+      <div class="section-head">
+        <div>
+          <h2>Почему с нами удобно</h2>
+          <p>Мы не банк и не страховая: наша задача — помочь выбрать и не потеряться в условиях.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        {BENEFITS.map((benefit, index) => (
+          <article class="benefit">
+            <span class="benefit-index">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="page-section home-last-cta">
-    <div class="container cta-band">
-      <div><span class="eyebrow">Давайте обсудим</span><h2>Не уверены, с чего начать?</h2><p>Расскажите о своей задаче. Поможем сориентироваться и подскажем следующий шаг.</p></div>
-      <a class="button" href="/contacts/">Обсудить задачу <span aria-hidden="true">→</span></a>
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Как это работает</h2>
+          <p>Четыре шага от запроса до результата. Решение по продукту принимает партнёр.</p>
+        </div>
+      </div>
+      <div class="steps">
+        {PROCESS.map((step) => (
+          <article class="step">
+            <span class="step-num">{step.step}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
-</SiteLayout>
 
-<script is:inline>
-  (() => {
-    const root = document.getElementById('home-quiz');
-    if (!root) return;
-    const questions = [
-      { title: 'Что хотите решить в первую очередь?', options: [
-        ['rko', 'Открыть ИП или расчетный счет'], ['mobile', 'Подобрать мобильную связь'], ['insurance', 'Найти страхование'], ['site', 'Создать сайт с оплатой']
-      ]},
-      { title: 'На каком вы этапе?', options: [
-        ['start', 'Только запускаю бизнес'], ['active', 'Бизнес уже работает'], ['compare', 'Пока сравниваю варианты']
-      ]},
-      { title: 'Какая помощь сейчас важнее?', options: [
-        ['conditions', 'Разобраться в условиях'], ['speed', 'Быстрее перейти к оформлению'], ['advice', 'Получить консультацию']
-      ]}
-    ];
-    const stepLabel = document.getElementById('quiz-step-label');
-    const progressLabel = document.getElementById('quiz-progress-label');
-    const progressBar = document.getElementById('quiz-progress-bar');
-    const questionTitle = document.getElementById('quiz-question');
-    const options = document.getElementById('quiz-options');
-    const result = document.getElementById('quiz-result');
-    const resultTitle = document.getElementById('quiz-result-title');
-    const resultText = document.getElementById('quiz-result-text');
-    const resultLink = document.getElementById('quiz-result-link');
-    const restart = document.getElementById('quiz-restart');
-    let step = 0;
-    let answers = [];
-    const destinations = {
-      rko: ['/offers/#rko', 'Предложения по регистрации ИП и РКО', 'Сравните предложения банков и выберите подходящий вариант для открытия счета.'],
-      mobile: ['/offers/#mobile', 'Мобильная связь', 'Посмотрите предложение Т-Мобайл и условия переноса номера от другого оператора.'],
-      insurance: ['/offers/#insurance', 'Страхование', 'Откройте каталог и посмотрите доступные страховые предложения.'],
-      site: ['/site/', 'Разработка сайта', 'Расскажите о своем бизнесе — обсудим структуру сайта и подключение оплаты.']
-    };
-    const render = () => {
-      const percent = Math.round(step / questions.length * 100);
-      stepLabel.textContent = 'Шаг ' + (step + 1) + ' из ' + questions.length;
-      progressLabel.textContent = percent + '%';
-      progressBar.style.width = percent + '%';
-      questionTitle.textContent = questions[step].title;
-      options.replaceChildren();
-      questions[step].options.forEach(([value, label]) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'quiz-option';
-        button.textContent = label;
-        button.addEventListener('click', () => {
-          answers[step] = value;
-          step += 1;
-          if (step < questions.length) render();
-          else showResult();
-        });
-        options.append(button);
-      });
-      options.hidden = false;
-      result.hidden = true;
-    };
-    const showResult = () => {
-      const destination = destinations[answers[0]] || destinations.rko;
-      stepLabel.textContent = 'Готово';
-      progressLabel.textContent = '100%';
-      progressBar.style.width = '100%';
-      questionTitle.textContent = 'Подбор завершен';
-      options.hidden = true;
-      resultTitle.textContent = destination[1];
-      resultText.textContent = destination[2];
-      resultLink.href = destination[0];
-      resultLink.textContent = answers[0] === 'site' ? 'Обсудить сайт' : 'Открыть предложения';
-      result.hidden = false;
-    };
-    restart.addEventListener('click', () => { step = 0; answers = []; render(); });
-    render();
-  })();
-</script>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы</h2>
+        <p class="lead">Собрали то, что спрашивают чаще всего: про стоимость, документы и сроки.</p>
+        <a class="link-arrow" href="/faq/">Все вопросы и ответы</a>
+      </div>
+      <FaqList items={homeFaq} id="home-faq" />
+    </div>
+  </section>
 
-<script is:inline>
-  (() => {
-    const root = document.documentElement;
-    const intro = document.getElementById('home-intro');
-    const comp = document.getElementById('home-intro-comp');
-    const target = document.getElementById('home-perch');
-    const snowLayer = document.getElementById('home-intro-snow');
-    const fuggler = document.getElementById('home-fuggler');
-    const fugglerInner = document.getElementById('home-fuggler-inner');
-    if (!intro || !comp || !target) return;
-    root.classList.add('home-intro-active');
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const flakes = [];
-    for (let i = 0; i < (window.innerWidth < 640 ? 8 : 14); i++) {
-      const flake = document.createElement('i');
-      const size = 3 + Math.random() * 6;
-      flake.className = 'home-intro-flake';
-      flake.style.left = (Math.random() * 100) + '%';
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
-      flake.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
-      flake.style.animationDuration = (7 + Math.random() * 7) + 's';
-      flake.style.animationDelay = (-Math.random() * 10) + 's';
-      snowLayer.append(flake);
-      flakes.push(flake);
-    }
-    const bounds = target.getBoundingClientRect();
-    const size = bounds.width;
-    const scale = Math.max(1.25, Math.min(2.35, window.innerHeight * .58 / size, window.innerWidth * .72 / size));
-    comp.style.width = comp.style.height = size + 'px';
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const transform = (x, y, s) => 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%) scale(' + s + ')';
-    const finish = () => {
-      intro.classList.add('is-fading');
-      window.setTimeout(() => {
-        intro.remove();
-        root.classList.remove('home-intro-active');
-        if (fuggler) fuggler.classList.add('is-visible');
-      }, 320);
-    };
-    if (reduced) {
-      root.classList.remove('home-intro-active');
-      intro.remove();
-      if (fuggler) fuggler.classList.add('is-visible');
-    } else {
-      const rect = target.getBoundingClientRect();
-      const landingX = rect.left + rect.width / 2;
-      const landingY = rect.top + rect.height / 2;
-      const travel = comp.animate([
-        { transform: transform(centerX, centerY, scale * .38), opacity: 0, offset: 0 },
-        { transform: transform(centerX, centerY, scale), opacity: 1, offset: .18 },
-        { transform: transform(centerX, centerY, scale), opacity: 1, offset: .48 },
-        { transform: transform(landingX, landingY, 1), opacity: 1, offset: 1 }
-      ], {
-        duration: 1850,
-        easing: 'cubic-bezier(.22,.72,.2,1)',
-        fill: 'both'
-      });
-      const spin = comp.querySelector('img').animate(
-        [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }],
-        { duration: 1050, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'both' }
-      );
-      travel.onfinish = () => {
-        spin.cancel();
-        intro.querySelector('.home-intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'both' });
-        snowLayer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: 'both' });
-        finish();
-      };
-      intro.addEventListener('click', () => {
-        travel.cancel();
-        spin.cancel();
-        finish();
-      }, { once: true });
-    }
-
-    if (fuggler && fugglerInner) {
-      const jump = () => fugglerInner.animate([
-        { transform: 'translateY(0) scale(1,1)' },
-        { transform: 'scale(1.1,.9)', offset: .25 },
-        { transform: 'translateY(-12%) scale(.95,1.08)', offset: .55 },
-        { transform: 'translateY(0) scale(1,1)' }
-      ], { duration: 600, easing: 'ease-out' });
-      fuggler.addEventListener('click', jump);
-    }
-
-    const snow = document.getElementById('home-snow');
-    const toggle = document.getElementById('home-snow-toggle');
-    if (snow && toggle) {
-      for (let i = 0; i < 32; i++) {
-        const flake = document.createElement('i');
-        const px = 2 + Math.random() * 5;
-        flake.className = 'home-falling-flake';
-        flake.style.left = Math.random() * 100 + '%';
-        flake.style.width = flake.style.height = px + 'px';
-        flake.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
-        flake.style.animationDuration = (9 + Math.random() * 10) + 's';
-        flake.style.animationDelay = (-Math.random() * 18) + 's';
-        snow.append(flake);
-      }
-      toggle.addEventListener('click', () => {
-        document.body.classList.toggle('home-no-snow');
-        toggle.setAttribute('aria-pressed', String(document.body.classList.contains('home-no-snow')));
-      });
-    }
-  })();
-</script>
+  <CtaBand
+    title={OFFERS_CTA.title}
+    text={OFFERS_CTA.text}
+    primary={OFFERS_CTA.primary}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

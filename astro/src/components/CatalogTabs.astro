@@ -1,0 +1,14 @@
+---
+import { CATALOG_NAV } from '../data/site.js';
+const path = Astro.url.pathname;
+---
+
+<nav class="catalog-tabs" aria-label="Разделы каталога">
+  {
+    CATALOG_NAV.map((item) => (
+      <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

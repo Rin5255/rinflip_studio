@@ -1,37 +1,62 @@
 ---
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (path) => currentPath === path.replace(/\/$/, '') || (path !== '/' && currentPath.startsWith(path));
+import { SITE, NAV, CATALOG_NAV } from '../data/site.js';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const telegram = SITE.contacts.telegram;
 ---
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="RinFlip Studio — главная">
-      <img src="/logo-r.png" width="40" height="40" alt="" />
-      <span>RinFlip Studio<small>Сервисы для бизнеса</small></span>
+    <a class="brand" href="/" aria-label="RinFlip Studio — на главную">
+      <img src="/logo-r.png" width="38" height="38" alt="" decoding="async" />
+      <span>
+        RinFlip Studio
+        <small>сервисы для бизнеса</small>
+      </span>
     </a>
+
     <nav class="main-nav" aria-label="Основная навигация">
-      <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Главная</a>
-      <a href="/offers/" aria-current={isActive('/offers/') ? 'page' : undefined}>Предложения</a>
-      <a href="/site/" aria-current={isActive('/site/') ? 'page' : undefined}>Сайт под ключ</a>
-      <a href="/works/" aria-current={isActive('/works/') ? 'page' : undefined}>Примеры работ</a>
-      <a href="/faq/" aria-current={isActive('/faq/') ? 'page' : undefined}>FAQ</a>
-      <a href="/contacts/" aria-current={isActive('/contacts/') ? 'page' : undefined}>Контакты</a>
+      {
+        NAV.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
+
     <div class="header-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить светлую и тёмную тему">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path>
+        </svg>
       </button>
-      <a class="button button-small" href="https://t.me/flyzes_hg" target="_blank" rel="noopener">Связаться в Telegram</a>
+
+      <a class="button button-small header-cta" href={telegram} target="_blank" rel="noopener">Telegram</a>
+
+      <details class="mobile-nav" data-mobile-nav>
+        <summary aria-label="Меню">
+          <span></span><span></span><span></span>
+        </summary>
+
+        <div class="mobile-menu">
+          <div class="container">
+            <nav aria-label="Мобильная навигация">
+              {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+            </nav>
+            <p class="menu-group-title">Каталог</p>
+            <nav aria-label="Каталог в меню">
+              {CATALOG_NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+            </nav>
+            <a class="button" href={telegram} target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+        </div>
+      </details>
     </div>
-    <details class="mobile-nav">
-      <summary aria-label="Открыть меню"><span></span><span></span><span></span></summary>
-      <nav aria-label="Мобильная навигация">
-        <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Главная</a>
-        <a href="/offers/" aria-current={isActive('/offers/') ? 'page' : undefined}>Предложения</a>
-        <a href="/site/" aria-current={isActive('/site/') ? 'page' : undefined}>Сайт под ключ</a>
-        <a href="/works/" aria-current={isActive('/works/') ? 'page' : undefined}>Примеры работ</a>
-        <a href="/faq/" aria-current={isActive('/faq/') ? 'page' : undefined}>FAQ</a>
-        <a href="/contacts/" aria-current={isActive('/contacts/') ? 'page' : undefined}>Контакты</a>
-      </nav>
-    </details>
   </div>
 </header>

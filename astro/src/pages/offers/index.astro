@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CatalogTabs from '../../components/CatalogTabs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers, activeCategories, soonWithoutOffers, CATEGORY_SHORT } from '../../data/offers.js';
+import { CATALOG, OFFERS_CTA } from '../../data/content.js';
+import { SITE } from '../../data/site.js';
+import { countLabel } from '../../lib/utils.js';
+
+const title = 'Каталог предложений: расчётный счёт, ИП, связь, карты и страхование';
+const description =
+  'Все партнёрские предложения RinFlip Studio в одном месте: регистрация ИП и РКО, мобильная связь Т-Мобайл, дебетовые карты, подписки, ОСАГО и КАСКО. Фильтры и поиск.';
+const soon = soonWithoutOffers;
+
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Предложения RinFlip Studio',
+  itemListElement: offers.map((offer, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: offer.name,
+    url: `${SITE.url}/offers/${offer.slug}/`,
+  })),
+};
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[listLd, breadcrumbsLd]}>
+  <PageHero eyebrow={CATALOG.eyebrow} title={CATALOG.title} lead={CATALOG.lead}>
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Предложения' }]} />
+    <div class="page-hero-meta">
+      <span class="pill">{countLabel(offers.length)}</span>
+      <span class="pill pill--muted">подбор бесплатный</span>
+      <span class="pill pill--muted">условия — у партнёров</span>
+    </div>
+  </PageHero>
+
+  <div class="container">
+    <CatalogTabs />
+  </div>
+
+  <section class="section section--tight">
+    <div class="container" data-catalog>
+      <div class="catalog-toolbar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16.5 16.5 4 4"></path>
+          </svg>
+          <label class="visually-hidden" for="catalog-search">Поиск по каталогу</label>
+          <input
+            id="catalog-search"
+            type="search"
+            placeholder={CATALOG.searchPlaceholder}
+            autocomplete="off"
+            data-catalog-search
+          />
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Фильтр по категориям">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Все</button>
+          {
+            activeCategories.map((category) => (
+              <button class="filter-button" type="button" data-filter={category.id} aria-pressed="false">
+                {CATEGORY_SHORT[category.id] || category.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <span class="catalog-count" data-catalog-count>{countLabel(offers.length)}</span>
+        <button class="filter-button" type="button" data-filter-reset hidden>Сбросить</button>
+      </div>
+
+      <div class="offer-grid">
+        {offers.map((offer) => <OfferCard offer={offer} />)}
+      </div>
+
+      <div class="catalog-empty" data-catalog-empty hidden>
+        <p>{CATALOG.empty}</p>
+        <a class="button button-secondary button-small" href="/contacts/">Написать нам</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Скоро в каталоге</h2>
+          <p>Направления, которые сейчас в работе. Уже можно оставить заявку — подберём вариант вручную.</p>
+        </div>
+        <a class="link-arrow" href="/contacts/">Оставить заявку</a>
+      </div>
+      <ul class="soon-list">
+        {soon.map((item) => (
+          <li class="soon-item">
+            <strong>{item.name}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Не нашли подходящее?"
+    text={OFFERS_CTA.text}
+    primary={OFFERS_CTA.primary}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+
+  <script is:inline src="/catalog.js" defer></script>
+</BaseLayout>

@@ -49,7 +49,9 @@ const searchIndex = `${baseIndex} ${translit(baseIndex)}`.replace(/\s+/g, ' ').t
           decoding="async"
         />
       ) : (
-        <span class="offer-logo offer-logo--text" aria-hidden="true">{offer.name.slice(0, 1)}</span>
+        <span class={`offer-logo offer-logo--text${offer.logoText ? ' offer-logo--brand' : ''}`} aria-hidden="true">
+          {offer.logoText || offer.name.slice(0, 1)}
+        </span>
       )
     }
     <div>

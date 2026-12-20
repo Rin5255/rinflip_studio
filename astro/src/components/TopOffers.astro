@@ -1,0 +1,88 @@
+---
+import { offers } from '../data/offers.js';
+
+interface Props {
+  compact?: boolean;
+  soft?: boolean;
+}
+const { compact = false, soft = false } = Astro.props;
+
+const top = offers
+  .filter((offer: any) => offer.top)
+  .sort((a: any, b: any) => a.top - b.top)
+  .slice(0, compact ? 3 : 4);
+
+const ctaFor = (offer: any) =>
+  offer.url || `/contacts/?topic=${encodeURIComponent(offer.leadTopic || `Заявка: ${offer.name}`)}#form`;
+---
+
+<section class:list={["top-band", soft && "is-soft"]} aria-labelledby="top-band-title">
+  <span class="top-band-glow" aria-hidden="true"></span>
+  <div class="container">
+    <div class="section-head top-band-head">
+      <div>
+        <span class="eyebrow">Выбор RinFlip</span>
+        <h2 id="top-band-title">Самые выгодные предложения</h2>
+        <p>
+          Четыре варианта, с которых мы советуем начинать: без платы за обслуживание, с кэшбэком и понятным стартом.
+          Условия и тарифы устанавливают партнёры.
+        </p>
+      </div>
+      <a class="link-arrow" href="/offers/#catalog">Весь каталог</a>
+    </div>
+
+    <ol class="top-grid" style={`--top-count:${top.length}`}>
+      {
+        top.map((offer: any, index: number) => (
+          <li class="top-card" data-reveal data-tilt="4" style={`--i:${index}`}>
+            <span class="top-rank" aria-hidden="true">{offer.top}</span>
+            <div class="top-card-head">
+              {offer.logo ? (
+                <img
+                  class="offer-logo"
+                  src={`/${offer.logo}`}
+                  alt={offer.name}
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class={`offer-logo offer-logo--text${offer.logoText ? ' offer-logo--brand' : ''}`} aria-hidden="true">
+                  {offer.logoText || offer.name.slice(0, 1)}
+                </span>
+              )}
+              <div class="top-card-titles">
+                {offer.topLabel && <span class="top-label">{offer.topLabel}</span>}
+                <h3>
+                  <a href={`/offers/${offer.slug}/`}>{offer.name}</a>
+                </h3>
+              </div>
+            </div>
+
+            {offer.topLead && <p class="top-lead">{offer.topLead}</p>}
+
+            <ul class="top-feats">
+              {(offer.features || []).slice(0, 3).map((feature: string) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+
+            <div class="top-actions">
+              <a
+                class="button button-small"
+                href={ctaFor(offer)}
+                {...(offer.url ? { target: '_blank', rel: 'sponsored nofollow noopener' } : {})}
+              >
+                Оставить заявку
+              </a>
+              <a class="top-more" href={`/offers/${offer.slug}/`}>
+                Условия <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

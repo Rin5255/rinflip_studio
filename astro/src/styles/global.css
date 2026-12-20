@@ -421,6 +421,9 @@ html.intro-done .hero-perch { opacity: 1; transition: none; }
   background: var(--brand-soft); color: var(--brand-ink);
   font-size: 22px; font-weight: 800; letter-spacing: -0.02em; border-color: transparent;
 }
+/* монограмма из 2–4 букв, когда логотипа партнёра нет */
+.offer-logo--brand { font-size: 15px; letter-spacing: 0.01em; text-transform: uppercase; }
+.top-card-head .offer-logo--brand { font-size: 12px; }
 .offer-head h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; }
 .offer-head h3 a:hover { color: var(--brand-ink); }
 .offer-lead { margin: 0; color: var(--muted); font-size: 14.5px; }
@@ -944,4 +947,134 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > * { animation: none !important; }
+}
+
+/* ==========================================================================
+   20. «Самые выгодные» — витрина топа офферов
+   ========================================================================== */
+.top-band {
+  position: relative;
+  isolation: isolate;
+  padding: var(--section-y) 0;
+  overflow: hidden;
+}
+.top-band.is-soft { background: var(--bg-soft); }
+.top-band-glow {
+  position: absolute; inset: -30% -20% auto -20%; height: 520px; z-index: -1;
+  background:
+    radial-gradient(38% 55% at 22% 40%, rgba(14, 165, 233, 0.22), transparent 70%),
+    radial-gradient(32% 50% at 74% 30%, rgba(139, 92, 246, 0.16), transparent 72%),
+    radial-gradient(30% 45% at 50% 66%, rgba(16, 185, 129, 0.14), transparent 74%);
+  filter: blur(6px);
+  animation: topGlowDrift 22s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] .top-band-glow { opacity: 0.72; }
+@keyframes topGlowDrift {
+  from { transform: translate3d(-2%, 0, 0) scale(1); }
+  to { transform: translate3d(2%, 3%, 0) scale(1.08); }
+}
+.top-band-head { align-items: flex-end; }
+
+.top-grid {
+  display: grid; gap: 18px; margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1000px) {
+  .top-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+
+.top-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  padding: clamp(18px, 2vw, 24px) clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 22px);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-soft) 100%);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+/* анимированная рамка при наведении и фокусе внутри */
+.top-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(139, 92, 246, 0.7), rgba(16, 185, 129, 0.8));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.3s var(--ease); pointer-events: none;
+}
+.top-card::after {
+  content: ""; position: absolute; inset: auto -40% -60% auto; width: 220px; height: 220px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(14, 165, 233, 0.16), transparent 68%);
+  opacity: 0; transition: opacity 0.35s var(--ease); pointer-events: none;
+}
+.top-card:hover, .top-card:focus-within { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+.top-card:hover::before, .top-card:focus-within::before { opacity: 1; }
+.top-card:hover::after, .top-card:focus-within::after { opacity: 1; }
+
+/* номер в топе */
+.top-rank {
+  position: absolute; top: 12px; right: 14px;
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
+  animation: topRankPulse 4.2s var(--ease) infinite;
+}
+.top-rank::after {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit;
+  border: 2px solid rgba(14, 165, 233, 0.4);
+  animation: topRankHalo 4.2s var(--ease) infinite;
+}
+.top-card:nth-child(1) .top-rank { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 18px rgba(239, 68, 68, 0.34); }
+.top-card:nth-child(1) .top-rank::after { border-color: rgba(239, 68, 68, 0.42); }
+@keyframes topRankPulse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-4deg); }
+}
+@keyframes topRankHalo {
+  0% { transform: scale(0.86); opacity: 0.7; }
+  60% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.top-card-head { display: flex; align-items: center; gap: 12px; padding-right: 44px; }
+.top-card-head .offer-logo { flex: 0 0 48px; width: 48px; height: 48px; padding: 6px; border-radius: 12px; }
+.top-card-titles { min-width: 0; }
+.top-card-head h3 { margin: 4px 0 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.02em; }
+.top-card-head h3 a:hover { color: var(--brand-ink); }
+.top-label {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--brand-ink);
+}
+:root[data-theme="dark"] .top-label { color: #7dd3fc; }
+
+.top-lead { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.top-feats {
+  display: grid; gap: 6px; margin: 0; padding: 0; list-style: none;
+  font-size: 13.5px; color: var(--muted);
+}
+.top-feats li {
+  position: relative; padding-left: 18px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.top-feats li::before {
+  content: ""; position: absolute; left: 2px; top: 7px; width: 7px; height: 7px;
+  border-radius: 2px; background: var(--brand); transform: rotate(45deg);
+}
+.top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.top-more { font-size: 13.5px; font-weight: 700; color: var(--brand-ink); display: inline-flex; gap: 5px; align-items: center; }
+.top-more span { transition: transform 0.22s var(--ease); }
+.top-more:hover span { transform: translateX(3px); }
+:root[data-theme="dark"] .top-more { color: #7dd3fc; }
+
+/* подсветка первого места тёплым ободком */
+.top-card:nth-child(1) { background: linear-gradient(180deg, #fffdf5 0%, var(--card) 55%, var(--card-soft) 100%); }
+:root[data-theme="dark"] .top-card:nth-child(1) { background: linear-gradient(180deg, #191527 0%, var(--card) 60%, var(--card-soft) 100%); }
+
+@media (max-width: 640px) {
+  .top-grid { grid-template-columns: 1fr; }
+  .top-card { border-radius: var(--radius); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-band-glow, .top-rank, .top-rank::after { animation: none !important; }
+  .top-card:hover, .top-card:focus-within { transform: none; }
 }

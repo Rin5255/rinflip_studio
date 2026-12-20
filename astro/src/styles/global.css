@@ -69,12 +69,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.62;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -1806,3 +1808,40 @@ body { background-color: transparent; }
 .archive-card-body strong { font-size: 15.5px; }
 .archive-card-body small { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .archive-card-body span { color: var(--muted); font-size: 13px; }
+
+/* ==========================================================================
+   37. Телефон: 720px и уже — безопасные зоны, крупные кнопки, читаемость
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* 16px в полях ввода: иначе iOS сам приближает страницу при фокусе */
+  .contact-form input, .contact-form select, .contact-form textarea,
+  .search-field input,
+  .lead-form input[type="email"], .lead-form select { font-size: 16px; }
+
+  /* вырезы и скругления экрана */
+  .site-header { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .mobile-cta { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+
+  /* меню не тянет за собой страницу под ним */
+  .mobile-nav .mobile-menu { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mobile-menu a { min-height: 44px; display: flex; align-items: center; }
+
+  /* плашка cookie встаёт над панелью действий, а не поверх неё */
+  .cookie-notice { bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 58dvh; overflow-y: auto; }
+
+  /* таблица сравнения: первая колонка остаётся на месте, отступы под палец */
+  .compare-scroll { -webkit-overflow-scrolling: touch; }
+  .compare-table { font-size: 13px; }
+  .compare-table th, .compare-table td { padding: 11px 12px; }
+  .compare-table th:first-child,
+  .compare-table td:first-child {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--card); box-shadow: 1px 0 0 var(--line);
+  }
+  .compare-table thead th:first-child { z-index: 3; }
+
+  /* попасть пальцем проще */
+  .filter-button { min-height: 42px; }
+  .swipe-btn { width: 44px; height: 44px; }
+  .article-nav-link { max-width: 100%; }
+}

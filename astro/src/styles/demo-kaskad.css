@@ -244,3 +244,23 @@
   .ks-hero h1 em::after { transform: scaleX(1); }
   .ks-step-panel.is-active { animation: none; }
 }
+
+/* ---------- телефон ---------- */
+@media (max-width: 720px) {
+  /* бесконечные анимации декора на телефоне не нужны — экономим кадры */
+  .ks-wave svg, .ks-hero-badge, .ks-marquee { animation: none; }
+  .ks-wave svg { width: 100%; }
+}
+@media (max-width: 560px) {
+  /* 16px в полях: iOS не приближает страницу при фокусе */
+  .ks-field input { font-size: 16px; }
+  .ks-hero-inner { padding-block: 28px 26px; }
+  .ks-hero h1 { font-size: 29px; }
+  .ks-hero-badge { left: 8px; bottom: 10px; padding: 10px 13px; }
+  .ks-card { padding: 16px 15px; border-radius: 18px; }
+  .ks-chip { min-height: 44px; padding: 10px 14px; }
+  .ks-price { padding: 18px; border-radius: 20px; }
+  .ks-board { padding: 18px; }
+  .ks-section { padding-block: 40px; }
+  .ks-final { border-radius: 22px; }
+}

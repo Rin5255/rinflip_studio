@@ -16,9 +16,8 @@ const category = categoryById(offer.categories[0]);
 const categoryHref = CATEGORY_PATHS[offer.categories[0]] || '/offers/';
 const details = offer.details || {};
 const isExternal = Boolean(offer.url);
-const ctaHref = isExternal
-  ? offer.url
-  : `/contacts/?topic=${encodeURIComponent(`Заявка: ${offer.name}`)}#form`;
+const topic = offer.leadTopic || `Заявка: ${offer.name}`;
+const ctaHref = isExternal ? offer.url : `/contacts/?topic=${encodeURIComponent(topic)}#form`;
 const related = offers.filter((item) => item.slug !== offer.slug && item.categories[0] === offer.categories[0]).slice(0, 2);
 
 const title = `${offer.name} — условия и как оформить`;
@@ -76,6 +75,26 @@ const breadcrumbsLd = {
               </ul>
             </div>
           ))
+        }
+
+        {
+          details.images?.length > 0 && (
+            <div class="detail-block">
+              <h2>Материалы партнёра</h2>
+              <div class="detail-gallery">
+                {details.images.map((src: string) => (
+                  <img
+                    src={`/${src}`}
+                    alt={`${offer.name}: баннер партнёра`}
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            </div>
+          )
         }
 
         {

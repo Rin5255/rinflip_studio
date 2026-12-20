@@ -10,9 +10,8 @@ const { offer, compact = false } = Astro.props;
 
 const detailHref = `/offers/${offer.slug}/`;
 const isExternal = Boolean(offer.url);
-const ctaHref = isExternal
-  ? offer.url
-  : `/contacts/?topic=${encodeURIComponent(`Заявка: ${offer.name}`)}#form`;
+const topic = offer.leadTopic || `Заявка: ${offer.name}`;
+const ctaHref = isExternal ? offer.url : `/contacts/?topic=${encodeURIComponent(topic)}#form`;
 const categoryLabels = offer.categories
   .map((id: string) => `${categoryById(id)?.label || ''} ${CATEGORY_SEARCH[id] || ''}`)
   .join(' ');

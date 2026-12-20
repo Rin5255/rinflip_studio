@@ -32,7 +32,7 @@
   };
 
   const startIntro = () => {
-    if (!intro || !introFlake || !perch || reduceMotion.matches) {
+    if (!intro || !introFlake || !perch || reduceMotion.matches || typeof introFlake.animate !== 'function') {
       finishIntro();
       return;
     }

@@ -89,7 +89,8 @@ export const offers = [
       ],
       note: "Условия могут меняться. Актуальные тарифы — на сайте банка."
     },
-    slug: "tochka-rko"
+    slug: "tochka-rko",
+    featured: true
   },
   {
     categories: [
@@ -336,7 +337,8 @@ export const offers = [
         }
       ]
     },
-    slug: "t-mobile"
+    slug: "t-mobile",
+    featured: true
   },
   {
     categories: [
@@ -508,7 +510,8 @@ export const offers = [
       ],
       note: "Подробные условия мультиподписки, использования промокода и ограничения — по ссылкам в тексте ниже."
     },
-    slug: "kinopoisk"
+    slug: "kinopoisk",
+    featured: true
   },
   {
     categories: [

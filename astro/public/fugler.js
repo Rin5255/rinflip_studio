@@ -110,20 +110,31 @@
   };
 
   /* ---------- полёт ---------- */
+  let flight = null;
+
   const sparks = () => {
     if (reduce) return;
-    for (let i = 0; i < 12; i += 1) {
+    const count = 10;
+    for (let i = 0; i < count; i += 1) {
       const dot = document.createElement('span');
       dot.className = 'fg-spark';
-      dot.style.setProperty('--sx', `${(Math.random() - 0.5) * 380}px`);
-      dot.style.setProperty('--sy', `${-60 - Math.random() * 260}px`);
-      root.append(dot);
+      const size = 4 + Math.random() * 4;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      toggle.append(dot);
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 70;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 24;
+
       const anim = dot.animate(
         [
-          { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.95 },
-          { transform: 'translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.15)', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.9, offset: 0 },
+          { transform: `translate(calc(-50% + ${dx * 0.45}px), calc(-50% + ${dy * 0.45}px)) scale(0.7)`, opacity: 0.65, offset: 0.55 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.1)`, opacity: 0, offset: 1 },
         ],
-        { duration: 900 + Math.random() * 700, delay: 90 + i * 80, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'forwards' },
+        { duration: 760 + Math.random() * 520, delay: 60 + i * 55, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'forwards' },
       );
       anim.onfinish = () => dot.remove();
     }
@@ -131,26 +142,41 @@
 
   const fly = () => {
     if (reduce || typeof toggle.animate !== 'function') return;
-    const vw = Math.min(window.innerWidth, 1600);
-    const vh = window.innerHeight;
-    const left = -Math.min(vw * 0.58, 720);
-    const up = -Math.min(vh * 0.52, 460);
+    if (flight) flight.cancel();
 
-    toggle.classList.add('is-flying');
+    const reach = Math.min(240, Math.max(120, window.innerWidth * 0.28));
+
     sparks();
+    toggle.classList.add('is-flying');
 
-    const anim = toggle.animate(
+    flight = toggle.animate(
       [
         { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', offset: 0 },
-        { transform: `translate3d(${left * 0.34}px, ${up * 0.92}px, 0) rotate(-14deg) scale(0.9)`, offset: 0.22 },
-        { transform: `translate3d(${left * 0.92}px, ${up * 0.44}px, 0) rotate(12deg) scale(0.82)`, offset: 0.45 },
-        { transform: `translate3d(${left * 0.62}px, ${-up * 0.42}px, 0) rotate(-9deg) scale(0.9)`, offset: 0.68 },
-        { transform: `translate3d(${left * 0.16}px, ${-up * 0.2}px, 0) rotate(5deg) scale(0.96)`, offset: 0.86 },
+        { transform: 'translate3d(-2px, -16px, 0) rotate(-5deg) scale(1.07)', offset: 0.12 },
+        { transform: `translate3d(${-reach * 0.42}px, ${-reach * 0.78}px, 0) rotate(-16deg) scale(1.03)`, offset: 0.32 },
+        { transform: `translate3d(${-reach}px, ${-reach * 0.46}px, 0) rotate(-30deg) scale(0.97)`, offset: 0.54 },
+        { transform: `translate3d(${-reach * 0.78}px, ${reach * 0.2}px, 0) rotate(-8deg) scale(1.01)`, offset: 0.74 },
+        { transform: `translate3d(${-reach * 0.26}px, ${reach * 0.08}px, 0) rotate(4deg) scale(1.02)`, offset: 0.88 },
         { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', offset: 1 },
       ],
-      { duration: 2200, easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)' },
+      { duration: 1800, easing: 'cubic-bezier(0.37, 0, 0.63, 1)' },
     );
-    anim.onfinish = () => toggle.classList.remove('is-flying');
+
+    flight.onfinish = () => {
+      flight = null;
+      toggle.classList.remove('is-flying');
+      // мягкое приземление
+      if (reduce || typeof toggle.animate !== 'function') return;
+      toggle.animate(
+        [
+          { transform: 'scale(1, 1)', offset: 0 },
+          { transform: 'scale(1.14, 0.86)', offset: 0.32 },
+          { transform: 'scale(0.95, 1.06)', offset: 0.66 },
+          { transform: 'scale(1, 1)', offset: 1 },
+        ],
+        { duration: 460, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
+      );
+    };
   };
 
   /* ---------- открыть / закрыть ---------- */
@@ -167,6 +193,11 @@
 
   const closeGuide = (refocus) => {
     open = false;
+    if (flight) {
+      flight.cancel();
+      flight = null;
+      toggle.classList.remove('is-flying');
+    }
     bubble.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
     root.classList.remove('is-open');

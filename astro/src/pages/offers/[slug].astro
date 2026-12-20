@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import OfferCard from '../../components/OfferCard.astro';
 import SwipeGallery from '../../components/SwipeGallery.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { offers, legalFor, categoryById, CATEGORY_PATHS, CD_LEVELS } from '../../data/offers.js';
+import { offers, legalFor, categoryById, CATEGORY_PATHS } from '../../data/offers.js';
 import { SITE } from '../../data/site.js';
 
 export function getStaticPaths() {
@@ -58,11 +58,9 @@ const breadcrumbsLd = {
             <div class="detail-block cd-block" data-reveal>
               <h2>Целевое действие</h2>
               <p class="cd-block-line">
-                <span class={`cd-chip cd-chip--${offer.cdLevel}`}>{CD_LEVELS[offer.cdLevel]?.label}</span>
                 <strong>{offer.cd}</strong>
               </p>
               {offer.cdHint && <p class="small muted">{offer.cdHint}</p>}
-              <p class="small muted">{CD_LEVELS[offer.cdLevel]?.note}</p>
               <p class="small muted">
                 Партнёр засчитывает только это действие — звонки, консультации и брошенные заявки не оплачиваются.
                 Подскажем, что сделать, чтобы заявку точно приняли.

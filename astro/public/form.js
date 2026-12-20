@@ -11,6 +11,24 @@
 
   const endpoint = 'https://api.web3forms.com/submit';
 
+  const TELEGRAM_URL = 'https://t.me/flyzes_hg';
+
+  // После успешной отправки: предложить продублировать заявку в Telegram
+  const offerTelegramFollowUp = (statusNode) => {
+    if (!statusNode || statusNode.querySelector('.form-followup')) return;
+    const line = document.createElement('span');
+    line.className = 'form-followup';
+    line.append(document.createTextNode('Хотите ответ быстрее — продублируйте в Telegram: '));
+    const link = document.createElement('a');
+    link.href = TELEGRAM_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.dataset.goal = 'telegram-followup';
+    link.textContent = 'открыть чат';
+    line.append(link);
+    statusNode.append(line);
+  };
+
   forms.forEach((form) => {
     const accessKey = form.dataset.key || '';
     const subject = form.dataset.subject || 'Заявка с сайта RinFlip Studio';
@@ -108,6 +126,7 @@
         form.reset();
         syncMortgage();
         setStatus('ok', 'Заявка отправлена. Свяжемся с вами в ближайшее время.');
+        offerTelegramFollowUp(status);
         if (typeof window.rfReach === 'function') window.rfReach('form-send');
       } catch (error) {
         const body = [

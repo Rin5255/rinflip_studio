@@ -1354,3 +1354,5 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .pill--link:hover { border-color: var(--brand); }
 :root[data-theme="dark"] .pill--link { color: #7dd3fc; background: rgba(14, 165, 233, 0.14); border-color: rgba(14, 165, 233, 0.3); }
 .calc-submit { margin: 0 0 12px; }
+.form-followup { display: block; margin-top: 6px; font-weight: 400; color: var(--muted); }
+.form-followup a { font-weight: 600; }

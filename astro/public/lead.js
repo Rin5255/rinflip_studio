@@ -60,7 +60,15 @@
         if (!response.ok || !result.success) throw new Error(result.message || 'error');
 
         form.reset();
-        setStatus('ok', 'Отправили запрос. Пришлём чек-лист и подборку на эту почту в течение дня.');
+        setStatus('ok', 'Отправили запрос. Пришлём чек-лист и подборку на эту почту в течение дня. Если нужно быстрее — напишите в Telegram.');
+        const chat = document.createElement('a');
+        chat.href = 'https://t.me/flyzes_hg';
+        chat.target = '_blank';
+        chat.rel = 'noopener';
+        chat.dataset.goal = 'telegram-followup';
+        chat.textContent = 'Telegram';
+        status.append(document.createTextNode(' '));
+        status.append(chat);
         if (typeof window.rfReach === 'function') window.rfReach('lead-checklist');
       } catch (error) {
         const mailto =

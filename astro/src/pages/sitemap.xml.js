@@ -17,7 +17,7 @@ export const GET = () => {
   const urls = routes
     .map(
       (route) =>
-        `  <url>\n    <loc>${SITE.url}${route.path}</loc>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${SITE.url}${route.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
     )
     .join('\n');
 

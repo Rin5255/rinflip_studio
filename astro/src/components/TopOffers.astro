@@ -1,5 +1,5 @@
 ---
-import { offers } from '../data/offers.js';
+import { offers, CD_LEVELS } from '../data/offers.js';
 
 interface Props {
   compact?: boolean;
@@ -24,8 +24,8 @@ const ctaFor = (offer: any) =>
         <span class="eyebrow">Выбор RinFlip</span>
         <h2 id="top-band-title">Самые выгодные предложения</h2>
         <p>
-          Четыре варианта, с которых мы советуем начинать: без платы за обслуживание, с кэшбэком и понятным стартом.
-          Условия и тарифы устанавливают партнёры.
+          Отбирали по двум вещам: сколько это стоит клиенту и насколько просто выполнить целевое действие (ЦД) —
+          именно от него зависит, засчитают ли заявку. Первыми идут варианты, где от клиента нужен один обычный шаг.
         </p>
       </div>
       <a class="link-arrow" href="/offers/#catalog">Весь каталог</a>
@@ -61,6 +61,13 @@ const ctaFor = (offer: any) =>
             </div>
 
             {offer.topLead && <p class="top-lead">{offer.topLead}</p>}
+
+            {offer.cd && (
+              <p class="top-cd">
+                <span class={`cd-chip cd-chip--${offer.cdLevel}`}>{CD_LEVELS[offer.cdLevel]?.label}</span>
+                <span>{offer.cd}</span>
+              </p>
+            )}
 
             <ul class="top-feats">
               {(offer.features || []).slice(0, 3).map((feature: string) => (

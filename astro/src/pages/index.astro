@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScene from '../components/HeroScene.astro';
 import Quiz from '../components/Quiz.astro';
 import CategoryCard from '../components/CategoryCard.astro';
-import OfferCard from '../components/OfferCard.astro';
+import TopOffers from '../components/TopOffers.astro';
 import WorkCard from '../components/WorkCard.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -13,7 +13,6 @@ import { faq } from '../data/faq.js';
 import { works } from '../data/works.js';
 import { SITE } from '../data/site.js';
 
-const featured = offers.filter((offer) => offer.featured).slice(0, 4);
 const categories = activeCategories;
 const homeWorks = works.slice(0, 3);
 const homeFaq = faq.slice(0, 4);
@@ -119,20 +118,7 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="section section--soft">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Что выбирают чаще всего</h2>
-          <p>Четыре предложения, с которых удобно начать. Условия и тарифы устанавливают партнёры.</p>
-        </div>
-        <a class="link-arrow" href="/offers/">Все {offers.length} предложений</a>
-      </div>
-      <div class="offer-grid">
-        {featured.map((offer) => <OfferCard offer={offer} compact={false} />)}
-      </div>
-    </div>
-  </section>
+  <TopOffers soft />
 
   <section class="section">
     <div class="container split">

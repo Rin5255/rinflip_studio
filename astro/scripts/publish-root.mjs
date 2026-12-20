@@ -32,5 +32,19 @@ for (const entry of entries) {
   copied += 1;
 }
 
+// Медиа в корне: если файла больше нет в сборке (переехал в webp, переименован) — убираем,
+// иначе на Pages остаётся мусор от прошлых публикаций.
+const mediaExt = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.ico']);
+const rootFiles = await readdir(root, { withFileTypes: true });
+let pruned = [];
+for (const file of rootFiles) {
+  if (!file.isFile()) continue;
+  if (!mediaExt.has(path.extname(file.name).toLowerCase())) continue;
+  if (existsSync(path.join(dist, file.name))) continue;
+  await rm(path.join(root, file.name), { force: true });
+  pruned.push(file.name);
+}
+if (pruned.length) console.log(`Удалены устаревшие медиа в корне: ${pruned.join(', ')}`);
+
 console.log(`Опубликовано в корень репозитория: ${copied} элементов`);
 console.log('Дальше: git add -A && git commit && git push — GitHub Pages пересоберёт сайт.');

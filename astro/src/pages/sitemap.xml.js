@@ -4,6 +4,7 @@ import { offers } from '../data/offers.js';
 export const prerender = true;
 
 export const GET = () => {
+  const lastmod = new Date().toISOString().slice(0, 10);
   const routes = [
     ...ROUTES,
     ...offers.map((offer) => ({

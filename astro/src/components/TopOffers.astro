@@ -79,6 +79,8 @@ const ctaFor = (offer: any) =>
                 class="button button-small"
                 href={ctaFor(offer)}
                 {...(offer.url ? { target: '_blank', rel: 'sponsored nofollow noopener' } : {})}
+                data-goal={offer.url ? 'offer-click' : 'offer-form'}
+                data-offer={offer.slug}
               >
                 {offer.url ? 'Перейти к оформлению' : 'Оставить заявку'}
               </a>

@@ -37,7 +37,7 @@ const breadcrumbsLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+<BaseLayout title={title} description={description} image={`/og/${offer.slug}.png`} jsonLd={breadcrumbsLd}>
   <PageHero eyebrow={category?.label || 'Предложение'} title={offer.name} lead={details.lead}>
     <Breadcrumbs
       slot="breadcrumbs"
@@ -150,6 +150,8 @@ const breadcrumbsLd = {
               href={ctaHref}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'sponsored noopener' : undefined}
+              data-goal={isExternal ? 'offer-click' : 'offer-form'}
+              data-offer={offer.slug}
             >
               {isExternal ? 'Перейти на сайт партнёра' : 'Оставить заявку'}
             </a>

@@ -1,0 +1,37 @@
+---
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const {
+  title = 'Как проходит заявка',
+  lead = 'Никаких звонков «просто так»: заявку передаём в банк, дальше общаетесь напрямую с его менеджером.',
+} = Astro.props;
+
+const steps = [
+  { num: '01', title: 'Оставляете заявку', text: 'Форма на сайте или сообщение в Telegram: что нужно и на каком этапе бизнес.' },
+  { num: '02', title: 'Сверяем условия', text: 'Смотрим, подходите ли вы под требования банка, и что подготовить заранее.' },
+  { num: '03', title: 'Банк связывается', text: 'Менеджер звонит и помогает открыть счёт или оформить карту — обычно в тот же день.' },
+  { num: '04', title: 'Остаёмся на связи', text: 'Если что-то пошло не так или нужен другой продукт — подскажем, куда обратиться.' },
+];
+---
+
+<section class="section section--tight process-steps" aria-labelledby="process-steps-title">
+  <div class="container">
+    <div class="section-head section-head--compact">
+      <div>
+        <h2 id="process-steps-title">{title}</h2>
+        <p>{lead}</p>
+      </div>
+    </div>
+    <ol class="process-list">
+      {steps.map((step) => (
+        <li class="process-item" data-reveal>
+          <span class="process-num" aria-hidden="true">{step.num}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

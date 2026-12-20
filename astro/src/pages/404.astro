@@ -1,40 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site.js';
+import { offers } from '../data/offers.js';
 
+const popular = offers.filter((offer) => offer.top).sort((a, b) => a.top - b.top).slice(0, 4);
 const links = [
-  { href: '/offers/', label: 'Каталог предложений' },
-  { href: '/site/', label: 'Разработка сайтов' },
-  { href: '/works/', label: 'Портфолио' },
-  { href: '/faq/', label: 'Частые вопросы' },
+  { href: '/offers/', label: 'Все предложения', text: 'Счета, карты, эквайринг, связь и страхование' },
+  { href: '/offers/calc/', label: 'Калькулятор подбора', text: 'Четыре вопроса — и понятно, что выбрать' },
+  { href: '/offers/compare/', label: 'Сравнение условий', text: 'Одна таблица по всем предложениям' },
+  { href: '/checklist/', label: 'Чек-лист документов', text: 'Что подготовить для ИП и счёта' },
+  { href: '/blog/', label: 'Блог', text: 'Как читать тарифы и не переплачивать' },
+  { href: '/works/', label: 'Наши работы', text: 'Демо-сайты и концепты' },
 ];
 ---
 
 <BaseLayout
   title="Страница не найдена"
-  description="Такой страницы нет. Вернитесь на главную или выберите нужный раздел."
+  description="Такой страницы нет — возможно, адрес изменился. Вот что есть на сайте: предложения, калькулятор подбора, сравнение условий и чек-лист документов."
   noindex={true}
 >
-  <section class="page-hero">
+  <section class="section not-found">
     <div class="container">
-      <span class="eyebrow">404</span>
+      <span class="eyebrow">Ошибка 404</span>
       <h1>Такой страницы нет</h1>
       <p class="lead">
-        Возможно, ссылка устарела или в адресе опечатка. Вот что можно посмотреть вместо неё.
+        Возможно, адрес изменился или в ссылке опечатка. Ниже — то, что чаще всего ищут.
       </p>
-      <div class="hero-actions">
-        <a class="button" href="/">На главную</a>
-        <a class="button button-secondary" href={SITE.contacts.telegram} target="_blank" rel="noopener">Написать в Telegram</a>
-      </div>
-    </div>
-  </section>
 
-  <section class="section section--tight">
-    <div class="container">
-      <h2 class="visually-hidden">Полезные разделы</h2>
-      <div class="grid grid-4">
-        {links.map((link) => <a class="category-card" href={link.href}><h3>{link.label}</h3><span class="category-arrow">Перейти →</span></a>)}
+      <div class="not-found-grid">
+        {links.map((link) => (
+          <a class="not-found-card" href={link.href}>
+            <strong>{link.label}</strong>
+            <span>{link.text}</span>
+          </a>
+        ))}
       </div>
+
+      <h2 class="not-found-sub">Популярные предложения</h2>
+      <ul class="not-found-offers">
+        {popular.map((offer) => (
+          <li><a href={`/offers/${offer.slug}/`}>{offer.name}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>

@@ -108,6 +108,7 @@
         form.reset();
         syncMortgage();
         setStatus('ok', 'Заявка отправлена. Свяжемся с вами в ближайшее время.');
+        if (typeof window.rfReach === 'function') window.rfReach('form-send');
       } catch (error) {
         const body = [
           `Имя: ${String(data.name || '').trim()}`,

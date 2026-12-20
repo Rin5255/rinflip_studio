@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CookieNotice from '../components/CookieNotice.astro';
+import MobileCta from '../components/MobileCta.astro';
 import { SITE } from '../data/site.js';
 
 interface Props {
@@ -123,8 +124,10 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
       <slot />
     </main>
     <SiteFooter />
+    {!path.startsWith('/works/') && <MobileCta />}
     <CookieNotice />
     <div class="snow-layer" id="snow-layer" hidden aria-hidden="true"><canvas id="snow-canvas"></canvas></div>
+    <script is:inline src="/goals.js" defer></script>
     <script is:inline src="/app.js" defer></script>
     <script is:inline src="/motion.js" defer></script>
     <script is:inline src="/gallery.js" defer></script>

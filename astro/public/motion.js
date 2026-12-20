@@ -19,6 +19,12 @@
   const header = document.querySelector('.site-header');
 
   let scrollFrame = 0;
+  let scrollHeight = 0;
+
+  const measure = () => {
+    scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  };
+
   const onScroll = () => {
     scrollFrame = 0;
     const y = window.scrollY || 0;
@@ -26,17 +32,10 @@
     if (header) header.classList.toggle('is-scrolled', y > 10);
 
     if (progressBar) {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = height > 0 ? Math.min(1, Math.max(0, y / height)) : 0;
+      if (scrollHeight <= 0) measure();
+      const ratio = scrollHeight > 0 ? Math.min(1, Math.max(0, y / scrollHeight)) : 0;
       progressBar.style.transform = `scaleX(${ratio})`;
     }
-
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      const factor = parseFloat(el.dataset.parallax || '0.1') || 0.1;
-      const rect = el.getBoundingClientRect();
-      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -factor;
-      el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
-    });
   };
 
   window.addEventListener(
@@ -46,7 +45,15 @@
     },
     { passive: true },
   );
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      measure();
+      onScroll();
+    },
+    { passive: true },
+  );
+  measure();
   onScroll();
 
   /* ---------- каскадное появление блоков ---------- */

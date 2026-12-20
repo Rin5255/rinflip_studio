@@ -212,13 +212,62 @@
     syncSnowButton();
   });
 
-  /* ---------- Фуглер ---------- */
+  /* ---------- Фуглер: прыгает, дышит и иногда выкидывает трюки ---------- */
   const fuggler = document.querySelector('[data-fuggler]');
   if (fuggler) {
-    fuggler.addEventListener('click', () => {
+    const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tricks = ['is-trick-spin', 'is-trick-squash', 'is-trick-sway'];
+    let trickTimer = 0;
+
+    const jump = () => {
       if (fuggler.classList.contains('is-jumping')) return;
       fuggler.classList.add('is-jumping');
       window.setTimeout(() => fuggler.classList.remove('is-jumping'), 650);
+    };
+
+    fuggler.addEventListener('click', jump);
+
+    // оживляем талисман чуть позже — когда закончится интро и он появится
+    const idleDelay = document.documentElement.dataset.intro === 'on' ? 2500 : 900;
+    window.setTimeout(() => {
+      if (!motionPref.matches) fuggler.classList.add('is-alive');
+    }, idleDelay);
+
+    const scheduleTrick = () => {
+      window.clearTimeout(trickTimer);
+      trickTimer = window.setTimeout(() => {
+        const busy = document.hidden || motionPref.matches || fuggler.classList.contains('is-jumping');
+        if (!busy) {
+          const trick = tricks[Math.floor(Math.random() * tricks.length)];
+          fuggler.classList.add(trick);
+          window.setTimeout(() => fuggler.classList.remove(trick), 1500);
+        }
+        scheduleTrick();
+      }, 6500 + Math.random() * 5500);
+    };
+    scheduleTrick();
+
+    // на наведение талисман наклоняется к курсору
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      fuggler.addEventListener('pointermove', (event) => {
+        if (motionPref.matches) return;
+        const rect = fuggler.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        fuggler.style.setProperty('--fuggler-tilt', `${(x * 10).toFixed(1)}deg`);
+        fuggler.style.setProperty('--fuggler-lift', `${(y * -4).toFixed(1)}px`);
+      });
+      const resetTilt = () => {
+        fuggler.style.setProperty('--fuggler-tilt', '0deg');
+        fuggler.style.setProperty('--fuggler-lift', '0px');
+      };
+      fuggler.addEventListener('pointerleave', resetTilt);
+      fuggler.addEventListener('pointercancel', resetTilt);
+    }
+
+    motionPref.addEventListener?.('change', () => {
+      if (motionPref.matches) fuggler.classList.remove('is-alive', ...tricks);
+      else fuggler.classList.add('is-alive');
     });
   }
 })();

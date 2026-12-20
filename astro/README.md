@@ -103,3 +103,16 @@ npx astro preview --host 0.0.0.0
 ## Публикация
 
 Сайт статический: содержимое `dist/` разворачивается на любом хостинге, `CNAME` уже в `public/`. Адрес и `trailingSlash` заданы в `astro.config.mjs`.
+
+**GitHub Pages (текущая схема).** Pages настроен на legacy-сборку из ветки `test`, путь `/`, поэтому опубликованная версия лежит в корне репозитория, а исходники — в `astro/`. Обновление сайта:
+
+```bash
+cd astro
+npm run publish:root   # сборка + копирование dist/* в корень
+cd ..
+git add -A && git commit -m "deploy: обновление сайта" && git push
+```
+
+Pages пересоберёт сайт автоматически (~1 минута). Каталог `astro/` в публикацию не попадает: он исключён в `_config.yml`, а имена ассетов начинаются без подчёркивания (`build.assets: 'assets'`), чтобы Jekyll их не отбрасывал.
+
+Если позже перевести Pages на GitHub Actions (`Settings → Pages → Source: GitHub Actions`), копировать файлы в корень будет не нужно — достаточно работы `actions/deploy-pages` с артефактом `astro/dist`; старые страницы из корня тогда можно удалить.

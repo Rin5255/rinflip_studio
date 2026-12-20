@@ -2,19 +2,49 @@
 
 Многостраничная статическая версия сайта студии: каталог партнёрских предложений, разработка сайтов, портфолио-концепты, FAQ и заявки. Текущая публикация из корня репозитория не тронута: всё лежит в папке `astro/` и собирается отдельно.
 
-## Запуск
+## Node.js
 
-Нужен Node.js `22.23.4` или новее (см. `.nvmrc` и `engines` в `package.json`).
+Нужен **Node.js 22.23.4 или новее**. Минимум зафиксирован в трёх местах: `.nvmrc`, `engines` в `package.json` и внутри самого Astro 7.5.2. Проверено на 22.23.4 и на 24.19.0 — на 22.22.x Astro просто не стартует («Node.js v22.22.3 is not supported»).
+
+Проверить версию:
+
+```bash
+node -v
+```
+
+### Как обновить
+
+**macOS / Linux, nvm** (читает `.nvmrc`):
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+nvm install          # поставит 22.23.4 из .nvmrc
+nvm use
+```
+
+**macOS, Homebrew:** `brew install node@22 && brew link --overwrite node@22`
+
+**Windows:** установщик LTS с nodejs.org либо `winget install OpenJS.NodeJS.LTS`, затем перезапустить терминал.
+
+**Любая ОС, fnm:** `fnm install && fnm use`
+
+После обновления пересоберите зависимости:
+
+```bash
+rm -rf node_modules && npm ci && npm run build
+```
+
+Альтернатива обновлению — откатить Astro до 7.0.0 (там минимум 22.12), но тогда теряются исправления 7.5.x. Обновлять Node правильнее.
+
+## Запуск
 
 ```bash
 cd astro
-npm install
+npm ci           # или npm install
 npm run dev      # http://localhost:4321
 npm run build    # статика в dist/
 npm run preview  # проверка собранной версии
 ```
-
-> Если ОС даёт Node ниже `22.23.4`, Astro откажется стартовать. Обновляйте Node, а не правьте требование в проекте.
 
 ## Страницы
 

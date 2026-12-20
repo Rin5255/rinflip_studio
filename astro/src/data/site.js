@@ -47,6 +47,8 @@ export const NAV = [
 // Подразделы каталога — используются в шапке каталога и в мобильном меню.
 export const CATALOG_NAV = [
   { href: '/offers/', label: 'Все предложения' },
+  { href: '/offers/calc/', label: 'Калькулятор подбора' },
+  { href: '/offers/compare/', label: 'Сравнение условий' },
   { href: '/offers/banks/', label: 'Банки и счета' },
   { href: '/offers/mobile/', label: 'Мобильная связь' },
   { href: '/offers/insurance/', label: 'Страхование' },
@@ -61,6 +63,10 @@ export const ROUTES = [
   { path: '/offers/mobile/', changefreq: 'monthly', priority: '0.7' },
   { path: '/offers/insurance/', changefreq: 'monthly', priority: '0.8' },
   { path: '/offers/subscriptions/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/offers/calc/', changefreq: 'monthly', priority: '0.9' },
+  { path: '/offers/compare/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/checklist/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/blog/', changefreq: 'weekly', priority: '0.7' },
   { path: '/site/', changefreq: 'monthly', priority: '0.9' },
   { path: '/works/', changefreq: 'monthly', priority: '0.7' },
   { path: '/faq/', changefreq: 'monthly', priority: '0.6' },

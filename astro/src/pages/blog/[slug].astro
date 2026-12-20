@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BLOG, blogBySlug } from '../../data/blog.js';
+import { offers } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return BLOG.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const related = (post.offers || [])
+  .map((slug: string) => offers.find((offer: any) => offer.slug === slug))
+  .filter(Boolean);
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const index = BLOG.findIndex((item: any) => item.slug === post.slug);
+const next = BLOG[index + 1] || null;
+const prev = BLOG[index - 1] || null;
+
+const articleLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: 'ru-RU',
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}/`,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo-r.png` } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: `${SITE.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE.url}/blog/${post.slug}/` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  image={`/og/${post.offers?.[0] || 'blog'}.png`}
+  jsonLd={articleLd}
+>
+  <article class="article">
+    <div class="container article-container">
+      <Breadcrumbs items={[{ href: '/blog/', label: 'Блог' }, { label: post.title }]} />
+
+      <header class="article-head" data-reveal>
+        <span class="post-kicker">{post.kicker}</span>
+        <h1>{post.title}</h1>
+        <p class="article-lead">{post.description}</p>
+        <div class="post-meta">
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.minutes} мин чтения</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        {
+          post.sections.map((section: any) => (
+            <section class="article-section" data-reveal>
+              <h2>{section.h}</h2>
+              {section.p?.map((paragraph: string) => <p>{paragraph}</p>)}
+              {section.list && (
+                <ul class="check-list">
+                  {section.list.map((item: string) => <li>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+
+        <aside class="article-note" data-reveal>
+          <strong>Проверить себя за минуту</strong>
+          <p>
+            Откройте <a href="/offers/calc/">калькулятор</a> — он покажет два-три подходящих варианта и объяснит,
+            чем они отличаются. Или посмотрите <a href="/checklist/">чек-лист документов</a>.
+          </p>
+        </aside>
+      </div>
+
+      {
+        related.length > 0 && (
+          <section class="article-offers">
+            <div class="section-head section-head--compact">
+              <div>
+                <h2>Подходящие предложения</h2>
+                <p>Условия и решение по заявке определяет банк — на странице оффера есть детали.</p>
+              </div>
+            </div>
+            <div class="offer-grid">
+              {related.map((offer: any) => <OfferCard offer={offer} compact />)}
+            </div>
+          </section>
+        )
+      }
+
+      <nav class="article-nav" aria-label="Другие статьи">
+        {prev ? <a class="article-nav-link" href={`/blog/${prev.slug}/`}>← {prev.title}</a> : <span />}
+        {next ? <a class="article-nav-link article-nav-link--next" href={`/blog/${next.slug}/`}>{next.title} →</a> : <span />}
+      </nav>
+    </div>
+  </article>
+
+  <CtaBand
+    title="Остались вопросы по вашему случаю?"
+    text="Напишите, чем занимаетесь и что нужно — ответим человеческим языком, без скриптов."
+    primary={{ href: '/contacts/', label: 'Написать нам' }}
+    secondary={{ href: '/offers/', label: 'Смотреть предложения' }}
+  />
+</BaseLayout>

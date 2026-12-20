@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site.js';
+
+const title = 'Чек-лист: документы для регистрации ИП и открытия счёта';
+const description =
+  'Что подготовить, чтобы открыть ИП и расчётный счёт с первого раза: список документов, коды ОКВЭД, налоговый режим и частые причины отказов.';
+
+const blocks = [
+  {
+    h: 'Документы для регистрации ИП',
+    items: [
+      'Паспорт гражданина РФ — все страницы с отметками',
+      'ИНН, если есть (если нет — присвоят автоматически)',
+      'СНИЛС',
+      'Заявление по форме Р21001 — его формируют онлайн',
+      'Уведомление о переходе на УСН, если хотите платить 6 % или 15 %',
+    ],
+  },
+  {
+    h: 'Что понадобится для счёта',
+    items: [
+      'Паспорт и ИНН',
+      'Свидетельство о регистрации ИП или лист записи ЕГРИП',
+      'Коды ОКВЭД — основной и дополнительные',
+      'Телефон и e-mail, к которым у вас есть доступ',
+      'Иногда — подтверждение адреса или деятельности: банк вправе уточнить',
+    ],
+  },
+  {
+    h: 'Документы для ООО',
+    items: [
+      'Устав компании',
+      'Заявление по форме Р11001',
+      'Решение или протокол об учреждении',
+      'Паспорта учредителей и директора',
+      'Уведомление о применении УСН',
+      'Приказ о назначении директора и карточка подписей — уже после регистрации',
+    ],
+  },
+  {
+    h: 'Что решить до подачи',
+    items: [
+      'Налоговый режим: УСН «Доходы» 6 %, УСН «Доходы минус расходы» 15 %, патент или АУСН',
+      'Коды ОКВЭД: основной под вашу выручку, плюс смежные на будущее',
+      'Кто будет подписывать документы и получать электронную подпись',
+      'Нужна ли онлайн-касса: да, если принимаете оплату от физлиц',
+    ],
+  },
+  {
+    h: 'Почему чаще всего отказывают в счёте',
+    items: [
+      'Коды ОКВЭД из запрещённых для банка групп: финансы, страхование, ломбарды, игорный бизнес',
+      'Недостоверные сведения в анкете или в ЕГРИП',
+      'Счёт уже закрывали по инициативе банка за подозрительные операции',
+      'Нет связи с клиентом: банк не смог дозвониться',
+      'Документы просрочены или нечитаемы',
+    ],
+  },
+];
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Чек-лист', item: `${SITE.url}/checklist/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} image="/og/checklist.png" jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow="Чек-лист" title="Документы для ИП и счёта — без повторных походов" lead={description}>
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Чек-лист' }]} />
+    <div class="page-hero-meta">
+      <span class="pill">5 блоков</span>
+      <span class="pill pill--muted">ничего не нужно скачивать</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container checklist-layout">
+      <div class="detail-sections">
+        {
+          blocks.map((block, index) => (
+            <div class="detail-block" data-reveal>
+              <h2>{block.h}</h2>
+              <ul class="check-list">
+                {block.items.map((item: string) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <aside class="detail-aside">
+        <div class="detail-block lead-block" data-reveal>
+          <h2>Прислать чек-лист и подборку</h2>
+          <p class="small muted">
+            Отправьте почту — пришлём этот список файлом и 2–3 подходящих банка под ваш случай. Обычно отвечаем в течение дня.
+          </p>
+
+          <form class="lead-form" data-lead-form novalidate>
+            <div class="field">
+              <label for="lead-email">E-mail</label>
+              <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.ru" required />
+            </div>
+
+            <div class="field">
+              <label for="lead-stage">На каком вы этапе</label>
+              <select id="lead-stage" name="stage">
+                <option value="Планирую бизнес">Только планирую</option>
+                <option value="ИП уже есть">ИП уже есть</option>
+                <option value="ООО уже есть">ООО уже есть</option>
+                <option value="Меняю банк">Хочу сменить банк</option>
+              </select>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required />
+              <span>
+                Согласен на обработку персональных данных по
+                <a href="/privacy/">политике конфиденциальности</a>
+              </span>
+            </label>
+
+            <button class="button button-wide" type="submit">Прислать чек-лист</button>
+            <p class="form-status" data-lead-status role="status" aria-live="polite"></p>
+            <p class="small muted">
+              Или сразу напишите в
+              <a href={SITE.contacts.telegram} target="_blank" rel="noopener" data-goal="telegram">Telegram</a> —
+              ответим быстрее.
+            </p>
+          </form>
+        </div>
+
+        <div class="detail-block">
+          <h2>Что дальше</h2>
+          <ul class="feature-list">
+            <li><a href="/offers/calc/">Калькулятор: какой счёт подойдёт</a></li>
+            <li><a href="/offers/compare/">Сравнение всех предложений</a></li>
+            <li><a href="/blog/">Статьи о регистрации и счетах</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="/lead.js" defer></script>
+</BaseLayout>

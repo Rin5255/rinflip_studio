@@ -6,6 +6,7 @@ import CatalogTabs from '../../components/CatalogTabs.astro';
 import TopOffers from '../../components/TopOffers.astro';
 import OfferCard from '../../components/OfferCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
 import { offers, activeCategories, soonWithoutOffers, CATEGORY_SHORT } from '../../data/offers.js';
 import { CATALOG, OFFERS_CTA } from '../../data/content.js';
 import { SITE } from '../../data/site.js';
@@ -44,6 +45,8 @@ const breadcrumbsLd = {
     <div class="page-hero-meta">
       <span class="pill">{countLabel(offers.length)}</span>
       <span class="pill pill--muted">подбор бесплатный</span>
+      <a class="pill pill--link" href="/offers/calc/">Калькулятор подбора →</a>
+      <a class="pill pill--link" href="/offers/compare/">Сравнить условия →</a>
       <span class="pill pill--muted">условия — у партнёров</span>
     </div>
   </PageHero>
@@ -124,6 +127,8 @@ const breadcrumbsLd = {
       </ul>
     </div>
   </section>
+
+  <ProcessSteps />
 
   <CtaBand
     title="Не нашли подходящее?"

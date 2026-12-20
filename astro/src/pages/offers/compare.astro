@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers, categoryById } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Сравнение предложений: счета, карты, эквайринг и страхование';
+const description =
+  'Одна таблица, где видно, что входит в каждое предложение, кому оно подходит и что нужно сделать для оформления. Без выплат и рейтингов.';
+
+const rows = offers.map((offer: any) => ({
+  slug: offer.slug,
+  name: offer.name,
+  category: categoryById(offer.categories[0])?.label || '',
+  categoryId: offer.categories[0],
+  logo: offer.logo || '',
+  logoText: offer.logoText || '',
+  audience: offer.audience || '',
+  features: (offer.features || []).slice(0, 3),
+  cd: offer.cd || '',
+  top: offer.top || null,
+  external: Boolean(offer.url),
+}));
+
+const categories = [...new Set(rows.map((row) => row.categoryId))].map((id) => ({
+  id,
+  label: categoryById(id)?.label || id,
+}));
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: 'Сравнение', item: `${SITE.url}/offers/compare/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} image="/og/compare.png" jsonLd={breadcrumbsLd}>
+  <PageHero eyebrow="Сравнение" title="Все предложения в одной таблице" lead={description}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Сравнение' }]}
+    />
+    <div class="page-hero-meta">
+      <span class="pill">{rows.length} предложений</span>
+      <span class="pill pill--muted">без рейтингов и накруток</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container" data-compare>
+      <div class="filter-row" role="group" aria-label="Фильтр по категориям">
+        <button class="filter-button" type="button" data-compare-filter="all" aria-pressed="true">Все</button>
+        {
+          categories.map((category) => (
+            <button class="filter-button" type="button" data-compare-filter={category.id} aria-pressed="false">
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <caption class="visually-hidden">Сравнение предложений RinFlip Studio</caption>
+          <thead>
+            <tr>
+              <th scope="col">Предложение</th>
+              <th scope="col">Кому подходит</th>
+              <th scope="col">Что входит</th>
+              <th scope="col">Что нужно сделать</th>
+              <th scope="col"><span class="visually-hidden">Действие</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => (
+                <tr data-compare-row data-category={row.categoryId}>
+                  <th scope="row">
+                    <div class="compare-name">
+                      {row.logo ? (
+                        <img class="offer-logo" src={`/${row.logo}`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                      ) : (
+                        <span class={`offer-logo offer-logo--text${row.logoText ? ' offer-logo--brand' : ''}`} aria-hidden="true">
+                          {row.logoText || row.name.slice(0, 1)}
+                        </span>
+                      )}
+                      <div>
+                        {row.top && <span class="compare-top">№{row.top} в подборке</span>}
+                        <a href={`/offers/${row.slug}/`}>{row.name}</a>
+                        <span class="compare-cat">{row.category}</span>
+                      </div>
+                    </div>
+                  </th>
+                  <td>{row.audience}</td>
+                  <td>
+                    <ul class="compare-feats">
+                      {row.features.map((feature: string) => <li>{feature}</li>)}
+                    </ul>
+                  </td>
+                  <td>{row.cd || 'Оформить заявку на сайте банка'}</td>
+                  <td>
+                    <a class="button button-secondary button-small" href={`/offers/${row.slug}/`}>Подробнее</a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted mt-md">
+        Полные условия, тарифы и требования банк указывает на своём сайте; на странице каждого предложения мы
+        приводим их кратко. Информация не является публичной офертой.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Не получается выбрать?"
+    text="Ответьте на четыре вопроса в калькуляторе — покажем 2–3 варианта с объяснением, чем они отличаются."
+    primary={{ href: '/offers/calc/', label: 'Открыть калькулятор' }}
+    secondary={{ href: '/contacts/', label: 'Спросить напрямую' }}
+  />
+
+  <script src="/compare.js" defer></script>
+</BaseLayout>

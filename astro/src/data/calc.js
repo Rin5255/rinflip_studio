@@ -1,0 +1,187 @@
+// Данные для калькулятора подбора: что умеет каждый оффер и на кого рассчитан.
+// Все флаги выведены из условий и описаний самих офферов на сайте.
+
+export const CALC_OPTIONS = {
+  need: [
+    { id: 'account', label: 'Открыть расчётный счёт' },
+    { id: 'registration', label: 'Зарегистрировать бизнес и открыть счёт' },
+    { id: 'acquiring', label: 'Принимать оплату на сайте' },
+    { id: 'business-card', label: 'Карта для бизнеса' },
+    { id: 'personal-card', label: 'Дебетовая карта для себя' },
+  ],
+  entity: [
+    { id: 'none', label: 'Бизнеса пока нет' },
+    { id: 'ip', label: 'ИП' },
+    { id: 'ooo', label: 'ООО' },
+  ],
+  turnover: [
+    { id: 'low', label: 'до 300 тыс. ₽' },
+    { id: 'mid', label: '300 тыс. — 1,5 млн ₽' },
+    { id: 'high', label: 'больше 1,5 млн ₽' },
+  ],
+  priority: [
+    { id: 'zero', label: 'Ноль платежей за счёт', hint: 'тариф 0 ₽ или бесплатные опции' },
+    { id: 'speed', label: 'Быстрый старт', hint: 'чем скорее счёт, тем лучше' },
+    { id: 'registration', label: 'Регистрация под ключ', hint: 'с документами и ФНС разберутся за меня' },
+    { id: 'extras', label: 'Полезные сервисы', hint: 'бухгалтерия, эквайринг, кэшбэк' },
+  ],
+};
+
+export const CALC_META = {
+  'alfa-registration': {
+    needs: ['registration', 'account'],
+    zero: true,
+    acquiring: true,
+    cards: true,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Регистрация ИП или ООО без госпошлины, документы в ФНС отправляются онлайн',
+      'Счёт, интернет-банк и онлайн-бухгалтерия бесплатно',
+      'Торговый эквайринг и кэшбэк по карте — в том же банке',
+    ],
+  },
+  'ozon-bank-registration': {
+    needs: ['registration', 'account'],
+    zero: true,
+    acquiring: true,
+    cards: false,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Регистрация ИП и ООО онлайн, счёт с тарифом 0 ₽',
+      'Онлайн-бухгалтерия для УСН «Доходы» и АУСН — бесплатно',
+      'Эквайринг подключается к счёту в том же кабинете',
+    ],
+  },
+  'alfa-rko': {
+    needs: ['account'],
+    zero: true,
+    acquiring: true,
+    cards: true,
+    speed: 2,
+    entity: ['ip', 'ooo'],
+    reasons: [
+      'Открытие, обслуживание, интернет-банк — без платы',
+      'Эквайринг и аренда терминалов включены',
+      'Индикатор риска подсказывает, что может привести к блокировке',
+    ],
+  },
+  'tochka-rko': {
+    needs: ['registration', 'account'],
+    zero: false,
+    acquiring: false,
+    cards: false,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Помогают зарегистрировать ИП за 7 дней без похода в налоговую',
+      'Скидка 80 % на обслуживание первые 3 месяца',
+      'Кэшбэк до 7 % годовых на остаток',
+    ],
+  },
+  'wb-bank': {
+    needs: ['account'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 2,
+    entity: ['ip', 'ooo'],
+    reasons: [
+      'Тариф «Бизнес Лайт» бесплатный',
+      'Кэшбэк ягодками за покупки и до 14,8 % на депозитах',
+      'Бизнес-карта и онлайн-бухгалтерия включены',
+    ],
+  },
+  'bspb-rko': {
+    needs: ['account'],
+    zero: false,
+    acquiring: false,
+    cards: true,
+    speed: 2,
+    entity: ['ip', 'ooo'],
+    reasons: [
+      'Упрощённое и бесплатное открытие счёта',
+      'Пакет услуг от 1 ₽ в месяц',
+      'Переводы физлицам до 1 050 000 ₽ и зарплатные проекты',
+    ],
+  },
+  'alfa-acquiring': {
+    needs: ['acquiring'],
+    zero: false,
+    acquiring: true,
+    cards: false,
+    speed: 2,
+    entity: ['ip', 'ooo'],
+    reasons: [
+      'Комиссия 1 % для новых клиентов первые 3 месяца',
+      'Оплата на сайте, в приложении и мессенджерах',
+      'Зачисление денег на счёт моментально',
+    ],
+  },
+  'vtb-business-card': {
+    needs: ['business-card'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 2,
+    entity: ['ip', 'ooo'],
+    reasons: [
+      'Кэшбэк 2,5 % при подключённой опции «Рибейт»',
+      'Цифровой выпуск без визита в отделение, пластик-компаньон бесплатно',
+      'Самоинкассация в банкоматах ВТБ с зачислением на счёт',
+    ],
+  },
+  'psb-cashback': {
+    needs: ['personal-card'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Обслуживание бесплатно навсегда, без условий',
+      'Кэшбэк до 5 % в трёх категориях из 20 и 1 % на всё',
+      'Доставка от 1 дня курьером или в офис',
+    ],
+  },
+  'ozon-card': {
+    needs: ['personal-card'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Кэшбэк за покупки на Ozon и у партнёров',
+      'Бесплатное обслуживание и доставка карты',
+      'Управление в приложении банка',
+    ],
+  },
+  'alfa-card': {
+    needs: ['personal-card'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Кэшбэк в категориях и бесплатное обслуживание',
+      'Оформление онлайн с доставкой',
+      'Снятие наличных без комиссии в банкоматах-партнёрах',
+    ],
+  },
+  'tbank-black-pension': {
+    needs: ['personal-card'],
+    zero: true,
+    acquiring: false,
+    cards: true,
+    speed: 3,
+    entity: ['none', 'ip', 'ooo'],
+    reasons: [
+      'Кэшбэк по категориям и повышенный процент на остаток',
+      'Обслуживание бесплатно при выполнении условий тарифа',
+      'Доставка карты курьером',
+    ],
+  },
+};

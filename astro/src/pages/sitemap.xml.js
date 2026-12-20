@@ -1,5 +1,6 @@
 import { ROUTES, SITE } from '../data/site.js';
 import { offers } from '../data/offers.js';
+import { BLOG } from '../data/blog.js';
 
 export const prerender = true;
 
@@ -9,6 +10,11 @@ export const GET = () => {
     ...ROUTES,
     ...offers.map((offer) => ({
       path: `/offers/${offer.slug}/`,
+      changefreq: 'monthly',
+      priority: '0.6',
+    })),
+    ...BLOG.map((post) => ({
+      path: `/blog/${post.slug}/`,
       changefreq: 'monthly',
       priority: '0.6',
     })),

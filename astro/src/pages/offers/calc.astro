@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers } from '../../data/offers.js';
+import { CALC_META, CALC_OPTIONS } from '../../data/calc.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Калькулятор: какой счёт или карта подойдёт вашему бизнесу';
+const description =
+  'Ответьте на четыре вопроса — покажем подходящие счета, регистрацию бизнеса и карты с объяснением, почему именно они. Без анкет и звонков.';
+
+const pool = offers
+  .filter((offer: any) => CALC_META[offer.slug])
+  .map((offer: any) => ({
+    slug: offer.slug,
+    name: offer.name,
+    url: offer.url || '',
+    logo: offer.logo || '',
+    logoText: offer.logoText || '',
+    badges: (offer.badges || []).slice(0, 2),
+    cta: offer.url ? 'Перейти к оформлению' : 'Оставить заявку',
+    ctaHref: offer.url || `/contacts/?topic=${encodeURIComponent(offer.leadTopic || `Заявка: ${offer.name}`)}#form`,
+    external: Boolean(offer.url),
+    meta: CALC_META[offer.slug],
+  }));
+
+const calcData = { offers: pool, options: CALC_OPTIONS };
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: 'Калькулятор', item: `${SITE.url}/offers/calc/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image="/og/calc.png"
+  jsonLd={breadcrumbsLd}
+>
+  <PageHero eyebrow="Подбор" title="Что подойдёт именно вам" lead={description}>
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Калькулятор' }]}
+    />
+    <div class="page-hero-meta">
+      <span class="pill">4 вопроса</span>
+      <span class="pill pill--muted">без анкет и звонков</span>
+      <span class="pill pill--muted">условия — у банков</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container calc-layout">
+      <form class="calc-form card" data-calc-form aria-labelledby="calc-form-title">
+        <h2 id="calc-form-title">Четыре вопроса</h2>
+
+        <fieldset class="calc-field">
+          <legend>Что нужно</legend>
+          {
+            CALC_OPTIONS.need.map((option) => (
+              <label class="calc-radio">
+                <input type="radio" name="need" value={option.id} checked={option.id === 'account'} />
+                <span>{option.label}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <fieldset class="calc-field">
+          <legend>Форма бизнеса</legend>
+          {
+            CALC_OPTIONS.entity.map((option) => (
+              <label class="calc-radio">
+                <input type="radio" name="entity" value={option.id} checked={option.id === 'ip'} />
+                <span>{option.label}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <fieldset class="calc-field">
+          <legend>Оборот в месяц</legend>
+          {
+            CALC_OPTIONS.turnover.map((option) => (
+              <label class="calc-radio">
+                <input type="radio" name="turnover" value={option.id} checked={option.id === 'low'} />
+                <span>{option.label}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <fieldset class="calc-field">
+          <legend>Что важнее</legend>
+          {
+            CALC_OPTIONS.priority.map((option) => (
+              <label class="calc-radio">
+                <input type="radio" name="priority" value={option.id} checked={option.id === 'zero'} />
+                <span>
+                  {option.label}
+                  <small>{option.hint}</small>
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <button class="button button-wide calc-submit" type="submit">Показать варианты</button>
+
+        <p class="calc-note">
+          Подбор бесплатный. Условия, тарифы и решение по заявке определяет банк — на странице каждого предложения
+          есть актуальные детали.
+        </p>
+      </form>
+
+      <div class="calc-results" data-calc-results aria-live="polite">
+        <h2>Подходящие варианты</h2>
+        <p class="calc-empty">Выберите параметры слева — покажем 2–3 предложения с объяснением.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <noscript>
+      <div class="detail-block">
+        <h2>Все предложения</h2>
+        <ul>
+          {pool.map((offer: any) => <li><a href={`/offers/${offer.slug}/`}>{offer.name}</a></li>)}
+        </ul>
+      </div>
+    </noscript>
+  </div>
+
+  <CtaBand
+    title="Не хотите разбираться сами?"
+    text="Напишите, чем занимаетесь и что нужно — подберём вручную и объясним разницу между вариантами."
+    primary={{ href: '/contacts/', label: 'Написать нам' }}
+    secondary={{ href: '/offers/', label: 'Смотреть все предложения' }}
+  />
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(calcData)} />
+  <script src="/calc.js" defer></script>
+</BaseLayout>

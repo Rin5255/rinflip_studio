@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BLOG } from '../../data/blog.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Блог: счета, карты, регистрация бизнеса — простыми словами';
+const description =
+  'Статьи о том, как открыть ИП, из чего складывается стоимость расчётного счёта, как выбрать карту с кэшбэком и не переплатить на тарифах.';
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const posts = [...BLOG].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Блог RinFlip Studio',
+  url: `${SITE.url}/blog/`,
+  inLanguage: 'ru-RU',
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    url: `${SITE.url}/blog/${post.slug}/`,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} image="/og/blog.png" jsonLd={listLd}>
+  <PageHero
+    eyebrow="Блог"
+    title="Разбираемся в счетах и картах без воды"
+    lead="Короткие статьи для тех, кто открывает бизнес или меняет банк: что подготовить, на что смотреть в тарифах, где ловушки."
+  >
+    <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Блог' }]} />
+    <div class="page-hero-meta">
+      <span class="pill">{posts.length} статьи</span>
+      <span class="pill pill--muted">без финансовых обещаний</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="post-grid">
+        {
+          posts.map((post) => (
+            <article class="post-card" data-reveal>
+              <span class="post-kicker">{post.kicker}</span>
+              <h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2>
+              <p>{post.description}</p>
+              <div class="post-meta">
+                <time datetime={post.date}>{formatDate(post.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{post.minutes} мин</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Не хотите читать — просто подберём"
+    text="Ответьте на четыре вопроса, и мы покажем, какой счёт или карта подойдут вашему бизнесу."
+    primary={{ href: '/offers/calc/', label: 'Открыть калькулятор' }}
+    secondary={{ href: '/offers/', label: 'Смотреть предложения' }}
+  />
+</BaseLayout>

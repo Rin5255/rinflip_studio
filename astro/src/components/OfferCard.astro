@@ -79,6 +79,8 @@ const searchIndex = `${baseIndex} ${translit(baseIndex)}`.replace(/\s+/g, ' ').t
       href={ctaHref}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'sponsored noopener' : undefined}
+      data-goal={isExternal ? 'offer-click' : 'offer-form'}
+      data-offer={offer.slug}
     >
       {isExternal ? 'На сайт партнёра' : 'Оставить заявку'}
       {isExternal && <span aria-hidden="true">↗</span>}

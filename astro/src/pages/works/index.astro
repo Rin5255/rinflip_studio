@@ -13,6 +13,18 @@ const page = WORKS_PAGE;
 // Два интерактивных демо-сайта: отдельные страницы с реальной логикой.
 const demos = [
   {
+    href: '/works/aqua/',
+    name: 'Аквалайн',
+    tag: 'Демо · автомойка',
+    title: 'Запись в бокс за три шага',
+    text: 'Пакеты с ценами, допы и честные свободные слоты: сумма пересчитывается сразу, утренняя запись дешевле. Оплата до приезда.',
+    pills: ['Онлайн-запись', 'Расчёт с допами', 'Свободные слоты'],
+    image: '/aqua-hero.webp',
+    w: 1300,
+    h: 400,
+    alt: 'Автомобиль в боксе автомойки «Аквалайн»',
+  },
+  {
     href: '/works/aurora/',
     name: 'Aurora',
     tag: 'Демо · свечи ручной работы',
@@ -20,17 +32,19 @@ const demos = [
     text: 'Выбор аромата, объёма и упаковки с живым пересчётом цены, набор из нескольких свечей и оформление заказа в один экран.',
     pills: ['Конфигуратор', 'Корзина', 'Цена в реальном времени'],
     image: '/demo-aurora-set.webp',
+    w: 1248,
+    h: 832,
     alt: 'Три свечи Aurora в стеклянных банках на светлом фоне',
   },
+];
+
+// ранние демо, которые убрали из основного списка, но оставили доступными
+const archive = [
   {
     href: '/works/kaskad/',
     name: 'Kaskad',
-    tag: 'Демо · сёрф-школа',
-    title: 'Бронь в три шага',
-    text: 'Уровень, пакет занятий и время — цена пересчитывается сразу, свободные места показаны честно, подтверждение приходит на телефон.',
-    pills: ['Онлайн-запись', 'Расчёт цены', 'Свободные места'],
-    image: '/demo-kaskad.webp',
-    alt: 'Сёрфер на бирюзовой волне на рассвете',
+    tag: 'Сёрф-школа · бронь занятий',
+    note: 'Тот самый первый демо-концепт с выбором уровня и пакета занятий.',
   },
 ];
 
@@ -75,7 +89,7 @@ const breadcrumbsLd = {
               <a class="demo-card-media" href={demo.href} aria-label={`Открыть демо ${demo.name}`}>
                 <span class="demo-card-tag">{demo.tag}</span>
                 <span class="demo-card-live">живое демо</span>
-                <img src={demo.image} alt={demo.alt} width="1248" height="832" loading="lazy" decoding="async" />
+                <img src={demo.image} alt={demo.alt} width={demo.w} height={demo.h} loading="lazy" decoding="async" />
               </a>
               <div class="demo-card-body">
                 <h3>{demo.name} — {demo.title}</h3>
@@ -94,6 +108,32 @@ const breadcrumbsLd = {
                 </div>
               </div>
             </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="moe-portfolio">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Мои портфолио</span>
+          <h2>Ранние концепты</h2>
+          <p>Здесь лежат демо, которые я убрал из основной витрины. Они рабочие — можно открыть и посмотреть.</p>
+        </div>
+      </div>
+      <div class="archive-grid">
+        {
+          archive.map((item) => (
+            <a class="archive-card" href={item.href}>
+              <span class="archive-card-mark" aria-hidden="true">↗</span>
+              <span class="archive-card-body">
+                <strong>{item.name}</strong>
+                <small>{item.tag}</small>
+                <span>{item.note}</span>
+              </span>
+            </a>
           ))
         }
       </div>

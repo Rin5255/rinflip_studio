@@ -1,0 +1,585 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/demo-aqua.css';
+import { SITE } from '../../data/site.js';
+
+const packs = [
+  {
+    id: 'body',
+    name: 'Кузов',
+    desc: 'Бесконтактная мойка: пена, смыв под давлением, сушка.',
+    price: 700,
+    time: '20 минут',
+    image: '/aqua-item-1.webp',
+    alt: 'Чистый кузов автомобиля после бесконтактной мойки',
+  },
+  {
+    id: 'complex',
+    name: 'Комплекс',
+    desc: 'Кузов и салон: мойка, пылесос, влажная уборка, стёкла.',
+    price: 1500,
+    time: '40 минут',
+    image: '/aqua-item-2.webp',
+    alt: 'Уборка салона автомобиля на мойке',
+  },
+  {
+    id: 'interior',
+    name: 'Химчистка',
+    desc: 'Салон целиком: сиденья, потолок, карты дверей, багажник.',
+    price: 5500,
+    time: '3 часа',
+    image: '/aqua-item-3.webp',
+    alt: 'Химчистка сидений автомобиля',
+  },
+  {
+    id: 'polish',
+    name: 'Полировка',
+    desc: 'Кузов с защитным слоем: убираем мелкие царапины и матовость.',
+    price: 8000,
+    time: '4 часа',
+    image: '/aqua-item-4.webp',
+    alt: 'Полировка кузова автомобиля',
+  },
+];
+
+const addons = [
+  { id: 'wax', name: 'Жидкое стекло', price: 400 },
+  { id: 'mats', name: 'Коврики', price: 600 },
+  { id: 'tyres', name: 'Чернение резины', price: 300 },
+  { id: 'trunk', name: 'Багажник', price: 250 },
+];
+
+const days = [
+  { id: 'today', label: 'Сегодня', slots: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'], busy: ['13:00'] },
+  { id: 'tomorrow', label: 'Завтра', slots: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'], busy: ['09:00', '17:00'] },
+  { id: 'day3', label: 'Послезавтра', slots: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'], busy: [] },
+];
+
+const flow = [
+  { title: 'Выбираете услугу', text: 'Пакет и допы видно сразу с ценой — без «уточняйте по телефону».' },
+  { title: 'Бронируете бокс', text: 'Свободные слоты показаны честно: занятые перечёркнуты и не нажимаются.' },
+  { title: 'Платите онлайн', text: 'Оплата до приезда, чек и подтверждение приходят на телефон.' },
+  { title: 'Приезжаете и заезжаете', text: 'Бокс ждёт в назначенное время — очередь не стоит.' },
+];
+
+const reviews = [
+  { text: 'Записался на комплекс вечером, приехал — бокс свободен, через 40 минут уехал. Впервые без «подождите, перед вами две машины».', name: 'Илья, Москва' },
+  { text: 'Химчистку брал после собаки в салоне. Запах ушёл полностью, делали три часа, как и обещали.', name: 'Марина, Химки' },
+  { text: 'Оплатил заранее картой, чек пришёл на почту. Удобно, что цена не выросла на месте.', name: 'Сергей, Мытищи' },
+  { text: 'Жидкое стекло держится третью неделю, вода скатывается. Доплатил 400 ₽ — не пожалел.', name: 'Антон, Москва' },
+];
+
+const title = 'Аквалайн — демо-сайт автомойки с онлайн-записью и оплатой';
+const description =
+  'Демонстрационный сайт автомойки: пакеты услуг с ценами, свободные слоты, расчёт стоимости с допами и запись в три шага. Пример проекта RinFlip Studio.';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `${SITE.url}/works/aqua/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  about: { '@type': 'AutoWash', name: 'Аквалайн' },
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={ld} noindex>
+  <div class="aq">
+    <div class="aq-wrap">
+      <div class="aq-top">
+        <a class="aq-logo" href="#top">
+          <span aria-hidden="true">≈</span>
+          <span>
+            Аквалайн
+            <small>автомойка · демо-концепт</small>
+          </span>
+        </a>
+        <nav class="aq-nav" aria-label="Разделы демо">
+          <a href="#pakety">Пакеты</a>
+          <a href="#zapis">Запись</a>
+          <a href="#kak">Как проходит</a>
+          <a href="#otzyvy">Отзывы</a>
+        </nav>
+        <a class="aq-phone" href="tel:+79000000000">+7&nbsp;900&nbsp;000&#8209;00&#8209;00</a>
+        <a class="aq-btn" href="#zapis">Записаться</a>
+      </div>
+    </div>
+
+    <!-- герой -->
+    <section class="aq-hero" id="top">
+      <div class="aq-wrap aq-hero-inner">
+        <span class="aq-eyebrow"><b>3 бокса</b> · запись онлайн</span>
+        <h1>Чистая машина <em>без очередей</em></h1>
+        <p class="aq-lead">
+          Выберите пакет и время, оплатите заранее — заезжаете в свободный бокс и уезжаете в назначенное время.
+        </p>
+        <div class="aq-hero-actions">
+          <a class="aq-btn" href="#zapis">Записаться на мойку</a>
+          <a class="aq-btn aq-btn--ghost" href="#pakety">Смотреть пакеты</a>
+        </div>
+        <div class="aq-badges">
+          <span class="aq-badge">Свободные слоты сразу</span>
+          <span class="aq-badge">Оплата онлайн</span>
+          <span class="aq-badge">Подтверждение до приезда</span>
+        </div>
+      </div>
+      <div class="aq-wrap">
+        <figure class="aq-hero-media">
+          <img src="/aqua-hero.webp" alt="Автомобиль в боксе автомойки" width="1300" height="400" loading="eager" decoding="async" />
+          <figcaption>
+            <span>4 пакета</span>
+            <span>до 4 часов</span>
+            <span>без наценок на месте</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- пакеты -->
+    <section class="aq-section" id="pakety">
+      <div class="aq-wrap">
+        <div class="aq-head">
+          <div>
+            <span class="aq-eyebrow">Пакеты услуг</span>
+            <h2>Что можно заказать</h2>
+          </div>
+          <p>Цена фиксированная: допы выбираются заранее и сразу попадают в сумму.</p>
+        </div>
+        <div class="aq-packs">
+          {
+            packs.map((pack) => (
+              <article class="aq-pack">
+                <div class="aq-pack-media">
+                  <img src={pack.image} alt={pack.alt} width="360" height="288" loading="lazy" decoding="async" />
+                  <span class="aq-pack-time">{pack.time}</span>
+                </div>
+                <div class="aq-pack-body">
+                  <h3>{pack.name}</h3>
+                  <p>{pack.desc}</p>
+                  <div class="aq-pack-price">
+                    <b>{pack.price.toLocaleString('ru-RU')} ₽</b>
+                    <span>одна услуга</span>
+                  </div>
+                  <button class="aq-pick" type="button" data-pick={pack.id}>Выбрать</button>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- запись -->
+    <section class="aq-section aq-book" id="zapis">
+      <div class="aq-wrap">
+        <div class="aq-head">
+          <div>
+            <span class="aq-eyebrow">Запись</span>
+            <h2>Три шага до бокса</h2>
+          </div>
+          <p>Демо: данные никуда не отправляются, запись не создаётся.</p>
+        </div>
+
+        <div class="aq-book-grid">
+          <div>
+            <div class="aq-steps" aria-hidden="true">
+              <span class="aq-step-dot is-active" data-step-dot="1"><b>1</b><span>Услуга</span></span>
+              <span class="aq-step-dot" data-step-dot="2"><b>2</b><span>Время</span></span>
+              <span class="aq-step-dot" data-step-dot="3"><b>3</b><span>Контакты</span></span>
+            </div>
+
+            <div class="aq-card">
+              <!-- шаг 1 -->
+              <div class="aq-panel" data-panel="1">
+                <h3>Что моем и с чем</h3>
+                <p>Выберите пакет, при желании добавьте допы.</p>
+                <div class="aq-options" role="radiogroup" aria-label="Пакет услуг">
+                  {
+                    packs.map((pack, i) => (
+                      <label class="aq-option">
+                        <input type="radio" name="aq-pack" value={pack.id} checked={i === 0} />
+                        <span>
+                          <strong>{pack.name}</strong>
+                          <small>{pack.desc}</small>
+                        </span>
+                        <i>{pack.price.toLocaleString('ru-RU')} ₽</i>
+                      </label>
+                    ))
+                  }
+                </div>
+
+                <h3 style="margin-top:22px">Допы</h3>
+                <p>Каждый доп прибавляется к сумме сразу.</p>
+                <div class="aq-addons">
+                  {
+                    addons.map((addon) => (
+                      <label class="aq-addon">
+                        <input type="checkbox" name={`aq-addon-${addon.id}`} value={addon.id} />
+                        {addon.name}
+                        <span>+{addon.price} ₽</span>
+                      </label>
+                    ))
+                  }
+                </div>
+
+                <div class="aq-nav-buttons">
+                  <button class="aq-btn" type="button" data-next="2">Выбрать время</button>
+                </div>
+              </div>
+
+              <!-- шаг 2 -->
+              <div class="aq-panel" data-panel="2" hidden>
+                <h3>Когда удобно</h3>
+                <p>Занятые слоты перечёркнуты — их не выбрать.</p>
+                <div class="aq-days" role="group" aria-label="День">
+                  {
+                    days.map((day, i) => (
+                      <button
+                        type="button"
+                        class:list={['aq-day', { 'is-active': i === 0 }]}
+                        data-day={day.id}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                      >
+                        {day.label}
+                      </button>
+                    ))
+                  }
+                </div>
+                <div class="aq-slots" data-slots role="group" aria-label="Время"></div>
+                <p class="aq-hint">Утренняя запись до 11:00 — скидка 10 %.</p>
+                <div class="aq-nav-buttons">
+                  <button class="aq-btn aq-btn--ghost" type="button" data-back="1">Назад</button>
+                  <button class="aq-btn" type="button" data-next="3">К контактам</button>
+                </div>
+                <p class="aq-error" data-error="2" hidden>Выберите время — свободных слотов достаточно.</p>
+              </div>
+
+              <!-- шаг 3 -->
+              <div class="aq-panel" data-panel="3" hidden>
+                <h3>Кому звонить</h3>
+                <p>Подтверждение придёт на телефон до приезда.</p>
+                <div class="aq-fields">
+                  <div class="aq-field">
+                    <label for="aq-name">Имя</label>
+                    <input id="aq-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" />
+                  </div>
+                  <div class="aq-field">
+                    <label for="aq-phone">Телефон</label>
+                    <input id="aq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" />
+                  </div>
+                  <div class="aq-field full">
+                    <label for="aq-car">Машина</label>
+                    <input id="aq-car" name="car" type="text" placeholder="Марка и модель — чтобы подобрать бокс" />
+                  </div>
+                </div>
+                <label class="aq-consent">
+                  <input type="checkbox" data-consent />
+                  <span>Согласен на обработку данных — это демо, ничего не отправим.</span>
+                </label>
+                <p class="aq-error" data-error="3" hidden>Заполните имя, телефон и поставьте галочку.</p>
+                <div class="aq-nav-buttons">
+                  <button class="aq-btn aq-btn--ghost" type="button" data-back="2">Назад</button>
+                  <button class="aq-btn aq-btn--sun" type="button" data-book>Записаться</button>
+                </div>
+              </div>
+
+              <!-- готово -->
+              <div class="aq-panel" data-panel="done" hidden>
+                <div class="aq-done">
+                  <div class="aq-done-icon" aria-hidden="true">✓</div>
+                  <h3>Бокс забронирован</h3>
+                  <p>Это демонстрация: настоящая заявка не создана. В рабочем сайте здесь пришло бы подтверждение по СМС.</p>
+                  <div class="aq-done-rows">
+                    <div><span>Услуга</span><b data-done-pack>—</b></div>
+                    <div><span>Допы</span><b data-done-addons>—</b></div>
+                    <div><span>Время</span><b data-done-time>—</b></div>
+                    <div><span>Итого</span><b data-done-total>—</b></div>
+                  </div>
+                  <div class="aq-nav-buttons" style="justify-content:center;margin-top:22px">
+                    <button class="aq-btn aq-btn--ghost" type="button" data-restart>Выбрать другое время</button>
+                    <a class="aq-btn" href="/works/">Другие работы</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="aq-card aq-summary" aria-label="Итог записи">
+            <h3>Ваша запись</h3>
+            <div class="aq-summary-rows">
+              <div class="aq-srow"><span>Услуга</span><b data-sum-pack>—</b></div>
+              <div class="aq-srow"><span>Допы</span><b data-sum-addons>—</b></div>
+              <div class="aq-srow"><span>Время</span><b data-sum-time>—</b></div>
+              <div class="aq-srow is-discount" data-sum-discount-row hidden><span>Утро до 11:00</span><b>−10 %</b></div>
+            </div>
+            <div class="aq-total"><span>Итого</span><b data-total>0 ₽</b></div>
+            <p class="aq-summary-note">
+              Сумма пересчитывается мгновенно. Оплата на реальном сайте — до приезда, чек приходит на телефон.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- как проходит -->
+    <section class="aq-section" id="kak">
+      <div class="aq-wrap">
+        <div class="aq-head">
+          <div>
+            <span class="aq-eyebrow">Как проходит</span>
+            <h2>От записи до чистого кузова</h2>
+          </div>
+        </div>
+        <div class="aq-flow">
+          {
+            flow.map((item, i) => (
+              <article class="aq-flow-item">
+                <b aria-hidden="true">{i + 1}</b>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- отзывы -->
+    <section class="aq-section" id="otzyvy" style="padding-bottom:0">
+      <div class="aq-wrap">
+        <div class="aq-head">
+          <div>
+            <span class="aq-eyebrow">Отзывы</span>
+            <h2>Что говорят клиенты</h2>
+          </div>
+          <p>Отзывы вымышлены для демонстрации — интерфейс показывает, как это будет выглядеть.</p>
+        </div>
+      </div>
+      <div class="aq-reviews">
+        <div class="aq-marquee">
+          {
+            [0, 1].map((copy) => (
+              <div class="aq-marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {reviews.map((review) => (
+                  <article class="aq-review">
+                    <span class="aq-stars" aria-hidden="true">★★★★★</span>
+                    <p>{review.text}</p>
+                    <footer>{review.name}</footer>
+                  </article>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- финал -->
+    <section class="aq-section">
+      <div class="aq-wrap">
+        <div class="aq-final">
+          <span class="aq-eyebrow">Это демо-концепт</span>
+          <h2>Хотите такую же запись без звонков?</h2>
+          <p>Соберём сайт с выбором услуги, свободными слотами и оплатой. Покажем прототип до разработки.</p>
+          <div class="aq-final-actions">
+            <a class="aq-btn aq-btn--sun" href={`/contacts/?topic=${encodeURIComponent('Хочу сайт как демо «Аквалайн»')}#form`}>Обсудить проект</a>
+            <a class="aq-btn aq-btn--ghost" href="/works/">Другие работы</a>
+          </div>
+        </div>
+        <p class="aq-disclaimer">
+          Демонстрационный проект RinFlip Studio. Автомойка, цены и отзывы вымышлены, запись не создаётся — интерфейс
+          показывает сценарий реального сайта.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const page = document.querySelector('.aq');
+    if (page) {
+      const PACKS = {
+        body: { name: 'Кузов', price: 700 },
+        complex: { name: 'Комплекс', price: 1500 },
+        interior: { name: 'Химчистка', price: 5500 },
+        polish: { name: 'Полировка', price: 8000 },
+      };
+      const ADDONS = { wax: ['Жидкое стекло', 400], mats: ['Коврики', 600], tyres: ['Чернение резины', 300], trunk: ['Багажник', 250] };
+      const DAYS = {
+        today: { label: 'Сегодня', busy: ['13:00'] },
+        tomorrow: { label: 'Завтра', busy: ['09:00', '17:00'] },
+        day3: { label: 'Послезавтра', busy: [] },
+      };
+      const SLOTS = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'];
+      const MORNING = ['09:00', '11:00'];
+
+      const state = { pack: 'body', addons: [], day: 'today', slot: null };
+
+      const rub = (value) => `${Math.round(value).toLocaleString('ru-RU')} ₽`;
+      const packPrice = () => PACKS[state.pack]?.price || 0;
+      const addonsTotal = () => state.addons.reduce((sum, id) => sum + (ADDONS[id]?.[1] || 0), 0);
+      const hasMorning = () => MORNING.includes(state.slot);
+      const subtotal = () => packPrice() + addonsTotal();
+      const total = () => Math.round(subtotal() * (hasMorning() ? 0.9 : 1));
+
+      const panels = Array.from(page.querySelectorAll('[data-panel]'));
+      const dots = Array.from(page.querySelectorAll('[data-step-dot]'));
+      const slotsWrap = page.querySelector('[data-slots]');
+      const dayButtons = Array.from(page.querySelectorAll('[data-day]'));
+      const sumPack = page.querySelector('[data-sum-pack]');
+      const sumAddons = page.querySelector('[data-sum-addons]');
+      const sumTime = page.querySelector('[data-sum-time]');
+      const sumDiscountRow = page.querySelector('[data-sum-discount-row]');
+      const totalEl = page.querySelector('[data-total]');
+
+      const showStep = (step) => {
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== String(step);
+        });
+        dots.forEach((dot) => {
+          const index = Number(dot.dataset.stepDot);
+          dot.classList.toggle('is-active', String(index) === String(step));
+          dot.classList.toggle('is-done', typeof step === 'number' && index < step);
+        });
+      };
+
+      const renderSlots = () => {
+        const busy = DAYS[state.day]?.busy || [];
+        if (!slotsWrap) return;
+        slotsWrap.innerHTML = SLOTS.map((time) => {
+          const isBusy = busy.includes(time);
+          const isActive = state.slot === time;
+          return `<button class="aq-slot${isActive ? ' is-active' : ''}" type="button" data-slot="${time}"${
+            isBusy ? ' disabled' : ''
+          } aria-pressed="${isActive ? 'true' : 'false'}">${time}${isBusy ? ' — занято' : ''}</button>`;
+        }).join('');
+      };
+
+      const renderSummary = () => {
+        const pack = PACKS[state.pack];
+        if (sumPack) sumPack.textContent = pack ? `${pack.name} · ${rub(pack.price)}` : '—';
+        if (sumAddons) {
+          sumAddons.textContent = state.addons.length
+            ? state.addons.map((id) => ADDONS[id][0]).join(', ') + ` · +${rub(addonsTotal())}`
+            : 'нет';
+        }
+        if (sumTime) sumTime.textContent = state.slot ? `${DAYS[state.day].label.toLowerCase()}, ${state.slot}` : 'не выбрано';
+        if (sumDiscountRow) sumDiscountRow.hidden = !hasMorning();
+        if (totalEl) {
+          totalEl.textContent = rub(total());
+          totalEl.classList.add('is-bump');
+          window.setTimeout(() => totalEl.classList.remove('is-bump'), 180);
+        }
+      };
+
+      const renderAll = () => {
+        renderSlots();
+        renderSummary();
+      };
+
+      const pickPack = (id) => {
+        state.pack = id;
+        const input = page.querySelector(`input[name="aq-pack"][value="${id}"]`);
+        if (input) input.checked = true;
+        renderSummary();
+      };
+
+      // карточки пакетов
+      page.querySelectorAll('[data-pick]').forEach((button) => {
+        button.addEventListener('click', () => {
+          pickPack(button.dataset.pick);
+          showStep(1);
+          document.getElementById('zapis')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      page.querySelectorAll('input[name="aq-pack"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          if (!input.checked) return;
+          state.pack = input.value;
+          renderSummary();
+        });
+      });
+
+      page.querySelectorAll('input[name^="aq-addon"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          state.addons = Array.from(page.querySelectorAll('input[name^="aq-addon"]:checked')).map((el) => el.value);
+          renderSummary();
+        });
+      });
+
+      dayButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          state.day = button.dataset.day;
+          state.slot = null;
+          dayButtons.forEach((other) => {
+            const isActive = other === button;
+            other.classList.toggle('is-active', isActive);
+            other.setAttribute('aria-pressed', String(isActive));
+          });
+          renderAll();
+        });
+      });
+
+      slotsWrap?.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-slot]');
+        if (!button || button.disabled) return;
+        state.slot = button.dataset.slot;
+        renderAll();
+      });
+
+      page.querySelectorAll('[data-next]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const next = Number(button.dataset.next);
+          if (next === 3 && !state.slot) {
+            const error = page.querySelector('[data-error="2"]');
+            if (error) error.hidden = false;
+            return;
+          }
+          const error = page.querySelector('[data-error="2"]');
+          if (error) error.hidden = true;
+          showStep(next);
+          page.querySelector('.aq-card')?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      page.querySelectorAll('[data-back]').forEach((button) => {
+        button.addEventListener('click', () => {
+          showStep(Number(button.dataset.back));
+        });
+      });
+
+      page.querySelector('[data-book]')?.addEventListener('click', () => {
+        const name = page.querySelector('#aq-name')?.value.trim();
+        const phone = page.querySelector('#aq-phone')?.value.trim();
+        const consent = page.querySelector('[data-consent]')?.checked;
+        const error = page.querySelector('[data-error="3"]');
+        const digits = (phone || '').replace(/\D/g, '');
+        if (!name || digits.length < 10 || !consent) {
+          if (error) error.hidden = false;
+          return;
+        }
+        if (error) error.hidden = true;
+
+        const pack = PACKS[state.pack];
+        page.querySelector('[data-done-pack]').textContent = pack ? `${pack.name} · ${rub(pack.price)}` : '—';
+        page.querySelector('[data-done-addons]').textContent = state.addons.length
+          ? state.addons.map((id) => ADDONS[id][0]).join(', ')
+          : 'нет';
+        page.querySelector('[data-done-time]').textContent = `${DAYS[state.day].label.toLowerCase()}, ${state.slot}`;
+        page.querySelector('[data-done-total]').textContent = rub(total());
+        showStep('done');
+        if (typeof window.rfReach === 'function') window.rfReach('demo-booking');
+      });
+
+      page.querySelector('[data-restart]')?.addEventListener('click', () => {
+        state.slot = null;
+        showStep(2);
+        renderAll();
+      });
+
+      renderAll();
+      showStep(1);
+    }
+  </script>
+</BaseLayout>

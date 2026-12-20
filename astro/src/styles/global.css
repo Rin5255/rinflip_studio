@@ -1791,3 +1791,27 @@ body { background-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .nav-lens { transition: opacity 0.15s linear; }
 }
+
+/* ==========================================================================
+   36. «Мои портфолио» — ранние демо
+   ========================================================================== */
+.archive-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.archive-card {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 18px 20px; border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--card) 84%, transparent);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-top);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.archive-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 45%, var(--glass-border)); }
+.archive-card-mark {
+  display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px;
+  border-radius: 11px; background: var(--brand-soft); color: var(--brand-ink);
+  font-size: 16px; font-weight: 800;
+}
+.archive-card-body { display: grid; gap: 3px; }
+.archive-card-body strong { font-size: 15.5px; }
+.archive-card-body small { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.archive-card-body span { color: var(--muted); font-size: 13px; }

@@ -808,7 +808,6 @@ html.intro-done .hero-perch { opacity: 1; transition: none; }
   transition-delay: var(--reveal-delay, 0ms);
 }
 html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22px); }
-[data-parallax] { transform: translate3d(0, var(--parallax-y, 0), 0); will-change: transform; }
 [data-tilt] { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); transform-style: preserve-3d; }
 [data-tilt].is-tilting { transition: transform 0.08s linear, box-shadow 0.3s var(--ease); }
 
@@ -843,7 +842,6 @@ html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22p
   background:
     radial-gradient(closest-side, color-mix(in srgb, var(--brand) 20%, transparent), transparent 78%) 78% 8% / 46% 60% no-repeat,
     radial-gradient(closest-side, color-mix(in srgb, #a78bfa 18%, transparent), transparent 78%) 12% 84% / 42% 54% no-repeat;
-  animation: heroDrift 22s var(--ease) infinite alternate;
   opacity: 0.9;
 }
 .hero > * { position: relative; z-index: 1; }
@@ -965,8 +963,6 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
     radial-gradient(38% 55% at 22% 40%, rgba(14, 165, 233, 0.22), transparent 70%),
     radial-gradient(32% 50% at 74% 30%, rgba(139, 92, 246, 0.16), transparent 72%),
     radial-gradient(30% 45% at 50% 66%, rgba(16, 185, 129, 0.14), transparent 74%);
-  filter: blur(6px);
-  animation: topGlowDrift 22s ease-in-out infinite alternate;
 }
 :root[data-theme="dark"] .top-band-glow { opacity: 0.72; }
 @keyframes topGlowDrift {
@@ -1390,8 +1386,6 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   background:
     radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--brand) 24%, var(--card)), var(--card) 72%);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
   transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
   transform-origin: 50% 72%; will-change: transform;
 }
@@ -1421,8 +1415,8 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   border: 1px solid var(--glass-border, var(--line-strong)); border-radius: 18px;
   background: var(--glass-bg-strong, color-mix(in srgb, var(--card) 97%, transparent));
   box-shadow: var(--glass-shadow, var(--shadow)), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
   animation: fgPop 0.36s var(--ease) both;
   transform-origin: 100% 100%;
 }
@@ -1606,40 +1600,18 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
   --aurora-3: #10b981;
 }
 
-/* фон, который просвечивает сквозь стекло */
-.aurora-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.aurora-blob {
-  position: absolute; border-radius: 50%; filter: blur(72px);
-  opacity: 0.55; will-change: transform;
+/* фон, который просвечивает сквозь стекло.
+   Это просто градиенты на одном фиксированном слое: без filter: blur()
+   и без анимации — рисуется один раз и не грузит видеокарту. */
+.aurora-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(52vmax 48vmax at 6% -10%, color-mix(in srgb, var(--aurora-1) 58%, transparent), transparent 64%),
+    radial-gradient(46vmax 44vmax at 94% 0%, color-mix(in srgb, var(--aurora-2) 46%, transparent), transparent 66%),
+    radial-gradient(50vmax 46vmax at 64% 106%, color-mix(in srgb, var(--aurora-3) 46%, transparent), transparent 68%);
+  opacity: 0.9;
 }
-.aurora-blob--1 {
-  width: 52vmax; height: 52vmax; left: -14vmax; top: -18vmax;
-  background: radial-gradient(circle at 40% 40%, var(--aurora-1), transparent 68%);
-  animation: auroraDrift1 34s ease-in-out infinite alternate;
-}
-.aurora-blob--2 {
-  width: 46vmax; height: 46vmax; right: -12vmax; top: 6vmax;
-  background: radial-gradient(circle at 50% 50%, var(--aurora-2), transparent 66%);
-  animation: auroraDrift2 42s ease-in-out infinite alternate;
-}
-.aurora-blob--3 {
-  width: 44vmax; height: 44vmax; left: 22vmax; bottom: -20vmax;
-  background: radial-gradient(circle at 50% 50%, var(--aurora-3), transparent 68%);
-  animation: auroraDrift3 38s ease-in-out infinite alternate;
-}
-:root[data-theme="dark"] .aurora-blob { opacity: 0.38; }
-@keyframes auroraDrift1 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(8vmax, 6vmax, 0) scale(1.12); }
-}
-@keyframes auroraDrift2 {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to { transform: translate3d(-9vmax, 8vmax, 0) scale(0.94); }
-}
-@keyframes auroraDrift3 {
-  from { transform: translate3d(0, 0, 0) scale(0.96); }
-  to { transform: translate3d(6vmax, -7vmax, 0) scale(1.1); }
-}
+:root[data-theme="dark"] .aurora-bg { opacity: 0.75; }
 
 /* секции и подвал полупрозрачные — иначе стеклу нечего размывать */
 .section--soft,
@@ -1657,12 +1629,12 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .compare-scroll,
 .lead-block,
 .top-card {
-  background-color: var(--glass-bg);
+  /* без backdrop-filter: десятки таких слоёв заставляют браузер
+     пересэмплировать фон при каждом кадре прокрутки */
+  background-color: color-mix(in srgb, var(--card) 84%, transparent);
   background-image: var(--glass-sheen);
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
 }
 .offer-card:hover,
 .category-card:hover,
@@ -1682,8 +1654,8 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .site-header {
   background: color-mix(in srgb, var(--bg) 52%, transparent);
   border-bottom-color: var(--glass-line);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
 }
 .site-header.is-scrolled {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
@@ -1693,8 +1665,8 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .cookie-notice,
 .mobile-cta {
   background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-top);
 }
@@ -1704,8 +1676,6 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .pill {
   background: color-mix(in srgb, var(--brand) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 .pill--muted {
   background: var(--glass-bg);
@@ -1718,18 +1688,9 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .mobile-nav summary {
   background: var(--glass-bg);
   border-color: var(--glass-border);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
 }
 
-/* на мобильных размытие дороже — оставляем только там, где оно читается */
-@media (max-width: 720px) {
-  .offer-card, .category-card, .work-card, .post-card, .tool-card, .detail-block, .faq-item, .compare-scroll, .lead-block, .top-card {
-    --glass-blur: 10px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob { animation: none !important; }
 }
 @media print {
   .aurora-bg { display: none !important; }
@@ -1738,3 +1699,28 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 /* фон рисуем на html, тело прозрачное — иначе слой авроры скрыт под ним */
 html { background-color: var(--bg); }
 body { background-color: transparent; }
+
+/* ==========================================================================
+   34. Экономия кадров на слабых устройствах
+   ========================================================================== */
+/* на телефонах размытие подложки — самая дорогая операция: заменяем плотным фоном */
+@media (max-width: 720px) {
+  .site-header,
+  .site-header.is-scrolled,
+  .mobile-cta,
+  .cookie-notice,
+  .mobile-nav .mobile-menu {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--card) 96%, transparent);
+  }
+  .site-header,
+  .site-header.is-scrolled { background: color-mix(in srgb, var(--bg) 97%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .mobile-cta, .cookie-notice, .mobile-nav .mobile-menu, .fg-bubble {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--card);
+  }
+}

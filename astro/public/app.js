@@ -122,8 +122,16 @@
     phase: Math.random() * Math.PI * 2,
   });
 
-  const paintSnow = () => {
+  let snowLast = 0;
+
+  const paintSnow = (now = 0) => {
     if (!ctx) return;
+    // 30 кадров в секунду достаточно: снежинки медленные, а нагрузка вдвое ниже
+    if (now - snowLast < 33) {
+      snowFrame = window.requestAnimationFrame(paintSnow);
+      return;
+    }
+    snowLast = now;
     ctx.clearRect(0, 0, snowW, snowH);
     for (const flake of flakes) {
       flake.phase += 0.01;
@@ -145,14 +153,14 @@
 
   const resizeSnow = () => {
     if (!snowCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     snowW = window.innerWidth;
     snowH = window.innerHeight;
     snowCanvas.width = Math.floor(snowW * dpr);
     snowCanvas.height = Math.floor(snowH * dpr);
     ctx = snowCanvas.getContext('2d');
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.max(14, Math.min(46, Math.round(snowW / 30)));
+    const count = Math.max(12, Math.min(34, Math.round(snowW / 40)));
     flakes = Array.from({ length: count }, buildFlake);
   };
 
@@ -173,7 +181,7 @@
 
   const syncSnowButton = () => {
     if (!snowToggle) return;
-    const on = store.get('snow') !== 'off' && !reduceMotion.matches;
+    const on = store.get('snow') === 'on' && !reduceMotion.matches;
     snowToggle.setAttribute('aria-pressed', String(on));
     snowToggle.textContent = on ? 'Снег включён' : 'Снег выключен';
   };
@@ -181,7 +189,7 @@
   if (snowToggle) {
     syncSnowButton();
     snowToggle.addEventListener('click', () => {
-      const on = store.get('snow') === 'off';
+      const on = store.get('snow') !== 'on';
       store.set('snow', on ? 'on' : 'off');
       if (on) startSnow();
       else stopSnow();
@@ -189,7 +197,8 @@
     });
   }
 
-  if (snowCanvas && store.get('snow') !== 'off') startSnow();
+  // снег теперь по желанию: по умолчанию выключен, чтобы страница не тратила кадры
+  if (snowCanvas && store.get('snow') === 'on') startSnow();
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
@@ -201,14 +210,14 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (snowRunning) stopSnow();
-    } else if (snowToggle && store.get('snow') !== 'off') {
+    } else if (snowToggle && store.get('snow') === 'on') {
       startSnow();
     }
   });
 
   reduceMotion.addEventListener?.('change', () => {
     if (reduceMotion.matches) stopSnow();
-    else if (snowToggle && store.get('snow') !== 'off') startSnow();
+    else if (snowToggle && store.get('snow') === 'on') startSnow();
     syncSnowButton();
   });
 

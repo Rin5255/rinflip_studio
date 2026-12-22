@@ -171,7 +171,7 @@ export const CALC_META = {
       'Снятие наличных без комиссии в банкоматах-партнёрах',
     ],
   },
-  'tbank-black-pension': {
+  'tbank-black': {
     needs: ['personal-card'],
     zero: true,
     acquiring: false,

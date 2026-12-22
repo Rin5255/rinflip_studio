@@ -416,11 +416,11 @@ export const offers = [
       "Бесплатные переводы через СБП и бесплатная доставка представителем"
     ],
     audience: "Для граждан РФ старше 22 лет (новые клиенты)",
-    url: "https://trk.ppdu.ru/click/74s3nj5u?erid=2SDnjcYRpbn&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=2203&erid=2SDnjevjeuJ&siteId=31026",
     advertiser: "АО \"ТБАНК\"",
     inn: "7710140679",
-    eridText: "erid: 2SDnjcYRpbn",
-    legal: "Реклама. Рекламодатель: АО \"ТБАНК\", ИНН 7710140679. erid: 2SDnjcYRpbn",
+    eridText: "erid: 2SDnjevjeuJ",
+    legal: "Реклама. Рекламодатель: АО \"ТБАНК\", ИНН 7710140679. erid: 2SDnjevjeuJ",
     details: {
       images: [
         "tinkoff.webp"

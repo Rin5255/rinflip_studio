@@ -79,8 +79,9 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     {intro && <link rel="preload" as="image" href="/flake-420.webp" fetchpriority="high" />}
 
@@ -126,6 +127,11 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
       <slot />
     </main>
     <SiteFooter />
+    <button class="to-top" type="button" data-to-top aria-label="Наверх" title="Наверх">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
     {!path.startsWith('/works/') && <MobileCta />}
     {!path.startsWith('/works/') && <FuglerGuide />}
     <CookieNotice />

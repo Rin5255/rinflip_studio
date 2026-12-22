@@ -21,7 +21,8 @@ const breadcrumbsLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={breadcrumbsLd}>
+<BaseLayout title={title} description={description}
+  image="/og/privacy.png" jsonLd={breadcrumbsLd}>
   <PageHero eyebrow="Документы" title={page.title} lead={page.lead}>
     <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Политика конфиденциальности' }]} />
     <p class="small muted mt-md">Действует с {operator.policyDate}.</p>

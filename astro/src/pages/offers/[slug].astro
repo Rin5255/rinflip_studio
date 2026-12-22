@@ -21,10 +21,14 @@ const topic = offer.leadTopic || `Заявка: ${offer.name}`;
 const ctaHref = isExternal ? offer.url : `/contacts/?topic=${encodeURIComponent(topic)}#form`;
 const related = offers.filter((item) => item.slug !== offer.slug && item.categories[0] === offer.categories[0]).slice(0, 2);
 
-const title = `${offer.name} — условия и как оформить`;
+/* В сниппете видно ~70 символов: у длинных названий режем суффикс до «условия». */
+const longName = `${offer.name} — условия и оформление`.length > 70;
+const title = longName ? `${offer.name} — условия` : `${offer.name} — условия и оформление`;
+const descTail = ' Подбор бесплатный, условия устанавливает партнёр.';
 const description =
-  (details.lead || offer.features?.[0] || offer.name).slice(0, 155) +
-  ' Подбор бесплатный, условия устанавливает партнёр.';
+  (details.lead || offer.features?.[0] || offer.name)
+    .slice(0, 160 - descTail.length)
+    .replace(/[\s,;:—–-]+\S*$/, '') + descTail;
 
 const breadcrumbsLd = {
   '@context': 'https://schema.org',

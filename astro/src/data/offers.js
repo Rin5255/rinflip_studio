@@ -53,7 +53,7 @@ export const offers = [
       "До 7% годовых на остаток — кэшбеком"
     ],
     audience: "ИП и ООО",
-    url: "https://trk.ppdu.ru/click/QWRe543l?erid=2SDnjdABGBD&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=1102&erid=2SDnjdABGBD&siteId=31026",
     advertiser: "ООО «Банк Точка»",
     inn: "9721194461",
     eridText: "erid: 2SDnjdABGBD",
@@ -188,7 +188,7 @@ export const offers = [
       "Бизнес-карта и онлайн-бухгалтерия"
     ],
     audience: "ИП и юрлица, в том числе селлеры",
-    url: "https://trk.ppdu.ru/click/1cNKPqrL?erid=2SDnjcK2Kdv&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=2970&erid=2SDnjcK2Kdv&siteId=31026",
     advertiser: "ООО «Вайлдберриз Банк»",
     inn: "0102000578",
     eridText: "erid: 2SDnjcK2Kdv",
@@ -367,7 +367,7 @@ export const offers = [
       "Бесплатные переводы через СБП и по реквизитам счета, удобная доставка курьером или в ПВЗ Ozon"
     ],
     audience: "Для граждан РФ от 18 лет (новые клиенты или закрывшие счет более 60 дней назад)",
-    url: "https://trk.ppdu.ru/click/AhqeEfM0?erid=2SDnjezs4Pe&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=2622&erid=2SDnjezs4Pe&siteId=31026",
     advertiser: "ООО «ОЗОН Банк»",
     inn: "9703077050",
     eridText: "erid: 2SDnjezs4Pe",
@@ -445,7 +445,7 @@ export const offers = [
       "Снятие наличных без комиссии до 200 000 ₽ в месяц в любых сторонних банкоматах и бесплатная доставка"
     ],
     audience: "Для граждан РФ от 14 лет (новые клиенты, рекомендовано 18+)",
-    url: "https://trk.ppdu.ru/click/jnJTddFz?erid=2SDnje2HATp&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=1428&erid=2SDnje2HATp&siteId=31026",
     advertiser: "АО «Альфа-Банк»",
     inn: "7728168971",
     eridText: "erid: 2SDnje2HATp",

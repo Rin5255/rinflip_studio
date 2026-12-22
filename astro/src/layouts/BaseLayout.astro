@@ -28,7 +28,10 @@ const {
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
-const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
+/* В поиске видно ~70 символов: если с брендом не влезаем — бренд не добавляем,
+   поисковик сам покажет домен в сниппете. */
+const withBrand = `${title} — ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) ? title : withBrand.length <= 70 ? withBrand : title;
 
 const baseLd = [
   {
@@ -62,6 +65,8 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {SITE.verification?.yandex && <meta name="yandex-verification" content={SITE.verification.yandex} />}
+    {SITE.verification?.google && <meta name="google-site-verification" content={SITE.verification.google} />}
     <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#080d18" media="(prefers-color-scheme: dark)" />
 

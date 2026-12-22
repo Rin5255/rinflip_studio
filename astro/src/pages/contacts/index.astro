@@ -34,7 +34,8 @@ const contactLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[contactLd, breadcrumbsLd]}>
+<BaseLayout title={title} description={description}
+  image="/og/contacts.png" jsonLd={[contactLd, breadcrumbsLd]}>
   <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
     <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Контакты' }]} />
   </PageHero>

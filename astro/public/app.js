@@ -280,3 +280,57 @@
     });
   }
 })();
+
+/* ---------- кнопка «наверх» ---------- */
+(() => {
+  const button = document.querySelector('[data-to-top]');
+  if (!button) return;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  const sync = () => {
+    frame = 0;
+    button.classList.toggle('is-on', window.scrollY > Math.min(720, window.innerHeight * 0.9));
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = window.requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+
+  button.addEventListener('click', () => {
+    try {
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  });
+
+  sync();
+})();
+
+/* ---------- талисман на телефоне: показываем после первого экрана ---------- */
+(() => {
+  const guide = document.querySelector('.fugler-guide');
+  if (!guide) return;
+  const phone = window.matchMedia('(max-width: 720px)');
+  if (!phone.matches) return;
+
+  let frame = 0;
+  const sync = () => {
+    frame = 0;
+    guide.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.6);
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = window.requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+  sync();
+})();

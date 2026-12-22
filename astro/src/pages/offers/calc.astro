@@ -121,9 +121,18 @@ const breadcrumbsLd = {
         </p>
       </form>
 
-      <div class="calc-results" data-calc-results aria-live="polite">
-        <h2>Подходящие варианты</h2>
-        <p class="calc-empty">Выберите параметры слева — покажем 2–3 предложения с объяснением.</p>
+      <div class="calc-results-wrap">
+        <div class="calc-results" data-calc-results aria-live="polite">
+          <h2>Подходящие варианты</h2>
+          <p class="calc-empty">Выберите параметры слева — покажем 2–3 предложения с объяснением.</p>
+        </div>
+
+        <p class="calc-share">
+          <button class="calc-share-btn" type="button" data-calc-copy>
+            Скопировать ссылку на подборку
+          </button>
+          <span class="calc-share-status" role="status" data-calc-copy-status></span>
+        </p>
       </div>
     </div>
   </section>

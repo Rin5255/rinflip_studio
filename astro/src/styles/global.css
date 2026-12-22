@@ -719,6 +719,8 @@ html.intro-done .hero-perch { opacity: 1; transition: none; }
 }
 @media (max-width: 520px) {
   .grid-3, .grid-4, .steps, .soon-list, .stats-row { grid-template-columns: 1fr; }
+  /* в колонке flex-basis задаёт высоту: без этого плашка вырастала на весь экран */
+  .cookie-notice p { flex: 0 0 auto; }
   .hero { padding-block: 18px 8px; }
   .hero-actions .button { width: 100%; }
   .cookie-notice { flex-direction: column; align-items: stretch; text-align: left; }
@@ -1831,7 +1833,9 @@ body { background-color: transparent; }
 
   /* таблица сравнения: первая колонка остаётся на месте, отступы под палец */
   .compare-scroll { -webkit-overflow-scrolling: touch; }
-  .compare-table { font-size: 13px; }
+  .compare-table { font-size: 13px; min-width: 720px; }
+  .compare-table th:first-child,
+  .compare-table td:first-child { min-width: 132px; }
   .compare-table th, .compare-table td { padding: 11px 12px; }
   .compare-table th:first-child,
   .compare-table td:first-child {
@@ -1844,4 +1848,55 @@ body { background-color: transparent; }
   .filter-button { min-height: 42px; }
   .swipe-btn { width: 44px; height: 44px; }
   .article-nav-link { max-width: 100%; }
+}
+
+/* ==========================================================================
+   38. Кнопка «наверх»
+   ========================================================================== */
+.to-top {
+  position: fixed; left: 20px; bottom: 20px; z-index: 55;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--card); color: var(--text); cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease),
+    visibility 0.25s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { border-color: var(--brand); color: var(--brand-ink); }
+.to-top:active { transform: translateY(1px); }
+.to-top svg { width: 18px; height: 18px; }
+:root[data-theme="dark"] .to-top { background: var(--card); }
+
+@media (max-width: 720px) {
+  /* на телефоне встаёт над панелью действий, слева — там Фуглер не мешает */
+  .to-top { left: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* пока открыта плашка cookie, кнопка на её месте — уступаем */
+  body:has(.cookie-notice.is-visible) .to-top { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: opacity 0.15s linear, visibility 0.15s, border-color 0.15s; transform: none; }
+}
+
+@media print { .to-top { display: none !important; } }
+
+/* ссылка на подборку в калькуляторе */
+.calc-results-wrap { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.calc-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+.calc-share-btn {
+  padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--card); color: var(--brand-ink); font-size: 13px; font-weight: 700;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.calc-share-btn:hover { border-color: var(--brand); color: var(--text); }
+.calc-share-status { color: var(--ok); font-size: 12.5px; font-weight: 600; }
+:root[data-theme="dark"] .calc-share-btn { color: #7dd3fc; }
+@media (max-width: 720px) { .calc-share-btn { min-height: 42px; } }
+
+/* талисман на телефоне появляется после первого экрана — иначе закрывает кнопки */
+@media (max-width: 720px) {
+  .fugler-guide { opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease); }
+  .fugler-guide.is-shown { opacity: 1; visibility: visible; }
 }

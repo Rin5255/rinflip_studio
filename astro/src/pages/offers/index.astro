@@ -39,7 +39,8 @@ const breadcrumbsLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[listLd, breadcrumbsLd]}>
+<BaseLayout title={title} description={description}
+  image="/og/offers.png" jsonLd={[listLd, breadcrumbsLd]}>
   <PageHero eyebrow={CATALOG.eyebrow} title={CATALOG.title} lead={CATALOG.lead}>
     <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Предложения' }]} />
     <div class="page-hero-meta">

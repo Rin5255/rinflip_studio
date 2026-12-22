@@ -22,6 +22,72 @@
     priority: Object.fromEntries((data.options?.priority || []).map((o) => [o.id, o.label])),
   };
 
+  /* ---------- подборка живёт в адресной строке: ссылку можно сохранить и переслать ---------- */
+  const FIELDS = ['need', 'entity', 'turnover', 'priority'];
+
+  const applyUrl = () => {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (e) {
+      return;
+    }
+    FIELDS.forEach((name) => {
+      const value = params.get(name);
+      if (!value) return;
+      const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (input) input.checked = true;
+    });
+  };
+
+  const syncUrl = () => {
+    const answers = read();
+    const params = new URLSearchParams();
+    FIELDS.forEach((name) => {
+      if (answers[name]) params.set(name, answers[name]);
+    });
+    const query = params.toString();
+    const next = `${window.location.pathname}${query ? `?${query}` : ''}`;
+    try {
+      window.history.replaceState(null, '', next);
+    } catch (e) {}
+  };
+
+  const copyButton = document.querySelector('[data-calc-copy]');
+  const copyStatus = document.querySelector('[data-calc-copy-status]');
+
+  const copyLink = async () => {
+    syncUrl();
+    const url = window.location.href;
+    let done = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      done = true;
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = url;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        done = document.execCommand('copy');
+      } catch (err) {
+        done = false;
+      }
+      area.remove();
+    }
+    if (!copyStatus) return;
+    copyStatus.textContent = done ? 'Ссылка скопирована' : 'Скопируйте адрес из строки браузера';
+    window.clearTimeout(copyStatus.timer);
+    copyStatus.timer = window.setTimeout(() => {
+      copyStatus.textContent = '';
+    }, 4000);
+  };
+
+  if (copyButton) copyButton.addEventListener('click', copyLink);
+
   const esc = (value) =>
     String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -136,10 +202,16 @@
       <p class="calc-disclaimer">Подбор — рекомендация, а не оферта. Тарифы и требования банк может менять; итоговые условия смотрите на странице предложения.</p>`;
   };
 
-  form.addEventListener('change', render);
+  applyUrl();
+
+  form.addEventListener('change', () => {
+    render();
+    syncUrl();
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     render();
+    syncUrl();
     if (window.matchMedia('(max-width: 900px)').matches) {
       results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }

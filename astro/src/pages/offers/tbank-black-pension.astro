@@ -1,0 +1,28 @@
+---
+/* Старый адрес оффера Т-Банк Black: мы переименовали страницу, когда выяснилось,
+   что оффер не пенсионный. Здесь остаётся лёгкая заглушка с переадресацией,
+   чтобы не отдавать 404 тем, кто сохранил ссылку. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const target = '/offers/tbank-black/';
+---
+
+<BaseLayout
+  title="Страница переехала — Т-Банк Black МИР"
+  description="Оффер переехал на новый адрес: карта Т-Банк Black МИР — условия и оформление."
+  noindex={true}
+  redirect={target}
+>
+  <section class="section">
+    <div class="container narrow">
+      <h1>Страница переехала</h1>
+      <p class="lead">
+        Оффер Т-Банк Black МИР теперь называется иначе и живёт по новому адресу — без слова «для пенсии».
+      </p>
+      <p class="mt-lg">
+        <a class="button" href={target}>Перейти на страницу оффера</a>
+        <a class="button button-secondary" href="/offers/">Все предложения</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

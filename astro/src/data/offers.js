@@ -314,7 +314,7 @@ export const offers = [
       "Без скрытых услуг и подписок, бесплатная доставка SIM-карты или eSIM."
     ],
     audience: "Для тех, кто хочет перейти к Т-Мобайл со своим номером",
-    url: "https://trk.ppdu.ru/click/4QLg3W1h?erid=2SDnjeLJTiX&siteId=31026",
+    url: "https://trk.ppdu.ru/click?uid=371827&oid=2395&erid=2SDnjeLJTiX&siteId=31026",
     advertiser: "АО \"ТБАНК\"",
     inn: "7710140679",
     eridText: "erid: 2SDnjeLJTiX",

@@ -96,6 +96,22 @@ const breadcrumbsLd = {
         }
 
         {
+          offer.steps?.length > 0 && (
+            <div class="detail-block" data-reveal>
+              <h2>Как оформить</h2>
+              <ol class="howto-list">
+                {offer.steps.map((step: { title: string; text?: string }) => (
+                  <li>
+                    <strong>{step.title}</strong>
+                    {step.text && <span>{step.text}</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )
+        }
+
+        {
           details.images?.length > 0 && (
             <div class="detail-block" data-reveal>
               <h2>Материалы партнёра</h2>

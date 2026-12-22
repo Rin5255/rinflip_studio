@@ -1900,3 +1900,15 @@ body { background-color: transparent; }
   .fugler-guide { opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease); }
   .fugler-guide.is-shown { opacity: 1; visibility: visible; }
 }
+
+/* шаги оформления на странице оффера */
+.howto-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: howto; }
+.howto-list li { position: relative; padding-left: 46px; counter-increment: howto; }
+.howto-list li::before {
+  content: counter(howto, decimal-leading-zero);
+  position: absolute; left: 0; top: -1px; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 10px; background: var(--bg-soft);
+  color: var(--brand-ink); font-weight: 800; font-size: 13px;
+}
+.howto-list strong { display: block; font-size: 15px; color: var(--text); }
+.howto-list span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.55; }

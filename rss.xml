@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>RinFlip Studio — блог</title>
+    <link>https://rinflipstudio.ru/blog/</link>
+    <atom:link href="https://rinflipstudio.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Статьи о счетах, картах, налогах и страховании для малого бизнеса — простыми словами.</description>
+    <language>ru-RU</language>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Эквайринг для сайта: что это, сколько стоит и как подключить</title>
+      <link>https://rinflipstudio.ru/blog/ekvayring-dlya-sayta/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/ekvayring-dlya-sayta/</guid>
+      <category>Приём оплаты</category>
+      <description>Как работает интернет-эквайринг, из чего складывается комиссия, что банк проверяет на сайте и какие документы нужны для подключения.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Карта для ИП и ООО: зачем нужна и чем отличается от личной</title>
+      <link>https://rinflipstudio.ru/blog/karta-dlya-ip/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/karta-dlya-ip/</guid>
+      <category>Карты</category>
+      <description>Чем бизнес-карта отличается от личной, зачем она ИП и ООО, что проверить в тарифе и почему личной картой лучше не платить за бизнес.</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Как открыть ИП: пошагово, без юриста и госпошлины</title>
+      <link>https://rinflipstudio.ru/blog/kak-otkryt-ip/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/kak-otkryt-ip/</guid>
+      <category>Регистрация бизнеса</category>
+      <description>Что нужно для регистрации ИП в 2026 году: документы, коды ОКВЭД, выбор налогового режима и сколько это занимает времени.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>РКО для ООО: что проверить в тарифе до открытия счёта</title>
+      <link>https://rinflipstudio.ru/blog/rko-dlya-ooo/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/rko-dlya-ooo/</guid>
+      <category>Расчётный счёт</category>
+      <description>Из чего складывается стоимость расчётного счёта для ООО, какие платежи спрятаны в тарифе и как посчитать свою цену на реальных операциях.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Самозанятый или ИП: что выбрать и в чём разница</title>
+      <link>https://rinflipstudio.ru/blog/samozanyatyy-ili-ip/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/samozanyatyy-ili-ip/</guid>
+      <category>Регистрация бизнеса</category>
+      <description>Когда хватит самозанятости, когда нужен ИП, чем отличаются налоги и что будет, если смешать личные и рабочие деньги.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Из чего складывается стоимость расчётного счёта</title>
+      <link>https://rinflipstudio.ru/blog/skolko-stoit-rko/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/skolko-stoit-rko/</guid>
+      <category>РКО</category>
+      <description>Почему «обслуживание 0 ₽» не значит «бесплатно»: платежи, переводы, наличные, эквайринг и скрытые условия тарифов.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>СБП или эквайринг: как принимать оплату дешевле</title>
+      <link>https://rinflipstudio.ru/blog/sbp-ili-ekvayring/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/sbp-ili-ekvayring/</guid>
+      <category>Приём оплаты</category>
+      <description>Чем оплата по QR через СБП отличается от карточного эквайринга, где комиссия ниже и когда без эквайринга всё равно не обойтись.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ОСАГО: как оформить, что влияет на цену и как проверить полис</title>
+      <link>https://rinflipstudio.ru/blog/osago-kak-oformit/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/osago-kak-oformit/</guid>
+      <category>Страхование</category>
+      <description>Что влияет на цену ОСАГО, какие документы нужны, как проверить полис в базе РСА и почему тариф отличается у разных страховщиков.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ИП без сотрудников: какой счёт выбрать и на чём не переплатить</title>
+      <link>https://rinflipstudio.ru/blog/ip-bez-sotrudnikov/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/ip-bez-sotrudnikov/</guid>
+      <category>ИП</category>
+      <description>Счёт для ИП, который работает один: лимиты переводов себе, наличные, налоги, совмещение с личной картой и типичные ошибки.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Онлайн-касса для ИП: когда нужна и как не переплатить</title>
+      <link>https://rinflipstudio.ru/blog/onlayn-kassa-dlya-ip/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/onlayn-kassa-dlya-ip/</guid>
+      <category>Онлайн-касса</category>
+      <description>Кому по закону нужна онлайн-касса, кому нет, из чего складывается комплект и как сэкономить, если продажи ещё небольшие.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>УСН для ИП: 6 % с дохода или 15 % с разницы</title>
+      <link>https://rinflipstudio.ru/blog/usn-6-ili-15/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/usn-6-ili-15/</guid>
+      <category>Налоги</category>
+      <description>Как выбрать между 6 % с дохода и 15 % с разницы, при какой доле расходов выгоднее каждый вариант и что не забыть при переходе.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Дебетовая карта с кэшбэком: как выбрать и не гнаться за 30 %</title>
+      <link>https://rinflipstudio.ru/blog/kak-vybrat-kartu-keshbek/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/kak-vybrat-kartu-keshbek/</guid>
+      <category>Карты</category>
+      <description>Разбираем, как работает кэшбэк на самом деле: категории, лимиты баллов, условия акций и почему «до 30 %» почти никогда не срабатывает.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Как выбрать банк для ИП: семь критериев вместо рекламы</title>
+      <link>https://rinflipstudio.ru/blog/kak-vybrat-bank-dlya-ip/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/kak-vybrat-bank-dlya-ip/</guid>
+      <category>Расчётный счёт</category>
+      <description>Что сравнивать при выборе банка для ИП, какие критерии важны на практике и почему кэшбэк в списке на последнем месте.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Блокировка по 115-ФЗ: почему банк задаёт вопросы и что делать</title>
+      <link>https://rinflipstudio.ru/blog/blokirovka-115-fz/</link>
+      <guid isPermaLink="true">https://rinflipstudio.ru/blog/blokirovka-115-fz/</guid>
+      <category>Расчётный счёт</category>
+      <description>Какие операции вызывают вопросы у банка, что прислать в ответ на запрос и как снизить риск ограничений по счёту заранее.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

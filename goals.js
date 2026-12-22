@@ -3,7 +3,7 @@
 (() => {
   'use strict';
 
-  const ID = 114885905;
+  const ID = 115286351;
   window.__rfMetrikaId = ID;
 
   const reach = (goal, params) => {

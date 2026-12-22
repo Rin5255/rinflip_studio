@@ -29,8 +29,8 @@ export const SITE = {
     mortgageSubject: 'Заявка на страхование ипотеки — RinFlip Studio',
   },
   metrika: {
-    id: 114885905,
-    counterVar: 'disableYaCounter114885905',
+    id: 115286351,
+    counterVar: 'disableYaCounter115286351',
   },
   operator: {
     name: 'Магсумов Риналь Русланович',

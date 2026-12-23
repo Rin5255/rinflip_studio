@@ -1912,3 +1912,11 @@ body { background-color: transparent; }
 }
 .howto-list strong { display: block; font-size: 15px; color: var(--text); }
 .howto-list span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* плашка статистики: у «Отключить» должен быть виден контур, иначе на телефоне
+   прозрачная кнопка сливается с текстом страницы под ней */
+.cookie-notice .button-ghost { background: var(--card); border-color: var(--line-strong); }
+@media (max-width: 520px) {
+  .cookie-notice .cookie-actions { gap: 8px; }
+  .cookie-notice .button { flex: 1 1 auto; white-space: nowrap; }
+}

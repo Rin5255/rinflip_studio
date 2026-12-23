@@ -51,8 +51,22 @@
   const notice = document.getElementById('cookie-notice');
   const metrikaId = Number(notice?.dataset?.metrika || 0);
 
+  /* Аналитика включена по умолчанию: без данных невозможно понять, что на сайте
+     работает. Отказ — кнопка в уведомлении: она выключает счётчик и стирает его cookie. */
+  const disableMetrika = () => {
+    window.__rfMetrikaOff = true;
+    window.ym = function () {};
+    document.cookie.split(';').forEach((item) => {
+      const name = item.split('=')[0].trim();
+      if (!name) return;
+      if (name.indexOf('_ym') === 0 || ['yandexuid', 'yuidss', 'ymex', 'gdpr', 'mda'].includes(name)) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+      }
+    });
+  };
+
   const loadMetrika = () => {
-    if (window.__rfMetrika || !metrikaId) return;
+    if (window.__rfMetrika || window.__rfMetrikaOff || !metrikaId) return;
     window.__rfMetrika = true;
     window.ym =
       window.ym ||
@@ -79,8 +93,14 @@
 
   if (notice) {
     const choice = store.get('cookie_consent');
-    if (choice === 'yes') loadMetrika();
-    else if (choice !== 'no') showNotice();
+    if (choice === 'no') {
+      disableMetrika();
+    } else {
+      /* грузим после полной отрисовки, чтобы не мешать первой отрисовке страницы */
+      if (document.readyState === 'complete') loadMetrika();
+      else window.addEventListener('load', loadMetrika, { once: true });
+      if (!choice) showNotice();
+    }
 
     notice.addEventListener('click', (event) => {
       const button = event.target.closest('[data-cookie]');
@@ -88,7 +108,8 @@
       const value = button.getAttribute('data-cookie');
       store.set('cookie_consent', value);
       hideNotice();
-      if (value === 'yes') loadMetrika();
+      if (value === 'no') disableMetrika();
+      else loadMetrika();
     });
   }
 

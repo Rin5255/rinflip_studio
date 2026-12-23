@@ -51,6 +51,26 @@ export const NAV = [
   { href: '/contacts/', label: 'Контакты' },
 ];
 
+/* Решения под конкретный запрос — лендинги, которые ведут к офферам.
+   Отдельный список, чтобы не смешивать их с подразделами каталога. */
+export const SOLUTIONS = [
+  {
+    href: '/rko-dlya-ip/',
+    label: 'Счёт для ИП',
+    text: 'Документы, тариф и что проверить до заявки в банк.',
+  },
+  {
+    href: '/registraciya-ip/',
+    label: 'Регистрация ИП',
+    text: 'Три рабочих дня, документы и выбор налогового режима.',
+  },
+  {
+    href: '/priem-oplaty-na-sayte/',
+    label: 'Приём оплаты',
+    text: 'Эквайринг и СБП: комиссии, сроки и подключение.',
+  },
+];
+
 // Подразделы каталога — используются в шапке каталога и в мобильном меню.
 export const CATALOG_NAV = [
   { href: '/offers/', label: 'Все предложения' },
@@ -70,6 +90,9 @@ export const ROUTES = [
   { path: '/offers/mobile/', changefreq: 'monthly', priority: '0.7' },
   { path: '/offers/insurance/', changefreq: 'monthly', priority: '0.8' },
   { path: '/offers/subscriptions/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/rko-dlya-ip/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/registraciya-ip/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/priem-oplaty-na-sayte/', changefreq: 'monthly', priority: '0.8' },
   { path: '/offers/calc/', changefreq: 'monthly', priority: '0.9' },
   { path: '/offers/compare/', changefreq: 'monthly', priority: '0.8' },
   { path: '/checklist/', changefreq: 'monthly', priority: '0.7' },

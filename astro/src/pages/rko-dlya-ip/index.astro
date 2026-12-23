@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Расчётный счёт для ИП: как открыть и что проверить';
+const description =
+  'Как открыть расчётный счёт для ИП: какие документы нужны, что смотреть в тарифе и как не переплатить за переводы, платёжки и снятие наличных.';
+
+const pick = (slugs: string[]) =>
+  slugs.map((slug) => offers.find((offer: any) => offer.slug === slug)).filter(Boolean);
+
+const picking = pick(['alfa-rko', 'alfa-registration', 'ozon-bank-registration', 'tochka-rko']);
+
+const reasons = [
+  {
+    title: 'Работаете с юрлицами',
+    text: 'Контрагент просит реквизиты и платит по счёту, а не переводом на карту. Без счёта сделка чаще всего не состоится.',
+  },
+  {
+    title: 'Принимаете оплату от покупателей',
+    text: 'Эквайринг и СБП подключаются к расчётному счёту. Деньги приходят на счёт, а не на личную карту.',
+  },
+  {
+    title: 'Платите подрядчикам',
+    text: 'Переводы физлицам и самозанятым с бизнес-счёта проходят без вопросов — в отличие от личной карты.',
+  },
+];
+
+const docs = [
+  'Паспорт, ИНН и СНИЛС',
+  'Лист записи ЕГРИП, если ИП уже открыто',
+  'Коды ОКВЭД по вашей деятельности',
+  'Телефон и почта, к которым есть доступ',
+  'Иногда подтверждение деятельности: договор с клиентом или ссылка на профиль',
+];
+
+const checks = [
+  {
+    title: 'Платёжные поручения',
+    text: 'Несколько бесплатных в месяц, дальше — за каждое. Считайте по своей реальной частоте: у кого-то это 5 платежей, у кого-то 50.',
+  },
+  {
+    title: 'Переводы физлицам',
+    text: 'Лимит без комиссии и процент сверх него. Для ИП это подрядчики, авансы и собственные деньги.',
+  },
+  {
+    title: 'Снятие наличных',
+    text: 'Лимит в месяц и стоимость сверх лимита — самая частая скрытая строка в тарифе.',
+  },
+];
+
+const faqItems = [
+  {
+    q: 'Можно ли ИП работать без расчётного счёта?',
+    a: 'Формально да, закон этого не требует. Но контрагенты просят реквизиты, а регулярные поступления от компаний на личную карту вызывают вопросы и у банка, и у налоговой.',
+  },
+  {
+    q: 'Сколько стоит открыть счёт?',
+    a: 'Открытие и ведение у многих банков бесплатны, деньги уходят на операциях: платёжки сверх лимита, переводы физлицам, снятие наличных. Поэтому сравнивать тарифы надо на своих оборотах, а не по рекламной строке «0 ₽».',
+  },
+  {
+    q: 'Счёт откроют в день заявки?',
+    a: 'Зависит от банка: где-то открывают онлайн за час, где-то нужна встреча с представителем. Если счёт нужен срочно, уточняйте срок до подачи заявки.',
+  },
+  {
+    q: 'Что будет, если счётом не пользоваться?',
+    a: 'У части банков есть плата за неактивность, а некоторые закрывают счёт при долгом отсутствии операций. Условия разные — смотрите тариф перед открытием.',
+  },
+];
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}/rko-dlya-ip/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const articles = [
+  { href: '/blog/skolko-stoit-rko/', label: 'Из чего складывается стоимость расчётного счёта' },
+  { href: '/blog/kak-vybrat-bank-dlya-ip/', label: 'Как выбрать банк для ИП: семь критериев' },
+  { href: '/blog/ip-bez-sotrudnikov/', label: 'ИП без сотрудников: на чём не переплатить' },
+  { href: '/blog/rko-dlya-ooo/', label: 'РКО для ООО: что проверить в тарифе' },
+];
+---
+
+<BaseLayout title={title} description={description} image="/og/offers-rko-dlya-ip.png" jsonLd={[breadcrumbsLd, faqLd]}>
+  <PageHero
+    eyebrow="Расчётный счёт"
+    title="Расчётный счёт для ИП"
+    lead="Счёт нужен, чтобы принимать оплату от компаний, платить подрядчикам и не смешивать рабочие деньги с личными. Ниже — что подготовить и что проверить до заявки."
+  >
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Расчётный счёт для ИП' }]}
+    />
+    <div class="hero-actions">
+      <a class="button" href="/offers/calc/?need=account&entity=ip">Подобрать счёт</a>
+      <a
+        class="button button-secondary"
+        href={`/contacts/?topic=${encodeURIComponent('Нужен расчётный счёт для ИП')}#form`}
+      >
+        Задать вопрос
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Кому нужен счёт</h2>
+          <p>Три ситуации, в которых без счёта становится неудобно или дорого.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {reasons.map((reason, index) => (
+          <article class="card">
+            <span class="card-icon">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{reason.title}</h3>
+            <p>{reason.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Документы</span>
+        <h2>Что подготовить</h2>
+        <p class="lead">
+          У банков требования немного отличаются, но базовый набор одинаковый. Если ИП ещё не открыто —
+          начните со <a href="/registraciya-ip/">страницы регистрации ИП</a>.
+        </p>
+        <ul class="check-list">
+          {docs.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Тариф</span>
+        <h2>Что проверить в тарифе</h2>
+        <p class="lead">Три строки, которые определяют счёт за месяц сильнее, чем плата за ведение.</p>
+        <div class="grid">
+          {checks.map((check) => (
+            <article class="benefit">
+              <h3>{check.title}</h3>
+              <p>{check.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Банки с расчётным счётом для ИП</h2>
+          <p>Условия и решение по заявке определяет банк — детали есть на странице оффера.</p>
+        </div>
+        <a class="link-arrow" href="/offers/banks/">Все предложения</a>
+      </div>
+      <div class="offer-grid">
+        {picking.map((offer: any) => <OfferCard offer={offer} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы про счёт ИП</h2>
+        <p class="lead">Если ответа нет — напишите, разберёмся в конкретной ситуации.</p>
+        <a class="link-arrow" href="/faq/">Все вопросы</a>
+      </div>
+      <div class="faq">
+        {faqItems.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Почитать перед выбором</h2>
+          <p>Разборы без рекламы: где спрятаны комиссии и как считать тариф на своих цифрах.</p>
+        </div>
+      </div>
+      <ul class="check-list">
+        {articles.map((article) => (
+          <li><a href={article.href}>{article.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Подберём счёт под ваши обороты"
+    text="Расскажите, чем занимаетесь и сколько операций в месяц — предложим два-три варианта и поможем с заявкой."
+    primary={{ href: `/contacts/?topic=${encodeURIComponent('Подбор расчётного счёта для ИП')}#form`, label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

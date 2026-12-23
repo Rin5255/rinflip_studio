@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Приём оплаты на сайте: эквайринг, СБП и что выбрать';
+const description =
+  'Как принимать оплату на сайте: интернет-эквайринг или СБП, что понадобится для подключения, сроки зачисления и из чего складывается комиссия.';
+
+const pick = (slugs: string[]) =>
+  slugs.map((slug) => offers.find((offer: any) => offer.slug === slug)).filter(Boolean);
+
+const picking = pick(['alfa-acquiring', 'alfa-rko', 'ozon-bank-registration', 'tochka-rko']);
+
+const ways = [
+  {
+    title: 'Интернет-эквайринг',
+    text: 'Покупатель вводит данные карты на сайте. Комиссия обычно 1,5–3,5 % от суммы, зато привычно человеку и подходит для подписок и рассрочки.',
+  },
+  {
+    title: 'СБП по QR-коду',
+    text: 'Оплата через приложение банка. Комиссия ориентировочно 0,4–0,7 %, деньги приходят быстрее, а спорных операций почти не бывает.',
+  },
+  {
+    title: 'Оба способа сразу',
+    text: 'На практике так и делают: часть покупателей платит только картой, часть выбирает QR. На сайте показывают оба варианта.',
+  },
+];
+
+const docs = [
+  'Статус ИП или ООО и действующий расчётный счёт',
+  'Сайт с описанием товаров или услуг и ценами',
+  'Оферта, условия возврата и политика конфиденциальности на сайте',
+  'Паспорт, ИНН, ОГРН или лист записи ЕГРИП',
+  'Иногда подтверждение деятельности: договор аренды, фото склада или производства',
+];
+
+const contract = [
+  'Срок зачисления денег: день в день, Т+1 или Т+3',
+  'Кто платит за возвраты и чарджбэки',
+  'Есть ли минимальная комиссия в месяц',
+  'Можно ли менять ставку в одностороннем порядке и за сколько дней предупреждают',
+];
+
+const faqItems = [
+  {
+    q: 'Можно ли принимать оплату без ИП?',
+    a: 'Самозанятый может принимать переводы и выдавать чек в приложении «Мой налог», но полноценный эквайринг на сайте банки подключают ИП и ООО. Для регулярной торговли нужно открывать ИП.',
+  },
+  {
+    q: 'Сколько подключается эквайринг?',
+    a: 'От одного дня до двух недель: зависит от проверки сайта и документов. Сайт без цен, оферты и контактов чаще получает отказ — банк проверяет его вручную.',
+  },
+  {
+    q: 'Что дешевле — СБП или карта?',
+    a: 'СБП: комиссия в разы ниже. Но часть покупателей платит только картой, поэтому на практике подключают оба способа и смотрят, каким пользуются чаще.',
+  },
+  {
+    q: 'Нужна ли онлайн-касса?',
+    a: 'Да, если принимаете оплату от физлиц: чек должен уйти покупателю. У самозанятых кассы нет — чек формируется в «Мой налог». Разбор — в статье про кассу для ИП.',
+  },
+];
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}/priem-oplaty-na-sayte/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const articles = [
+  { href: '/blog/ekvayring-dlya-sayta/', label: 'Эквайринг для сайта: что это и как подключить' },
+  { href: '/blog/sbp-ili-ekvayring/', label: 'СБП или эквайринг: как принимать оплату дешевле' },
+  { href: '/blog/onlayn-kassa-dlya-ip/', label: 'Онлайн-касса для ИП: когда нужна' },
+  { href: '/site/', label: 'Сайт с приёмом оплаты под ключ' },
+];
+---
+
+<BaseLayout title={title} description={description} image="/og/priem-oplaty-na-sayte.png" jsonLd={[breadcrumbsLd, faqLd]}>
+  <PageHero
+    eyebrow="Приём оплаты"
+    title="Приём оплаты на сайте"
+    lead="Два способа получить деньги за заказ — картой через эквайринг и по QR через СБП. Они не заменяют друг друга: разбираем, что подключить первым и что спросить у банка."
+  >
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Приём оплаты на сайте' }]}
+    />
+    <div class="hero-actions">
+      <a class="button" href="/offers/calc/?need=acquiring">Подобрать эквайринг</a>
+      <a
+        class="button button-secondary"
+        href={`/contacts/?topic=${encodeURIComponent('Приём оплаты на сайте')}#form`}
+      >
+        Задать вопрос
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Чем платить покупателю</h2>
+          <p>Три варианта, которые встречаются на сайтах малого бизнеса.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {ways.map((way, index) => (
+          <article class="card">
+            <span class="card-icon">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{way.title}</h3>
+            <p>{way.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Подключение</span>
+        <h2>Что понадобится</h2>
+        <p class="lead">
+          Банк проверяет не только документы, но и сам сайт. Если ИП ещё нет — сначала <a href="/registraciya-ip/">регистрация</a>, потом счёт и только затем эквайринг.
+        </p>
+        <ul class="check-list">
+          {docs.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Договор</span>
+        <h2>Что проверить в условиях</h2>
+        <p class="lead">Эти четыре пункта чаще всего и определяют, во сколько обойдётся приём оплаты.</p>
+        <ul class="check-list">
+          {contract.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Банки с эквайрингом и СБП</h2>
+          <p>Условия и решение по заявке определяет банк — детали на странице оффера.</p>
+        </div>
+        <a class="link-arrow" href="/offers/banks/">Все предложения</a>
+      </div>
+      <div class="offer-grid">
+        {picking.map((offer: any) => <OfferCard offer={offer} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps
+    title="Как подключить приём оплаты"
+    lead="Сначала счёт и заявка на эквайринг, потом проверка сайта банком — и только затем техническая интеграция."
+  />
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы про оплату на сайте</h2>
+        <p class="lead">Если вашего случая нет в списке — напишите, разберём отдельно.</p>
+        <a class="link-arrow" href="/faq/">Все вопросы</a>
+      </div>
+      <div class="faq">
+        {faqItems.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Почитать перед подключением</h2>
+          <p>Разборы про комиссии, кассу и разницу между способами оплаты.</p>
+        </div>
+      </div>
+      <ul class="check-list">
+        {articles.map((article) => (
+          <li><a href={article.href}>{article.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Подключим приём оплаты под ваш сайт"
+    text="Расскажите, что продаёте и на какой платформе сделан сайт — подскажем, какой банк подойдёт и что подготовить."
+    primary={{ href: `/contacts/?topic=${encodeURIComponent('Приём оплаты на сайте')}#form`, label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

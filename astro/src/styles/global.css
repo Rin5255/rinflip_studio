@@ -1920,3 +1920,15 @@ body { background-color: transparent; }
   .cookie-notice .cookie-actions { gap: 8px; }
   .cookie-notice .button { flex: 1 1 auto; white-space: nowrap; }
 }
+
+/* подбор по задаче в подвале: три ссылки на лендинги решений */
+.footer-solutions { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.footer-solutions a { color: var(--brand-ink); border-bottom: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
+.footer-solutions a:hover { color: var(--text); }
+
+/* кликабельная карточка-ссылка («Начните с задачи» в каталоге) */
+a.card--link { display: grid; gap: 10px; align-content: start; color: inherit; }
+a.card--link:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); box-shadow: var(--shadow-sm); }
+.card--link h3 { margin: 0; font-size: 19px; }
+.card--link p { margin: 0; }
+.card--link .link-arrow { margin-top: 2px; }

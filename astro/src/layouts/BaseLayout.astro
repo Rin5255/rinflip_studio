@@ -59,7 +59,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
 ---
 
 <!doctype html>
-<html lang="ru" data-intro={intro ? 'on' : 'off'}>
+<html lang="ru" data-theme="dark" data-intro={intro ? 'on' : 'off'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -70,8 +70,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {redirect && <meta http-equiv="refresh" content={`0; url=${redirect}`} />}
     {SITE.verification?.yandex && <meta name="yandex-verification" content={SITE.verification.yandex} />}
     {SITE.verification?.google && <meta name="google-site-verification" content={SITE.verification.google} />}
-    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#080d18" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#080d18" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -100,12 +99,12 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
         root.classList.add('js');
         // сразу включаем режим анимаций, чтобы блоки не мигали до появления
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion-on');
+        // тёмная тема — по умолчанию для всех, светлая включается переключателем
         let theme = null;
         try { theme = localStorage.getItem('theme'); } catch (e) {}
-        if (!theme) {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+        root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#080d18' : '#f7f9fc');
         if (root.dataset.intro === 'on') {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           let seen = false;

@@ -1,5 +1,5 @@
 ---
-import { SITE, CATALOG_NAV } from '../data/site.js';
+import { SITE, CATALOG_NAV, SOLUTIONS } from '../data/site.js';
 const year = new Date().getFullYear();
 const studioLinks = [
   { href: '/site/', label: 'Разработка сайтов' },
@@ -23,6 +23,9 @@ const studioLinks = [
           </span>
         </a>
         <p>Подбираем банковские и страховые решения, подключаем сервисы для бизнеса и делаем сайты с приёмом оплаты.</p>
+        <ul class="footer-solutions">
+          {SOLUTIONS.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
       </div>
 
       <div class="footer-col">

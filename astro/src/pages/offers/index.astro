@@ -9,7 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import { offers, activeCategories, soonWithoutOffers, CATEGORY_SHORT } from '../../data/offers.js';
 import { CATALOG, OFFERS_CTA } from '../../data/content.js';
-import { SITE } from '../../data/site.js';
+import { SITE, SOLUTIONS } from '../../data/site.js';
 import { countLabel } from '../../lib/utils.js';
 
 const title = 'Каталог предложений: расчётный счёт, ИП, связь, карты и страхование';
@@ -57,6 +57,26 @@ const breadcrumbsLd = {
   </div>
 
   <TopOffers />
+
+  <section class="section section--soft" aria-labelledby="solutions-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="solutions-title">Начните с задачи</h2>
+          <p>Не знаете, какой продукт нужен — откройте разбор под свою ситуацию.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {SOLUTIONS.map((item) => (
+          <a class="card card--link" href={item.href}>
+            <h3>{item.label}</h3>
+            <p>{item.text}</p>
+            <span class="link-arrow">Открыть</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="section section--tight" id="catalog">
     <div class="container" data-catalog>

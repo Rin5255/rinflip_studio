@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { offers } from '../../data/offers.js';
+import { SITE } from '../../data/site.js';
+
+const title = 'Регистрация ИП: документы, сроки и что делать дальше';
+const description =
+  'Как зарегистрировать ИП: какие документы нужны, сколько ждать, как выбрать налоговый режим и что открыть сразу после регистрации.';
+
+const pick = (slugs: string[]) =>
+  slugs.map((slug) => offers.find((offer: any) => offer.slug === slug)).filter(Boolean);
+
+const picking = pick(['alfa-registration', 'ozon-bank-registration', 'tochka-rko']);
+
+const docs = [
+  'Паспорт гражданина РФ',
+  'ИНН — если его нет, налоговая присвоит автоматически',
+  'СНИЛС',
+  'Заявление по форме Р21001 — его формируют онлайн',
+  'Уведомление о переходе на УСН, если хотите 6 % с дохода или 15 % с разницы',
+];
+
+const decisions = [
+  {
+    title: 'Налоговый режим',
+    text: 'УСН «доходы» 6 %, УСН «доходы минус расходы» 15 %, патент или АУСН. Решение влияет на налоги сильнее, чем выбор банка.',
+  },
+  {
+    title: 'Коды ОКВЭД',
+    text: 'Основной код — под главную выручку, дополнительные — сразу же: добавлять их потом сложнее, чем указать при регистрации.',
+  },
+  {
+    title: 'Банк и счёт',
+    text: 'Счёт понадобится в первые дни: без него не принять оплату по счёту и не подключить эквайринг.',
+  },
+];
+
+const faqItems = [
+  {
+    q: 'Нужна ли госпошлина за регистрацию ИП?',
+    a: 'Нет, если подаёте документы электронно — через банк, сервис регистрации или Госуслуги. За бумажную подачу пошлина остаётся, поэтому смысла в ней почти нет.',
+  },
+  {
+    q: 'Сколько ждать регистрации?',
+    a: 'Три рабочих дня с момента, когда налоговая получила заявление. Вместе с подготовкой документов обычно выходит от одного дня до недели.',
+  },
+  {
+    q: 'Можно ли зарегистрировать ИП без визита в налоговую?',
+    a: 'Да. Документы подписываются электронной подписью и уходят в ФНС онлайн. Этим занимается банк или сервис регистрации — от вас нужны паспорт и СНИЛС.',
+  },
+  {
+    q: 'Что сделать сразу после регистрации?',
+    a: 'Открыть расчётный счёт, убедиться, что выбран нужный налоговый режим, разобраться с кассой, если принимаете оплату от физлиц, и настроить учёт налогов.',
+  },
+];
+
+const breadcrumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Предложения', item: `${SITE.url}/offers/` },
+    { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}/registraciya-ip/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const articles = [
+  { href: '/blog/kak-otkryt-ip/', label: 'Как открыть ИП: пошагово, без юриста и госпошлины' },
+  { href: '/blog/samozanyatyy-ili-ip/', label: 'Самозанятый или ИП: что выбрать' },
+  { href: '/blog/usn-6-ili-15/', label: 'УСН для ИП: 6 % с дохода или 15 % с разницы' },
+  { href: '/checklist/', label: 'Чек-лист документов для регистрации и счёта' },
+];
+---
+
+<BaseLayout title={title} description={description} image="/og/registraciya-ip.png" jsonLd={[breadcrumbsLd, faqLd]}>
+  <PageHero
+    eyebrow="Регистрация бизнеса"
+    title="Регистрация ИП"
+    lead="Три рабочих дня и никакой госпошлины, если подавать электронно. Разбираем, что подготовить, что решить до подачи и что сделать сразу после."
+  >
+    <Breadcrumbs
+      slot="breadcrumbs"
+      items={[{ href: '/offers/', label: 'Предложения' }, { label: 'Регистрация ИП' }]}
+    />
+    <div class="hero-actions">
+      <a class="button" href="/offers/calc/?need=registration&entity=none&priority=registration">Подобрать банк для регистрации</a>
+      <a class="button button-secondary" href="/checklist/">Чек-лист документов</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Документы</span>
+        <h2>Что понадобится</h2>
+        <p class="lead">
+          Если подаёте через банк или сервис регистрации, от вас нужны только паспорт и СНИЛС — остальное
+          формируется автоматически и подписывается электронной подписью.
+        </p>
+        <ul class="check-list">
+          {docs.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">До подачи</span>
+        <h2>Что решить заранее</h2>
+        <p class="lead">Три решения, которые потом менять дороже, чем принять сразу.</p>
+        <div class="grid">
+          {decisions.map((item) => (
+            <article class="benefit">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Где зарегистрировать ИП и открыть счёт</h2>
+          <p>Банки, которые регистрируют ИП и сразу открывают счёт одной заявкой.</p>
+        </div>
+        <a class="link-arrow" href="/offers/banks/">Все предложения</a>
+      </div>
+      <div class="offer-grid">
+        {picking.map((offer: any) => <OfferCard offer={offer} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps
+    title="Как проходит заявка"
+    lead="Регистрацию и счёт можно оформить одной заявкой: банк подаёт документы в налоговую и открывает счёт после внесения записи в ЕГРИП."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы про ИП</h2>
+        <p class="lead">Если вашего вопроса нет — напишите, ответим по вашей ситуации.</p>
+        <a class="link-arrow" href="/faq/">Все вопросы</a>
+      </div>
+      <div class="faq">
+        {faqItems.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Что почитать перед регистрацией</h2>
+          <p>Разборы про режимы, документы и выбор банка.</p>
+        </div>
+      </div>
+      <ul class="check-list">
+        {articles.map((article) => (
+          <li><a href={article.href}>{article.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Подберём банк для регистрации ИП"
+    text="Расскажите, чем планируете заниматься и какой режим выбираете — предложим варианты и поможем с документами."
+    primary={{ href: `/contacts/?topic=${encodeURIComponent('Регистрация ИП и счёт')}#form`, label: 'Оставить заявку' }}
+    secondary={{ href: SITE.contacts.telegram, label: 'Telegram', external: true }}
+  />
+</BaseLayout>

@@ -96,9 +96,9 @@
     if (choice === 'no') {
       disableMetrika();
     } else {
-      /* грузим после полной отрисовки, чтобы не мешать первой отрисовке страницы */
-      if (document.readyState === 'complete') loadMetrika();
-      else window.addEventListener('load', loadMetrika, { once: true });
+      /* script async: не блокирует отрисовку, поэтому грузим сразу — короткие визиты
+         тоже попадают в отчёт, а не теряются до события load */
+      loadMetrika();
       if (!choice) showNotice();
     }
 

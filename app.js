@@ -14,14 +14,16 @@
 
   /* ---------- тема ---------- */
   const themeButton = document.querySelector('[data-theme-toggle]');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const applyThemeLabel = () => {
-    if (!themeButton) return;
     const isDark = root.dataset.theme === 'dark';
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#080d18' : '#f7f9fc');
+    if (!themeButton) return;
     themeButton.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
     themeButton.setAttribute('title', isDark ? 'Светлая тема' : 'Тёмная тема');
   };
+  applyThemeLabel();
   if (themeButton) {
-    applyThemeLabel();
     themeButton.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;

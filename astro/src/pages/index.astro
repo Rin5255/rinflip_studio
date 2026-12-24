@@ -4,17 +4,16 @@ import HeroScene from '../components/HeroScene.astro';
 import Quiz from '../components/Quiz.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import TopOffers from '../components/TopOffers.astro';
-import WorkCard from '../components/WorkCard.astro';
+import DemoCard from '../components/DemoCard.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { HERO, BENEFITS, PROCESS, OFFERS_CTA } from '../data/content.js';
 import { activeCategories, offers } from '../data/offers.js';
 import { faq } from '../data/faq.js';
-import { works } from '../data/works.js';
+import { DEMOS } from '../data/works.js';
 import { SITE } from '../data/site.js';
 
 const categories = activeCategories;
-const homeWorks = works.slice(0, 3);
 const homeFaq = faq.slice(0, 4);
 
 // бегущая строка под героем: коротко о том, с чем приходим
@@ -185,7 +184,7 @@ const faqLd = {
           <a class="button button-secondary" href="/works/#demos">Два живых демо</a>
         </div>
       </div>
-      <div class="media-card">
+      <a class="media-card" href="/works/aurora/" aria-label="Открыть демо Aurora — сайт свечной мастерской">
         <img
           src="/svechi-hero.webp"
           alt="Пример сайта свечной мастерской с каталогом и онлайн-заказом"
@@ -194,7 +193,7 @@ const faqLd = {
           loading="lazy"
           decoding="async"
         />
-      </div>
+      </a>
     </div>
   </section>
 
@@ -202,13 +201,13 @@ const faqLd = {
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Концепты сайтов</h2>
-          <p>Демонстрационные проекты: структура, типографика и сценарии заказа. Контент вымышленный, это не работы клиентов.</p>
+          <h2>Демо, которые можно открыть</h2>
+          <p>Два рабочих прототипа: запись в автомойку и конфигуратор свечей. Не картинки — кликайте и проверяйте.</p>
         </div>
         <a class="link-arrow" href="/works/">Смотреть портфолио</a>
       </div>
-      <div class="work-grid">
-        {homeWorks.map((work) => <WorkCard work={work} />)}
+      <div class="demo-grid">
+        {DEMOS.map((demo) => <DemoCard demo={demo} />)}
       </div>
     </div>
   </section>

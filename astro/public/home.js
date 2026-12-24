@@ -22,12 +22,16 @@
     root.classList.add('intro-done');
     root.classList.remove('intro-on');
     root.dataset.intro = 'off';
-    if (intro && intro.parentNode) intro.remove();
     revealScene();
     try {
       sessionStorage.setItem('rf-intro', '1');
     } catch (error) {
       /* приватный режим — не критично */
+    }
+    if (intro && intro.parentNode) {
+      // заставка не исчезает рывком: растворяется, пока герой уже проявляется
+      intro.classList.add('is-leaving');
+      window.setTimeout(() => intro.remove(), 380);
     }
   };
 
@@ -57,19 +61,28 @@
       finishIntro();
     };
 
+    // дуга полёта: снежинка уходит по кривой, а не по прямой
+    const midX = (startX + targetX) / 2 + (targetX > startX ? 40 : -40);
+    const midY = (startY + targetY) / 2 - 60;
+
     const animation = introFlake.animate(
       [
-        { transform: `translate(${startX}px, ${startY}px) scale(.62) rotate(-30deg)`, opacity: 0, offset: 0 },
-        { transform: `translate(${startX}px, ${startY}px) scale(1) rotate(150deg)`, opacity: 1, offset: 0.24 },
-        { transform: `translate(${startX}px, ${startY}px) scale(1.05) rotate(330deg)`, opacity: 1, offset: 0.5 },
-        { transform: `translate(${startX}px, ${startY}px) scale(1.02) rotate(420deg)`, opacity: 1, offset: 0.62 },
+        { transform: `translate(${startX}px, ${startY}px) scale(.55) rotate(-40deg)`, opacity: 0, offset: 0 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1) rotate(70deg)`, opacity: 1, offset: 0.11 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1.04) rotate(250deg)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(${midX}px, ${midY}px) scale(.92) rotate(340deg)`, opacity: 1, offset: 0.66 },
         {
-          transform: `translate(${targetX}px, ${targetY}px) scale(${scale}) rotate(540deg)`,
+          transform: `translate(${targetX}px, ${targetY}px) scale(${scale * 1.07}) rotate(470deg)`,
+          opacity: 1,
+          offset: 0.9,
+        },
+        {
+          transform: `translate(${targetX}px, ${targetY}px) scale(${scale}) rotate(495deg)`,
           opacity: 1,
           offset: 1,
         },
       ],
-      { duration: 2200, easing: 'cubic-bezier(.34,0,.22,1)', fill: 'both' }
+      { duration: 1600, delay: 120, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'both' }
     );
 
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>

@@ -39,25 +39,64 @@
       groups.get(parent).push(el);
     });
     groups.forEach((list) => {
-      list.forEach((el, i) => {
-        el.style.setProperty('--reveal-delay', `${Math.min(i * 70, 420)}ms`);
+      // порядок как у глаза: сверху вниз, слева направо
+      const ordered = list.slice().sort((a, b) => {
+        const ra = a.getBoundingClientRect();
+        const rb = b.getBoundingClientRect();
+        return Math.abs(ra.top - rb.top) > 12 ? ra.top - rb.top : ra.left - rb.left;
+      });
+      ordered.forEach((el, i) => {
+        // волна: шаг 80 мс, но не больше 480 мс на группу
+        el.style.setProperty('--reveal-delay', `${Math.min(i * 80, 480)}ms`);
       });
     });
 
     if (supportsIo && !reduceMotion) {
+      const pending = new Set(revealItems);
+      const revealNow = (el) => {
+        if (!pending.has(el)) return;
+        pending.delete(el);
+        el.classList.add('is-in');
+        observer.unobserve(el);
+      };
+
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-in');
-            observer.unobserve(entry.target);
+            if (entry.isIntersecting) revealNow(entry.target);
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        { threshold: 0, rootMargin: '0px 0px -8% 0px' },
       );
       revealItems.forEach((el) => observer.observe(el));
+      window.__rfMotion = true;
+
+      /* страховка от быстрой прокрутки: если блок проскочил между кадрами
+         наблюдателя, показываем его сразу — иначе он останется невидимым */
+      const sweep = () => {
+        if (!pending.size) return;
+        const limit = window.innerHeight * 0.92;
+        pending.forEach((el) => {
+          if (el.getBoundingClientRect().top < limit) revealNow(el);
+        });
+      };
+
+      let sweepFrame = 0;
+      const onScrollSweep = () => {
+        if (sweepFrame) return;
+        sweepFrame = window.requestAnimationFrame(() => {
+          sweepFrame = 0;
+          sweep();
+        });
+      };
+
+      window.addEventListener('scroll', onScrollSweep, { passive: true });
+      window.addEventListener('resize', onScrollSweep, { passive: true });
+      window.addEventListener('load', sweep, { once: true });
+      sweep();
     } else {
       revealItems.forEach((el) => el.classList.add('is-in'));
+      window.__rfMotion = true;
     }
   }
 

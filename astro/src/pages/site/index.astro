@@ -2,22 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import WorkCard from '../../components/WorkCard.astro';
+import DemoCard from '../../components/DemoCard.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE_PAGE } from '../../data/content.js';
-import { works } from '../../data/works.js';
+import { DEMOS } from '../../data/works.js';
 import { faq } from '../../data/faq.js';
 import { SITE } from '../../data/site.js';
 
 const page = SITE_PAGE;
 const siteFaq = faq.filter((item) => /сайт|оплат|данн/i.test(item.q)).slice(0, 3);
-const previews = works.slice(0, 3);
 
 const title = 'Разработка сайтов с заявками и онлайн-оплатой';
 const description =
-  'Сайты услуг, лендинги, каталоги и небольшие интернет-магазины: адаптив, формы заявок, приём оплаты, SEO-основа и аналитика. Этапы работы и примеры концептов.';
+  'Сайты услуг, лендинги, каталоги и небольшие интернет-магазины: адаптив, формы заявок, приём оплаты, SEO-основа и аналитика. Этапы работы и живые демо.';
 
 const serviceLd = {
   '@context': 'https://schema.org',
@@ -51,7 +50,7 @@ const breadcrumbsLd = {
     </div>
     <div class="hero-actions">
       <a class="button" href="#zayavka">Обсудить проект</a>
-      <a class="button button-secondary" href="/works/">Смотреть концепты</a>
+      <a class="button button-secondary" href="/works/">Смотреть демо</a>
     </div>
   </PageHero>
 
@@ -178,12 +177,12 @@ const breadcrumbsLd = {
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Концепты, которые можно посмотреть</h2>
-          <p>Так выглядит подход к структуре и типографике. Каждый концепт можно развернуть и изучить детали.</p>
+          <h2>Демо, которые можно открыть</h2>
+          <p>Два рабочих прототипа целиком: запись в автомойку и конфигуратор свечей с корзиной.</p>
         </div>
-        <a class="link-arrow" href="/works/">Все концепты</a>
+        <a class="link-arrow" href="/works/">Все демо</a>
       </div>
-      <div class="work-grid">{previews.map((work) => <WorkCard work={work} />)}</div>
+      <div class="demo-grid">{DEMOS.map((demo) => <DemoCard demo={demo} />)}</div>
     </div>
   </section>
 

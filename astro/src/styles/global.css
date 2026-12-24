@@ -335,21 +335,65 @@ html:not(.js) .hero-fuggler { opacity: 1; transform: none; pointer-events: auto;
 }
 
 /* интро со снежинкой */
-.intro { position: fixed; inset: 0; z-index: 120; display: none; place-items: center; background: var(--bg); }
+.intro { position: fixed; inset: 0; z-index: 120; display: none; place-items: center; background: var(--bg); overflow: hidden; }
 html.intro-on .intro { display: grid; }
 html.intro-on .hero-perch,
 html.intro-on .hero-fuggler { opacity: 0; }
 html.intro-done .intro { display: none; }
+html.intro-done .intro.is-leaving { display: grid; }
 html.intro-done .hero-perch { opacity: 1; transition: none; }
 .intro-flake {
   position: fixed; left: 0; top: 0; width: 240px; height: 240px;
   opacity: 0; pointer-events: none; will-change: transform, opacity; transform-origin: 50% 50%;
 }
 .intro-flake img { width: 100%; height: 100%; object-fit: contain; }
-.intro-hint {
-  position: absolute; left: 0; right: 0; bottom: 26px;
-  color: var(--muted); font-size: 12px; text-align: center; letter-spacing: 0.04em;
+/* во время заставки страница «спит»: шапка и нижняя панель проявляются вместе с героем */
+html.intro-on .site-header,
+html.intro-on .mobile-cta,
+html.intro-on .fg-mascot,
+html.intro-on .fg-bubble,
+html.intro-on .to-top { opacity: 0; pointer-events: none; }
+.site-header { transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.4s var(--mo-ease); }
+.mobile-cta { transition: opacity 0.4s var(--mo-ease), transform 0.4s var(--mo-ease); }
+
+/* мягкое свечение за снежинкой — держит взгляд в центре кадра */
+.intro-glow {
+  position: absolute; left: 50%; top: 50%;
+  width: min(76vw, 700px); aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 62%);
+  filter: blur(10px);
+  opacity: 0;
+  animation: introGlow 1.7s var(--mo-ease) 80ms both;
 }
+@keyframes introGlow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.62); }
+  42% { opacity: 1; }
+  100% { opacity: 0.24; transform: translate(-50%, -56%) scale(1.06); }
+}
+
+/* подпись появляется первой и уходит, когда снежинка уже летит */
+.intro-brand {
+  position: absolute; left: 0; right: 0; bottom: 13vh; margin: 0;
+  display: grid; justify-items: center; gap: 8px; text-align: center;
+  animation: introBrand 1.45s var(--mo-ease) both;
+}
+.intro-brand b {
+  font-size: clamp(16px, 1.9vw, 21px); font-weight: 800;
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--text);
+}
+.intro-brand span {
+  font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted);
+}
+@keyframes introBrand {
+  0% { opacity: 0; transform: translateY(14px); }
+  24% { opacity: 1; transform: none; }
+  62% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* затухание заставки: герой успевает проявиться под ней */
+.intro.is-leaving { opacity: 0; transition: opacity 0.36s var(--mo-ease); pointer-events: none; }
 
 /* снег */
 .snow-layer { position: fixed; inset: 0; z-index: 12; pointer-events: none; }
@@ -1932,3 +1976,149 @@ a.card--link:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--li
 .card--link h3 { margin: 0; font-size: 19px; }
 .card--link p { margin: 0; }
 .card--link .link-arrow { margin-top: 2px; }
+
+
+/* ==========================================================================
+   38. Система движения ------------------------------------------------------
+   Единые тайминги и кривые для всего сайта: появление блоков, отклик кнопок
+   и карточек, переходы между страницами. Всё живёт на transform/opacity,
+   чтобы не дёргать перерисовку.
+   ========================================================================== */
+:root {
+  --mo-xs: 120ms;
+  --mo-sm: 200ms;
+  --mo-md: 300ms;
+  --mo-lg: 520ms;
+  --mo-xl: 820ms;
+  --mo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mo-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --mo-spring: cubic-bezier(0.34, 1.32, 0.52, 1);
+}
+
+/* --- появление блоков при прокрутке: мягкий подъём с микромасштабом --- */
+[data-reveal] {
+  transition:
+    opacity var(--mo-lg) var(--mo-ease),
+    transform var(--mo-lg) var(--mo-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.motion-on [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.988);
+}
+html.motion-on [data-reveal]:not(.is-in)[data-tilt] {
+  transform: translate3d(0, 26px, 0);
+}
+
+/* --- главный экран: строки поднимаются одна за другой --- */
+.hero-copy > *,
+.js .hero-copy > * {
+  animation: heroRise var(--mo-xl) var(--mo-ease) both;
+}
+.hero-copy > *:nth-child(1),
+.js .hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+.hero-copy > *:nth-child(2),
+.js .hero-copy > *:nth-child(2) { animation-delay: 120ms; }
+.hero-copy > *:nth-child(3),
+.js .hero-copy > *:nth-child(3) { animation-delay: 210ms; }
+.hero-copy > *:nth-child(4),
+.js .hero-copy > *:nth-child(4) { animation-delay: 300ms; }
+.hero-copy > *:nth-child(5),
+.js .hero-copy > *:nth-child(5) { animation-delay: 390ms; }
+.hero-copy > *:nth-child(6),
+.js .hero-copy > *:nth-child(6) { animation-delay: 470ms; }
+@keyframes heroRise {
+  from { opacity: 0; transform: translate3d(0, 30px, 0); filter: blur(7px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+/* пока играет заставка первого захода, текст героя ждёт своей очереди */
+html.intro-on .hero-copy > * { animation-play-state: paused; }
+
+/* сцена справа входит чуть позже текста, с пружиной */
+.hero-scene.is-ready .hero-perch { animation: sceneIn var(--mo-xl) var(--mo-spring) 160ms both; }
+.hero-scene.is-ready .hero-fuggler { transition-timing-function: var(--mo-spring); }
+@keyframes sceneIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- кнопки: подъём при наведении, «нажатие» при клике --- */
+.button {
+  transition:
+    transform var(--mo-sm) var(--mo-ease),
+    box-shadow var(--mo-sm) var(--mo-ease),
+    background-color var(--mo-sm) var(--mo-ease),
+    border-color var(--mo-sm) var(--mo-ease),
+    color var(--mo-sm) var(--mo-ease);
+}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(0) scale(0.98); transition-duration: var(--mo-xs); }
+.button::after { transition: transform var(--mo-lg) var(--mo-ease); }
+
+/* --- карточки-ссылки: единый подъём и подсветка контура --- */
+.offer-card,
+.category-card,
+.work-card,
+.post-card,
+.tool-card,
+a.card--link {
+  transition:
+    transform var(--mo-md) var(--mo-ease),
+    box-shadow var(--mo-md) var(--mo-ease),
+    border-color var(--mo-md) var(--mo-ease);
+}
+.offer-card:hover,
+.category-card:hover,
+.work-card:hover,
+.post-card:hover,
+.tool-card:hover,
+a.card--link:hover { transform: translateY(-4px); }
+.offer-card:active,
+.category-card:active,
+.work-card:active,
+.post-card:active,
+.tool-card:active,
+a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo-xs); }
+
+/* --- плашки, табы и фильтры: короткий отклик на нажатие --- */
+.pill,
+.filter-button,
+.catalog-tab,
+.swipe-dot,
+.theme-toggle,
+.menu-toggle { transition: transform var(--mo-sm) var(--mo-ease), background-color var(--mo-sm) var(--mo-ease), color var(--mo-sm) var(--mo-ease), border-color var(--mo-sm) var(--mo-ease); }
+.pill:active,
+.filter-button:active,
+.catalog-tab:active,
+.swipe-dot:active,
+.theme-toggle:active,
+.menu-toggle:active { transform: scale(0.96); }
+
+/* --- ссылки со стрелкой: стрелка уезжает и возвращается --- */
+.link-arrow::after { transition: transform var(--mo-sm) var(--mo-ease); }
+.link-arrow:hover::after { transform: translateX(4px); }
+
+/* если браузер умеет View Transitions, отдельная анимация main не нужна */
+@supports (view-transition-name: none) {
+  .js main { animation: none; }
+}
+
+/* --- переход между страницами: короткое растворение --- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtFadeOut var(--mo-sm) var(--mo-ease-in-out) both; }
+::view-transition-new(root) { animation: vtFadeIn var(--mo-md) var(--mo-ease) both; }
+@keyframes vtFadeOut { to { opacity: 0; } }
+@keyframes vtFadeIn { from { opacity: 0; } }
+
+/* --- уважение к настройке «меньше движения» --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.motion-on [data-reveal]:not(.is-in) { opacity: 1 !important; transform: none !important; }
+  .hero-scene.is-ready .hero-perch { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

@@ -98,7 +98,13 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
         const root = document.documentElement;
         root.classList.add('js');
         // сразу включаем режим анимаций, чтобы блоки не мигали до появления
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion-on');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('motion-on');
+          // страховка: если motion.js не загрузился, блоки не остаются невидимыми
+          window.setTimeout(() => {
+            if (!window.__rfMotion) root.classList.remove('motion-on');
+          }, 2500);
+        }
         // тёмная тема — по умолчанию для всех, светлая включается переключателем
         let theme = null;
         try { theme = localStorage.getItem('theme'); } catch (e) {}

@@ -71,8 +71,8 @@ const blocks = [
   { id: 'nav', from: 2, x: 0, y: 0, w: 12, h: 0.9 },
   { id: 'hero', from: 2, x: 0, y: 1.3, w: 7.3, h: 3.0 },
   { id: 'aside', from: 3, x: 7.7, y: 1.3, w: 4.3, h: 3.0 },
-  { id: 'cards', from: 2, x: 0, y: 4.6, w: 7.3, h: 1.9 },
-  { id: 'form', from: 4, x: 7.7, y: 4.6, w: 4.3, h: 1.9 },
+  { id: 'cards', from: 2, x: 0, y: 4.6, w: 7.3, h: 2.3 },
+  { id: 'form', from: 4, x: 7.7, y: 4.6, w: 4.3, h: 2.3 },
 ];
 ---
 
@@ -149,19 +149,48 @@ const blocks = [
                         )}
                         {block.id === 'hero' && (
                           <>
-                            <span class="b-eyebrow" />
-                            <span class="b-title" />
-                            <span class="b-title b-title--short" />
-                            <span class="b-line" />
-                            <span class="b-btn" />
+                            <img
+                              class="b-photo"
+                              src="/demo-kaskad.webp"
+                              alt=""
+                              width="1248"
+                              height="832"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span class="b-hero-text">
+                              <span class="b-eyebrow" />
+                              <span class="b-title" />
+                              <span class="b-title b-title--short" />
+                              <span class="b-btn" />
+                            </span>
                           </>
                         )}
-                        {block.id === 'aside' && <span class="b-shape" />}
+                        {block.id === 'aside' && (
+                          <img
+                            class="b-photo"
+                            src="/demo-aurora-set.webp"
+                            alt=""
+                            width="1248"
+                            height="832"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
                         {block.id === 'cards' && (
                           <>
-                            <span class="b-card" />
-                            <span class="b-card" />
-                            <span class="b-card" />
+                            <span class="b-card">
+                              <img class="b-thumb" src="/svechi-item-2.webp" alt="" loading="lazy" decoding="async" />
+                              <span class="b-card-line" />
+                            </span>
+                            <span class="b-card">
+                              <img class="b-thumb" src="/aqua-item-1.webp" alt="" loading="lazy" decoding="async" />
+                              <span class="b-card-line" />
+                            </span>
+                            <span class="b-card">
+                              <img class="b-thumb" src="/nord-hero.webp" alt="" loading="lazy" decoding="async" />
+                              <span class="b-card-line" />
+                            </span>
                           </>
                         )}
                         {block.id === 'form' && (
@@ -180,6 +209,16 @@ const blocks = [
                           <span class="bo-row"><b>Задача</b>Заявки с сайта</span>
                           <span class="bo-row"><b>Аудитория</b>Малый бизнес</span>
                           <span class="bo-row"><b>Сроки</b>3–4 недели</span>
+                        </div>
+                      )
+                    }
+                    {
+                      i === 1 && (
+                        <div class="build-overlay build-map">
+                          <span class="bo-grid">
+                            <i /><i /><i /><i /><i /><i />
+                          </span>
+                          карта · 6 блоков
                         </div>
                       )
                     }

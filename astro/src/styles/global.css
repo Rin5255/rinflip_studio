@@ -2169,7 +2169,7 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+  transition: opacity 0.26s var(--ease), transform 0.32s var(--ease);
 }
 .stage-copy-item.is-active { opacity: 1; visibility: visible; transform: none; }
 
@@ -2226,7 +2226,7 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
   opacity: 0; transform: scale(1.02) translateY(8px); filter: blur(8px);
-  transition: opacity 0.45s var(--ease), transform 0.65s var(--ease), filter 0.4s var(--ease);
+  transition: opacity 0.3s var(--ease), transform 0.42s var(--ease), filter 0.28s var(--ease);
   pointer-events: none;
 }
 .stage-slide.is-active { opacity: 1; transform: none; filter: none; pointer-events: auto; }
@@ -2271,7 +2271,7 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
   border-radius: 9px;
   background: transparent;
   overflow: hidden;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .b-nav { display: flex; align-items: center; gap: 5px; padding: 0 9px; }
 .b-hero { display: flex; align-items: center; padding: 0; }
@@ -2296,7 +2296,7 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; border-radius: inherit;
   filter: grayscale(1) opacity(0.35);
-  transition: filter 0.6s var(--ease), opacity 0.5s var(--ease);
+  transition: filter 0.42s var(--ease), opacity 0.34s var(--ease);
 }
 .b-hero-text {
   position: relative; z-index: 1;
@@ -2314,7 +2314,7 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
 .b-thumb {
   width: 100%; height: 100%; object-fit: cover;
   filter: grayscale(1) opacity(0.3);
-  transition: filter 0.6s var(--ease), opacity 0.5s var(--ease);
+  transition: filter 0.42s var(--ease), opacity 0.34s var(--ease);
 }
 .b-card-line { height: 5px; margin: 5px 6px; border-radius: 3px; background: #cfdcec; }
 
@@ -2386,47 +2386,47 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
 @keyframes stageCopyIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes barsGrow { from { transform: scaleY(0.05); opacity: 0.3; } to { transform: scaleY(1); opacity: 1; } }
 
-.stage-slide.is-active .b:not(.is-slot) { animation: blockDrop 0.5s cubic-bezier(0.2, 0.85, 0.3, 1) both; }
-.stage-slide.is-active .b-nav { animation-delay: 0.04s; }
-.stage-slide.is-active .b-hero { animation-delay: 0.1s; }
-.stage-slide.is-active .b-aside { animation-delay: 0.16s; }
-.stage-slide.is-active .b-cards { animation-delay: 0.2s; }
-.stage-slide.is-active .b-form { animation-delay: 0.26s; }
-.stage-slide.is-active .b-foot { animation-delay: 0.3s; }
+.stage-slide.is-active .b:not(.is-slot) { animation: blockDrop 0.38s cubic-bezier(0.2, 0.85, 0.3, 1) both; }
+.stage-slide.is-active .b-nav { animation-delay: 0.027s; }
+.stage-slide.is-active .b-hero { animation-delay: 0.068s; }
+.stage-slide.is-active .b-aside { animation-delay: 0.109s; }
+.stage-slide.is-active .b-cards { animation-delay: 0.136s; }
+.stage-slide.is-active .b-form { animation-delay: 0.177s; }
+.stage-slide.is-active .b-foot { animation-delay: 0.204s; }
 
 .stage-slide.is-active .b-title,
 .stage-slide.is-active .b-btn,
 .stage-slide.is-active .b-eyebrow,
 .stage-slide.is-active .b-field,
 .stage-slide.is-active .b-submit,
-.stage-slide.is-active .b-card { animation: stagePop 0.45s var(--ease) both; }
-.stage-slide.is-active .b-card:nth-child(1) { animation-delay: 0.26s; }
-.stage-slide.is-active .b-card:nth-child(2) { animation-delay: 0.32s; }
-.stage-slide.is-active .b-card:nth-child(3) { animation-delay: 0.38s; }
-.stage-slide.is-active .b-btn { animation-delay: 0.3s; }
-.stage-slide.is-active .b-field:nth-child(1) { animation-delay: 0.32s; }
-.stage-slide.is-active .b-field:nth-child(2) { animation-delay: 0.38s; }
-.stage-slide.is-active .b-submit { animation-delay: 0.44s; }
-.stage-slide.is-active .b-shape { animation: stagePop 0.6s var(--ease) both 0.22s; }
+.stage-slide.is-active .b-card { animation: stagePop 0.32s var(--ease) both; }
+.stage-slide.is-active .b-card:nth-child(1) { animation-delay: 0.177s; }
+.stage-slide.is-active .b-card:nth-child(2) { animation-delay: 0.218s; }
+.stage-slide.is-active .b-card:nth-child(3) { animation-delay: 0.258s; }
+.stage-slide.is-active .b-btn { animation-delay: 0.204s; }
+.stage-slide.is-active .b-field:nth-child(1) { animation-delay: 0.218s; }
+.stage-slide.is-active .b-field:nth-child(2) { animation-delay: 0.258s; }
+.stage-slide.is-active .b-submit { animation-delay: 0.299s; }
+.stage-slide.is-active .b-shape { animation: stagePop 0.42s var(--ease) both 0.16s; }
 
-.stage-slide.is-active .build-overlay { animation: stagePop 0.5s var(--ease) both 0.3s; }
-.stage-slide.is-active .build-chart i { animation: barsGrow 0.6s var(--ease) both; }
-.stage-slide.is-active .build-chart i:nth-child(1) { animation-delay: 0.34s; }
-.stage-slide.is-active .build-chart i:nth-child(2) { animation-delay: 0.4s; }
-.stage-slide.is-active .build-chart i:nth-child(3) { animation-delay: 0.46s; }
-.stage-slide.is-active .build-chart i:nth-child(4) { animation-delay: 0.52s; }
-.stage-slide.is-active .build-chart i:nth-child(5) { animation-delay: 0.58s; }
-.stage-slide.is-active .build-chart i:nth-child(6) { animation-delay: 0.64s; }
+.stage-slide.is-active .build-overlay { animation: stagePop 0.34s var(--ease) both 0.22s; }
+.stage-slide.is-active .build-chart i { animation: barsGrow 0.42s var(--ease) both; }
+.stage-slide.is-active .build-chart i:nth-child(1) { animation-delay: 0.231s; }
+.stage-slide.is-active .build-chart i:nth-child(2) { animation-delay: 0.272s; }
+.stage-slide.is-active .build-chart i:nth-child(3) { animation-delay: 0.313s; }
+.stage-slide.is-active .build-chart i:nth-child(4) { animation-delay: 0.354s; }
+.stage-slide.is-active .build-chart i:nth-child(5) { animation-delay: 0.394s; }
+.stage-slide.is-active .build-chart i:nth-child(6) { animation-delay: 0.435s; }
 
 .stage-copy-item.is-active .stage-meta,
 .stage-copy-item.is-active .stage-title,
 .stage-copy-item.is-active .stage-text,
-.stage-copy-item.is-active .stage-points li { animation: stageCopyIn 0.5s var(--ease) both; }
-.stage-copy-item.is-active .stage-title { animation-delay: 0.04s; }
-.stage-copy-item.is-active .stage-text { animation-delay: 0.08s; }
-.stage-copy-item.is-active .stage-points li:nth-child(1) { animation-delay: 0.13s; }
-.stage-copy-item.is-active .stage-points li:nth-child(2) { animation-delay: 0.19s; }
-.stage-copy-item.is-active .stage-points li:nth-child(3) { animation-delay: 0.25s; }
+.stage-copy-item.is-active .stage-points li { animation: stageCopyIn 0.34s var(--ease) both; }
+.stage-copy-item.is-active .stage-title { animation-delay: 0.027s; }
+.stage-copy-item.is-active .stage-text { animation-delay: 0.054s; }
+.stage-copy-item.is-active .stage-points li:nth-child(1) { animation-delay: 0.088s; }
+.stage-copy-item.is-active .stage-points li:nth-child(2) { animation-delay: 0.129s; }
+.stage-copy-item.is-active .stage-points li:nth-child(3) { animation-delay: 0.17s; }
 
 /* нижняя панель: стрелки, сегменты, пауза */
 .stage-bar {

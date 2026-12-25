@@ -204,7 +204,7 @@
 
   const syncSnowButton = () => {
     if (!snowToggle) return;
-    const on = store.get('snow') === 'on' && !reduceMotion.matches;
+    const on = store.get('snow') !== 'off' && !reduceMotion.matches;
     snowToggle.setAttribute('aria-pressed', String(on));
     snowToggle.textContent = on ? 'Снег включён' : 'Снег выключен';
   };
@@ -212,7 +212,7 @@
   if (snowToggle) {
     syncSnowButton();
     snowToggle.addEventListener('click', () => {
-      const on = store.get('snow') !== 'on';
+      const on = store.get('snow') === 'off';
       store.set('snow', on ? 'on' : 'off');
       if (on) startSnow();
       else stopSnow();
@@ -220,8 +220,9 @@
     });
   }
 
-  // снег теперь по желанию: по умолчанию выключен, чтобы страница не тратила кадры
-  if (snowCanvas && store.get('snow') === 'on') startSnow();
+  // снег идёт сразу, как только страница открылась; выключается кнопкой в футере
+  // и остаётся выключенным, пока посетитель не включит его снова
+  if (snowCanvas && store.get('snow') !== 'off') startSnow();
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
@@ -233,14 +234,14 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (snowRunning) stopSnow();
-    } else if (snowToggle && store.get('snow') === 'on') {
+    } else if (snowToggle && store.get('snow') !== 'off') {
       startSnow();
     }
   });
 
   reduceMotion.addEventListener?.('change', () => {
     if (reduceMotion.matches) stopSnow();
-    else if (snowToggle && store.get('snow') === 'on') startSnow();
+    else if (snowToggle && store.get('snow') !== 'off') startSnow();
     syncSnowButton();
   });
 

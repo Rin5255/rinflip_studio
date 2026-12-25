@@ -416,6 +416,12 @@ html.intro-on .to-top { opacity: 0; pointer-events: none; }
 .section--soft .card { background: var(--card); }
 .media-card { padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-sm); }
 .media-card img { width: 100%; height: 100%; object-fit: cover; }
+/* текстовые секции без картинок: две колонки, список справа */
+.text-column { max-width: 860px; }
+.text-column .lead { max-width: 70ch; }
+.split--text { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: start; }
+.split--text .feature-list--spaced { margin: 6px 0 0; }
+.split--text p.small.muted { margin: 16px 0 0; }
 .feature-list--spaced { margin: 20px 0 24px; }
 
 .benefit { display: grid; gap: 10px; padding: clamp(20px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }

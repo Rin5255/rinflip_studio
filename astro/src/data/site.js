@@ -2,7 +2,7 @@
 // Меняя контакт или ключ формы здесь, вы меняете их на всех страницах сразу.
 
 export const SITE = {
-  name: 'RinFlip Studio',
+  name: 'Rin Studio',
   tagline: 'Сервисы для бизнеса',
   url: 'https://rinflipstudio.ru',
   lang: 'ru',
@@ -25,8 +25,8 @@ export const SITE = {
   form: {
     endpoint: 'https://api.web3forms.com/submit',
     key: '4f6eaf3a-407c-451c-8f2c-699de6478cec',
-    subject: 'Заявка с сайта RinFlip Studio',
-    mortgageSubject: 'Заявка на страхование ипотеки — RinFlip Studio',
+    subject: 'Заявка с сайта Rin Studio',
+    mortgageSubject: 'Заявка на страхование ипотеки — Rin Studio',
   },
   metrika: {
     id: 115286351,

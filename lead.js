@@ -4,7 +4,7 @@
 
   const ENDPOINT = 'https://api.web3forms.com/submit';
   const ACCESS_KEY = '4f6eaf3a-407c-451c-8f2c-699de6478cec';
-  const SUBJECT = 'Запрос чек-листа — RinFlip Studio';
+  const SUBJECT = 'Запрос чек-листа — Rin Studio';
 
   document.querySelectorAll('[data-lead-form]').forEach((form) => {
     const status = form.querySelector('[data-lead-status]');
@@ -47,7 +47,7 @@
           body: JSON.stringify({
             access_key: ACCESS_KEY,
             subject: SUBJECT,
-            from_name: 'RinFlip Studio',
+            from_name: 'Rin Studio',
             name: 'Запрос чек-листа',
             contact: email,
             message: `Просит чек-лист.\nПочта: ${email}\nЭтап: ${stage || 'не указан'}`,

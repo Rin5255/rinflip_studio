@@ -18,7 +18,7 @@ const posts = [...BLOG].sort((a, b) => (a.date < b.date ? 1 : -1));
 const listLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Блог RinFlip Studio',
+  name: 'Блог Rin Studio',
   url: `${SITE.url}/blog/`,
   inLanguage: 'ru-RU',
   blogPost: posts.map((post) => ({

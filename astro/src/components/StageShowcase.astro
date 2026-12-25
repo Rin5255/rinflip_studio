@@ -1,0 +1,258 @@
+---
+// Анимированная витрина этапов работы: слева — текст шага, справа — экран,
+// который переключается как в шоуруме. Скрипт — /stages.js, стили — раздел 18.
+interface Props {
+  note?: string;
+}
+const { note } = Astro.props;
+
+const steps = [
+  {
+    num: '01',
+    title: 'Бриф',
+    tag: 'обсуждаем',
+    text: 'Разбираем задачу, аудиторию и то, что должно считаться результатом.',
+    points: [
+      'Цель сайта и что считаем результатом',
+      'Что уже есть: тексты, фото, логотип',
+      'Домен, оплата и интеграции, которые нужны',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Структура',
+    tag: 'проектируем',
+    text: 'Собираем карту страниц и прототип: что видит человек и что делает дальше.',
+    points: [
+      'Карта страниц и путь до заявки',
+      'Прототип ключевых экранов без графики',
+      'Список интеграций: формы, оплата, аналитика',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Дизайн',
+    tag: 'рисуем',
+    text: 'Отрисовываем ключевые экраны, согласуем стиль и детали.',
+    points: [
+      'Палитра, типографика и стиль кнопок',
+      'Экраны для десктопа и телефона',
+      'Согласование на макетах, а не на словах',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Сборка',
+    tag: 'собираем',
+    text: 'Верстаем адаптивно, подключаем формы, оплату и аналитику.',
+    points: [
+      'Адаптивная вёрстка и проверка на реальных экранах',
+      'Формы, оплата, уведомления о заявках',
+      'SEO-основа: заголовки, микроразметка, sitemap',
+    ],
+  },
+  {
+    num: '05',
+    title: 'Запуск',
+    tag: 'запускаем',
+    text: 'Проверяем ссылки, формы и скорость, переносим на домен и хостинг.',
+    points: [
+      'Проверка ссылок, форм и скорости загрузки',
+      'Домен, HTTPS и счётчик аналитики',
+      'Подсказки, как обновлять тексты самим',
+    ],
+  },
+];
+---
+
+<section class="section stages" aria-labelledby="stages-title" data-stages>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="stages-title">Этапы работы</h2>
+        <p>
+          Пять шагов от брифа до запуска. Переключайте сами или дайте показать — на каждом шаге видно, что происходит
+          с сайтом.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-copy">
+        <div class="stage-copy-stack">
+          {
+            steps.map((step, i) => (
+              <div class:list={['stage-copy-item', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
+                <div class="stage-meta">
+                  <span class="stage-count">
+                    <b>{step.num}</b>
+                    <i>/ 05</i>
+                  </span>
+                  <span class="stage-tag">{step.tag}</span>
+                </div>
+                <h3 class="stage-title">{step.title}</h3>
+                <p class="stage-text">{step.text}</p>
+                <ul class="stage-points">
+                  {step.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <a class="link-arrow stage-link" href="/contacts/">Обсудить проект</a>
+      </div>
+
+      <div
+        class="stage-view"
+        data-stage-view
+        tabindex="0"
+        role="group"
+        aria-roledescription="карусель"
+        aria-label="Этапы работы над сайтом"
+      >
+        <div class="stage-screen">
+          <div class="stage-slide is-active" data-slide="0" aria-hidden="false">
+            <div class="stage-chrome"><i></i><i></i><i></i><span>бриф на сайт</span></div>
+            <div class="stage-body">
+              <div class="mock mock-brief">
+                <div class="mock-doc">
+                  <div class="mock-doc-head"><span class="mock-mark">R</span> Бриф · Rin Studio</div>
+                  <div class="mock-row"><span>Задача</span><b>Заявки с сайта</b></div>
+                  <div class="mock-row"><span>Аудитория</span><b>Малый бизнес</b></div>
+                  <div class="mock-row"><span>Материалы</span><b>Логотип и фото</b></div>
+                  <div class="mock-row"><span>Сроки</span><b>3–4 недели</b></div>
+                </div>
+                <ul class="mock-checks">
+                  <li>Цель и метрика</li>
+                  <li>Формы и цели</li>
+                  <li>Оплата</li>
+                  <li>Аналитика</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-slide" data-slide="1" aria-hidden="true">
+            <div class="stage-chrome"><i></i><i></i><i></i><span>прототип</span></div>
+            <div class="stage-body">
+              <div class="mock mock-wire">
+                <div class="wire-nav"><i></i><i></i><i></i><i></i></div>
+                <div class="wire-hero">
+                  <span class="wire-h1"></span>
+                  <span class="wire-line"></span>
+                  <span class="wire-line wire-line--short"></span>
+                  <span class="wire-btn"></span>
+                </div>
+                <div class="wire-grid"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-slide" data-slide="2" aria-hidden="true">
+            <div class="stage-chrome"><i></i><i></i><i></i><span>дизайн</span></div>
+            <div class="stage-body">
+              <div class="mock mock-design">
+                <div class="design-palette">
+                  <i style="--c:#0f172a"></i>
+                  <i style="--c:#0ea5e9"></i>
+                  <i style="--c:#7dd3fc"></i>
+                  <i style="--c:#f7c948"></i>
+                  <i style="--c:#e9effa"></i>
+                </div>
+                <div class="design-type">
+                  <b>Aa</b>
+                  <span>Inter · 60 / 32 / 16</span>
+                </div>
+                <div class="design-card">
+                  <span class="dc-eyebrow"></span>
+                  <span class="dc-title"></span>
+                  <span class="dc-line"></span>
+                  <span class="dc-line dc-line--short"></span>
+                  <span class="dc-btn"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-slide" data-slide="3" aria-hidden="true">
+            <div class="stage-chrome"><i></i><i></i><i></i><span>сборка</span></div>
+            <div class="stage-body">
+              <div class="mock mock-build">
+                <div class="mock-code">
+                  <span class="ln"><em>1</em><i>&lt;form</i> action=<b>"/lead"</b><i>&gt;</i></span>
+                  <span class="ln"><em>2</em>  <i>&lt;input</i> name=<b>"name"</b> <i>/&gt;</i></span>
+                  <span class="ln"><em>3</em>  <i>&lt;input</i> name=<b>"phone"</b> <i>/&gt;</i></span>
+                  <span class="ln"><em>4</em>  <i>&lt;button&gt;</i>Отправить<i>&lt;/button&gt;</i></span>
+                  <span class="ln"><em>5</em><i>&lt;/form&gt;</i></span>
+                </div>
+                <div class="mock-panel">
+                  <div class="panel-field">Имя</div>
+                  <div class="panel-field">Телефон</div>
+                  <div class="panel-btn">Отправить</div>
+                  <div class="panel-chips"><span>Формы</span><span>Оплата</span><span>Метрика</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-slide" data-slide="4" aria-hidden="true">
+            <div class="stage-chrome"><i></i><i></i><i></i><span>rin-studio.ru</span></div>
+            <div class="stage-body">
+              <div class="mock mock-launch">
+                <div class="launch-chart">
+                  <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:70%"></i
+                  ><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:100%"></i>
+                </div>
+                <ul class="launch-checks">
+                  <li>Ссылки и формы</li>
+                  <li>Скорость и мобильные</li>
+                  <li>Домен и HTTPS</li>
+                </ul>
+                <div class="launch-toast">Новая заявка · только что</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-bar">
+      <button class="stage-arrow" type="button" data-stage-prev aria-label="Предыдущий этап">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+
+      <div class="stage-track">
+        <span class="stage-edge" aria-hidden="true">01</span>
+        <div class="stage-segs">
+          {
+            steps.map((step, i) => (
+              <button
+                class="stage-seg"
+                type="button"
+                data-stage-jump={i}
+                aria-label={`Этап ${step.num}: ${step.title}`}
+                aria-current={i === 0 ? 'true' : 'false'}
+              >
+                <i></i>
+              </button>
+            ))
+          }
+        </div>
+        <span class="stage-edge" aria-hidden="true">05</span>
+      </div>
+
+      <button class="stage-arrow stage-arrow--play" type="button" data-stage-play aria-label="Пауза" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-play-icon>
+          <path d="M9 6v12M15 6v12" />
+        </svg>
+      </button>
+
+      <button class="stage-arrow" type="button" data-stage-next aria-label="Следующий этап">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    {note && <p class="small muted mt-lg">{note}</p>}
+  </div>
+</section>
+
+<script is:inline src="/stages.js" defer></script>

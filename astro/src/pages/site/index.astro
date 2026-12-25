@@ -6,6 +6,7 @@ import DemoCard from '../../components/DemoCard.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import StageShowcase from '../../components/StageShowcase.astro';
 import { SITE_PAGE } from '../../data/content.js';
 import { DEMOS } from '../../data/works.js';
 import { faq } from '../../data/faq.js';
@@ -152,26 +153,7 @@ const breadcrumbsLd = {
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Этапы работы</h2>
-          <p>Пять шагов от брифа до запуска. На каждом этапе видно, что уже сделано и что дальше.</p>
-        </div>
-      </div>
-      <div class="grid grid-3">
-        {page.process.map((item) => (
-          <article class="card">
-            <span class="card-icon">{item.step}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </article>
-        ))}
-      </div>
-      <p class="small muted mt-lg">{page.pricing}</p>
-    </div>
-  </section>
+  <StageShowcase note={page.pricing} />
 
   <section class="section section--soft">
     <div class="container">

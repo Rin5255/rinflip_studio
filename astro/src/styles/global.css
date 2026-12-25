@@ -274,7 +274,7 @@ p:last-child { margin-bottom: 0; }
 .hero-facts li { display: grid; gap: 2px; }
 .hero-facts strong { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.03em; }
 .hero-facts span { color: var(--muted); font-size: 12.5px; }
-.hero-scene { position: relative; display: grid; justify-items: center; align-content: center; min-height: clamp(300px, 40vw, 420px); }
+.hero-scene { --fuggler-size: clamp(74px, 8vw, 96px); --fuggler-sink: 48px; position: relative; display: grid; justify-items: center; align-content: center; min-height: clamp(300px, 40vw, 420px); }
 .hero-perch {
   position: relative; width: min(240px, 56vw); aspect-ratio: 1;
   display: grid; place-items: center; transition: opacity 0.3s var(--ease);
@@ -285,8 +285,11 @@ p:last-child { margin-bottom: 0; }
   animation: flakeTurn 44s linear infinite;
 }
 .hero-fuggler {
-  position: relative; z-index: 2; width: clamp(74px, 8vw, 96px);
-  margin-bottom: 0; padding: 0; border: 0; background: none;
+  /* сидит сверху снежинки: низ талисмана заходит на её верхний край */
+  position: absolute; left: 50%; bottom: 100%; z-index: 3;
+  width: var(--fuggler-size);
+  margin: 0 0 calc(var(--fuggler-sink) * -1) calc(var(--fuggler-size) / -2);
+  padding: 0; border: 0; background: none;
   opacity: 0; transform: translateY(8px) scale(0.94); pointer-events: none;
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
@@ -716,9 +719,14 @@ html.intro-on .to-top { opacity: 0; pointer-events: none; }
   font-size: 12.5px; color: var(--muted);
 }
 .cookie-notice.is-visible { display: flex; }
-.cookie-notice p { margin: 0; flex: 1 1 320px; }
+.cookie-text { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.cookie-text p { margin: 0; }
+.cookie-title {
+  color: var(--text); font-size: 11px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
 .cookie-notice a { color: var(--brand-ink); text-decoration: underline; }
-.cookie-actions { display: flex; gap: 8px; }
+.cookie-actions { display: flex; gap: 8px; flex: 0 0 auto; align-self: center; }
 
 /* 16. Адаптив ------------------------------------------------------------- */
 @media (max-width: 1080px) {
@@ -733,9 +741,8 @@ html.intro-on .to-top { opacity: 0; pointer-events: none; }
   .main-nav { display: none; }
   .mobile-nav { display: block; }
   .hero-inner { grid-template-columns: 1fr; }
-  .hero-scene { order: -1; min-height: 0; padding-block: 6px 2px; }
+  .hero-scene { --fuggler-size: 74px; --fuggler-sink: 33px; order: -1; min-height: 0; padding-block: 30px 2px; }
   .hero-perch { width: min(156px, 42vw); }
-  .hero-fuggler { width: 74px; }
   .hero-copy h1 { max-width: 20ch; }
   .split { grid-template-columns: 1fr; }
   .contact-layout { grid-template-columns: 1fr; }
@@ -764,7 +771,7 @@ html.intro-on .to-top { opacity: 0; pointer-events: none; }
 @media (max-width: 520px) {
   .grid-3, .grid-4, .steps, .soon-list, .stats-row { grid-template-columns: 1fr; }
   /* в колонке flex-basis задаёт высоту: без этого плашка вырастала на весь экран */
-  .cookie-notice p { flex: 0 0 auto; }
+  .cookie-text { flex: 0 0 auto; }
   .hero { padding-block: 18px 8px; }
   .hero-actions .button { width: 100%; }
   .cookie-notice { flex-direction: column; align-items: stretch; text-align: left; }

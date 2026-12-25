@@ -2222,6 +2222,58 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
 }
 .stage-view:hover .stage-screen { transform: translateY(-3px); }
 
+/* объёмные фигуры вокруг экрана: сфера, куб и тор */
+.obj { position: absolute; z-index: 3; pointer-events: none; }
+.obj--sphere {
+  top: -22px; right: -26px; width: 76px; height: 76px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #fffaf0 0%, #f1e3c5 13%, #cba96b 45%, #8a6a33 73%, #46351a 100%);
+  box-shadow:
+    inset -10px -12px 20px rgba(46, 32, 10, 0.45),
+    inset 7px 9px 16px rgba(255, 255, 255, 0.38),
+    0 20px 34px rgba(0, 0, 0, 0.34);
+  animation: objFloat 9s ease-in-out infinite;
+}
+.obj--cube {
+  right: -24px; bottom: 13%; width: 40px; height: 46px;
+  animation: objFloatSlow 12s ease-in-out infinite;
+}
+.obj--cube .f { position: absolute; inset: 0; }
+.obj--cube .f1 { clip-path: polygon(50% 0%, 100% 25%, 50% 50%, 0% 25%); background: linear-gradient(160deg, #fdf6e8, #e6d6b2); }
+.obj--cube .f2 { clip-path: polygon(0% 25%, 50% 50%, 50% 100%, 0% 75%); background: linear-gradient(200deg, #cbb68b, #8b744a); }
+.obj--cube .f3 { clip-path: polygon(100% 25%, 50% 50%, 50% 100%, 100% 75%); background: linear-gradient(160deg, #bda472, #6a5430); }
+.obj--ring {
+  left: -18px; top: -20px; width: 66px; height: 66px; border-radius: 50%;
+  background: conic-gradient(from 190deg, #6b5228, #f0e0bd, #b08d4f, #7a5f2c, #e8d5ab, #6b5228);
+  -webkit-mask: radial-gradient(closest-side, transparent 54%, #000 55%);
+  mask: radial-gradient(closest-side, transparent 54%, #000 55%);
+  animation: objRing 14s ease-in-out infinite;
+}
+@keyframes objFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes objFloatSlow {
+  0%, 100% { transform: translateY(5px) rotate(2deg); }
+  50% { transform: translateY(-9px) rotate(-4deg); }
+}
+@keyframes objRing {
+  0%, 100% { transform: rotateX(56deg) rotateZ(-14deg) translateY(0); }
+  50% { transform: rotateX(56deg) rotateZ(-4deg) translateY(-9px); }
+}
+/* на ноутбуках фигуры подтягиваем внутрь, иначе их срезает край экрана */
+@media (max-width: 1100px) {
+  .obj--ring { display: none; }
+  .obj--sphere { width: 66px; height: 66px; top: -18px; right: -8px; }
+  .obj--cube { right: -10px; bottom: 16%; }
+}
+@media (max-width: 900px) {
+  .obj--cube, .obj--ring { display: none; }
+  .obj--sphere { width: 58px; height: 58px; top: -16px; right: -12px; }
+}
+@media (max-width: 520px) {
+  .obj--sphere { width: 46px; height: 46px; top: -12px; right: -8px; }
+}
+
 .stage-slide {
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
@@ -2319,14 +2371,32 @@ a.card--link:active { transform: translateY(-1px); transition-duration: var(--mo
   opacity: 0.35;
   transition: opacity 0.42s var(--ease);
 }
-.b-seal {
-  position: absolute; inset: 0; display: grid; place-items: center;
+.b-planet { position: absolute; inset: 0; display: grid; place-items: center; }
+.b-planet-core {
+  width: 44%; aspect-ratio: 1; max-width: 54px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, #fff8ea 0%, #f0e2c4 14%, #cba96b 46%, #8a6a33 74%, #493819 100%);
+  box-shadow:
+    inset -6px -8px 14px rgba(46, 32, 10, 0.45),
+    inset 5px 7px 12px rgba(255, 255, 255, 0.32),
+    0 14px 22px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
 }
-.b-seal i {
-  width: 40%; aspect-ratio: 1; max-width: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%;
-  color: rgba(255, 255, 255, 0.55); font-size: 16px;
+.b-planet-ring {
+  position: absolute;
+  width: 84%; max-width: 104px; aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 190deg, #6b5228, #f0e0bd, #b08d4f, #7a5f2c, #e8d5ab, #6b5228);
+  -webkit-mask: radial-gradient(closest-side, transparent 63%, #000 64%);
+  mask: radial-gradient(closest-side, transparent 63%, #000 64%);
+  transform: rotateX(66deg) rotateZ(-14deg);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
 }
+:where(.build--s3, .build--s4, .build--s5) .b-planet-core { opacity: 1; transform: none; }
+:where(.build--s3, .build--s4, .build--s5) .b-planet-ring { opacity: 0.95; }
 
 .b-card {
   position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto;

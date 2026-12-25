@@ -118,6 +118,10 @@ const blocks = [
         aria-roledescription="карусель"
         aria-label="Сборка сайта по этапам"
       >
+        <span class="obj obj--sphere" aria-hidden="true" />
+        <span class="obj obj--cube" aria-hidden="true"><i class="f f1" /><i class="f f2" /><i class="f f3" /></span>
+        <span class="obj obj--ring" aria-hidden="true" />
+
         <div class="stage-screen">
           {
             stages.map((stage, i) => (
@@ -165,7 +169,10 @@ const blocks = [
                         {block.id === 'aside' && (
                           <>
                             <span class="b-aurora" />
-                            <span class="b-seal"><i>R</i></span>
+                            <span class="b-planet">
+                              <span class="b-planet-core" />
+                              <span class="b-planet-ring" />
+                            </span>
                           </>
                         )}
                         {block.id === 'cards' && (

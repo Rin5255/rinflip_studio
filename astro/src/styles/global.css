@@ -1540,11 +1540,15 @@ html.intro-on .hero-copy > * { animation-play-state: paused; }
 .js main { animation: pageIn 0.5s var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* акцентная черта под заголовками секций */
+/* черта под заголовками секций: чёрно-белая, без цветных акцентов */
 .section-head h2 { position: relative; padding-bottom: 14px; }
 .section-head h2::after {
   content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 3px;
-  background: linear-gradient(90deg, #38bdf8 0 62%, #f7c948 62% 100%);
+  background: linear-gradient(
+    90deg,
+    var(--text) 0 62%,
+    color-mix(in srgb, var(--text) 30%, transparent) 62% 100%
+  );
   transform-origin: left; animation: ruleGrow 0.8s var(--ease) both;
 }
 @keyframes ruleGrow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }

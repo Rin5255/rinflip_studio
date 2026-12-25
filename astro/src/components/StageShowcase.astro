@@ -1,12 +1,13 @@
 ---
-// Анимированная витрина этапов работы: слева — текст шага, справа — экран,
-// который переключается как в шоуруме. Скрипт — /stages.js, стили — раздел 18.
+// «Этапы работы» как конструктор: один и тот же макет сайта собирается блок за блоком.
+// Шаг 1 — пустая сетка и бриф, шаг 2 — блоки встают на места, шаг 3 — появляется стиль,
+// шаг 4 — форма заявки, шаг 5 — запуск. Скрипт — /stages.js, стили — раздел 18.
 interface Props {
   note?: string;
 }
 const { note } = Astro.props;
 
-const steps = [
+const stages = [
   {
     num: '01',
     title: 'Бриф',
@@ -22,10 +23,10 @@ const steps = [
     num: '02',
     title: 'Структура',
     tag: 'проектируем',
-    text: 'Собираем карту страниц и прототип: что видит человек и что делает дальше.',
+    text: 'Раскладываем страницу по блокам: что видит человек и что делает дальше.',
     points: [
       'Карта страниц и путь до заявки',
-      'Прототип ключевых экранов без графики',
+      'Блоки будущих экранов без графики',
       'Список интеграций: формы, оплата, аналитика',
     ],
   },
@@ -33,7 +34,7 @@ const steps = [
     num: '03',
     title: 'Дизайн',
     tag: 'рисуем',
-    text: 'Отрисовываем ключевые экраны, согласуем стиль и детали.',
+    text: 'Те же блоки получают стиль: палитру, типографику, кнопки.',
     points: [
       'Палитра, типографика и стиль кнопок',
       'Экраны для десктопа и телефона',
@@ -44,7 +45,7 @@ const steps = [
     num: '04',
     title: 'Сборка',
     tag: 'собираем',
-    text: 'Верстаем адаптивно, подключаем формы, оплату и аналитику.',
+    text: 'Верстаем адаптивно, подключаем форму заявки, оплату и аналитику.',
     points: [
       'Адаптивная вёрстка и проверка на реальных экранах',
       'Формы, оплата, уведомления о заявках',
@@ -63,43 +64,50 @@ const steps = [
     ],
   },
 ];
+
+// Блоки макета: from — шаг, на котором блок встаёт на своё место.
+// Координаты в сетке 12 × 8, чтобы один и тот же макет работал на любой ширине.
+const blocks = [
+  { id: 'nav', from: 2, x: 0, y: 0, w: 12, h: 0.9 },
+  { id: 'hero', from: 2, x: 0, y: 1.3, w: 7.3, h: 3.0 },
+  { id: 'aside', from: 3, x: 7.7, y: 1.3, w: 4.3, h: 3.0 },
+  { id: 'cards', from: 2, x: 0, y: 4.6, w: 7.3, h: 1.9 },
+  { id: 'form', from: 4, x: 7.7, y: 4.6, w: 4.3, h: 1.9 },
+];
 ---
 
-<section class="section stages" aria-labelledby="stages-title" data-stages>
+<section class="section section--tight stages" aria-labelledby="stages-title" data-stages>
   <div class="container">
-    <div class="section-head">
+    <div class="section-head section-head--compact">
       <div>
+        <span class="eyebrow">Конструктор</span>
         <h2 id="stages-title">Этапы работы</h2>
-        <p>
-          Пять шагов от брифа до запуска. Переключайте сами или дайте показать — на каждом шаге видно, что происходит
-          с сайтом.
-        </p>
+        <p>Пять шагов — и сайт собирается блок за блоком. Можно переключать самому или смотреть.</p>
       </div>
     </div>
 
-    <div class="stage">
+    <div class="stage stage--compact">
       <div class="stage-copy">
         <div class="stage-copy-stack">
           {
-            steps.map((step, i) => (
+            stages.map((stage, i) => (
               <div class:list={['stage-copy-item', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
                 <div class="stage-meta">
                   <span class="stage-count">
-                    <b>{step.num}</b>
+                    <b>{stage.num}</b>
                     <i>/ 05</i>
                   </span>
-                  <span class="stage-tag">{step.tag}</span>
+                  <span class="stage-tag">{stage.tag}</span>
                 </div>
-                <h3 class="stage-title">{step.title}</h3>
-                <p class="stage-text">{step.text}</p>
+                <h3 class="stage-title">{stage.title}</h3>
+                <p class="stage-text">{stage.text}</p>
                 <ul class="stage-points">
-                  {step.points.map((point) => <li>{point}</li>)}
+                  {stage.points.map((point) => <li>{point}</li>)}
                 </ul>
               </div>
             ))
           }
         </div>
-        <a class="link-arrow stage-link" href="/contacts/">Обсудить проект</a>
       </div>
 
       <div
@@ -108,110 +116,115 @@ const steps = [
         tabindex="0"
         role="group"
         aria-roledescription="карусель"
-        aria-label="Этапы работы над сайтом"
+        aria-label="Сборка сайта по этапам"
       >
         <div class="stage-screen">
-          <div class="stage-slide is-active" data-slide="0" aria-hidden="false">
-            <div class="stage-chrome"><i></i><i></i><i></i><span>бриф на сайт</span></div>
-            <div class="stage-body">
-              <div class="mock mock-brief">
-                <div class="mock-doc">
-                  <div class="mock-doc-head"><span class="mock-mark">R</span> Бриф · Rin Studio</div>
-                  <div class="mock-row"><span>Задача</span><b>Заявки с сайта</b></div>
-                  <div class="mock-row"><span>Аудитория</span><b>Малый бизнес</b></div>
-                  <div class="mock-row"><span>Материалы</span><b>Логотип и фото</b></div>
-                  <div class="mock-row"><span>Сроки</span><b>3–4 недели</b></div>
+          {
+            stages.map((stage, i) => (
+              <div
+                class:list={['stage-slide', { 'is-active': i === 0 }]}
+                data-slide={i}
+                aria-hidden={i === 0 ? 'false' : 'true'}
+              >
+                <div class="stage-chrome">
+                  <i />
+                  <i />
+                  <i />
+                  <span>{stage.num} · {stage.title.toLowerCase()}</span>
                 </div>
-                <ul class="mock-checks">
-                  <li>Цель и метрика</li>
-                  <li>Формы и цели</li>
-                  <li>Оплата</li>
-                  <li>Аналитика</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+                <div class="stage-body">
+                  <div class:list={['build', `build--s${i + 1}`]}>
+                    {blocks.map((block) => (
+                      <div
+                        class:list={['b', `b-${block.id}`, { 'is-slot': block.from > i + 1 }]}
+                        style={`--x:${block.x};--y:${block.y};--w:${block.w};--h:${block.h}`}
+                      >
+                        {block.id === 'nav' && (
+                          <>
+                            <span class="b-dot" />
+                            <span class="b-pill" />
+                            <span class="b-pill" />
+                            <span class="b-pill b-pill--cta" />
+                          </>
+                        )}
+                        {block.id === 'hero' && (
+                          <>
+                            <span class="b-eyebrow" />
+                            <span class="b-title" />
+                            <span class="b-title b-title--short" />
+                            <span class="b-line" />
+                            <span class="b-btn" />
+                          </>
+                        )}
+                        {block.id === 'aside' && <span class="b-shape" />}
+                        {block.id === 'cards' && (
+                          <>
+                            <span class="b-card" />
+                            <span class="b-card" />
+                            <span class="b-card" />
+                          </>
+                        )}
+                        {block.id === 'form' && (
+                          <>
+                            <span class="b-field" />
+                            <span class="b-field" />
+                            <span class="b-submit" />
+                          </>
+                        )}
+                      </div>
+                    ))}
 
-          <div class="stage-slide" data-slide="1" aria-hidden="true">
-            <div class="stage-chrome"><i></i><i></i><i></i><span>прототип</span></div>
-            <div class="stage-body">
-              <div class="mock mock-wire">
-                <div class="wire-nav"><i></i><i></i><i></i><i></i></div>
-                <div class="wire-hero">
-                  <span class="wire-h1"></span>
-                  <span class="wire-line"></span>
-                  <span class="wire-line wire-line--short"></span>
-                  <span class="wire-btn"></span>
-                </div>
-                <div class="wire-grid"><i></i><i></i><i></i></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-slide" data-slide="2" aria-hidden="true">
-            <div class="stage-chrome"><i></i><i></i><i></i><span>дизайн</span></div>
-            <div class="stage-body">
-              <div class="mock mock-design">
-                <div class="design-palette">
-                  <i style="--c:#0f172a"></i>
-                  <i style="--c:#0ea5e9"></i>
-                  <i style="--c:#7dd3fc"></i>
-                  <i style="--c:#f7c948"></i>
-                  <i style="--c:#e9effa"></i>
-                </div>
-                <div class="design-type">
-                  <b>Aa</b>
-                  <span>Inter · 60 / 32 / 16</span>
-                </div>
-                <div class="design-card">
-                  <span class="dc-eyebrow"></span>
-                  <span class="dc-title"></span>
-                  <span class="dc-line"></span>
-                  <span class="dc-line dc-line--short"></span>
-                  <span class="dc-btn"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-slide" data-slide="3" aria-hidden="true">
-            <div class="stage-chrome"><i></i><i></i><i></i><span>сборка</span></div>
-            <div class="stage-body">
-              <div class="mock mock-build">
-                <div class="mock-code">
-                  <span class="ln"><em>1</em><i>&lt;form</i> action=<b>"/lead"</b><i>&gt;</i></span>
-                  <span class="ln"><em>2</em>  <i>&lt;input</i> name=<b>"name"</b> <i>/&gt;</i></span>
-                  <span class="ln"><em>3</em>  <i>&lt;input</i> name=<b>"phone"</b> <i>/&gt;</i></span>
-                  <span class="ln"><em>4</em>  <i>&lt;button&gt;</i>Отправить<i>&lt;/button&gt;</i></span>
-                  <span class="ln"><em>5</em><i>&lt;/form&gt;</i></span>
-                </div>
-                <div class="mock-panel">
-                  <div class="panel-field">Имя</div>
-                  <div class="panel-field">Телефон</div>
-                  <div class="panel-btn">Отправить</div>
-                  <div class="panel-chips"><span>Формы</span><span>Оплата</span><span>Метрика</span></div>
+                    {
+                      i === 0 && (
+                        <div class="build-overlay build-notes">
+                          <span class="bo-row"><b>Задача</b>Заявки с сайта</span>
+                          <span class="bo-row"><b>Аудитория</b>Малый бизнес</span>
+                          <span class="bo-row"><b>Сроки</b>3–4 недели</span>
+                        </div>
+                      )
+                    }
+                    {
+                      i === 2 && (
+                        <div class="build-overlay build-tokens">
+                          <span class="bo-dots">
+                            <i style="--c:#0f172a" />
+                            <i style="--c:#0ea5e9" />
+                            <i style="--c:#7dd3fc" />
+                            <i style="--c:#f7c948" />
+                          </span>
+                          <span class="bo-type">Aa</span>
+                        </div>
+                      )
+                    }
+                    {
+                      i === 3 && (
+                        <div class="build-overlay build-code">
+                          <span class="bo-code"><em>1</em>&lt;form action="/lead"&gt;</span>
+                          <span class="bo-code"><em>2</em>&lt;input name="phone" /&gt;</span>
+                          <span class="bo-code"><em>3</em>&lt;/form&gt;</span>
+                        </div>
+                      )
+                    }
+                    {
+                      i === 4 && (
+                        <>
+                          <div class="build-overlay build-chart">
+                            <i style="--h:34%" />
+                            <i style="--h:52%" />
+                            <i style="--h:44%" />
+                            <i style="--h:70%" />
+                            <i style="--h:58%" />
+                            <i style="--h:92%" />
+                          </div>
+                          <div class="build-overlay build-toast">Сайт открыт · заявка пришла</div>
+                        </>
+                      )
+                    }
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="stage-slide" data-slide="4" aria-hidden="true">
-            <div class="stage-chrome"><i></i><i></i><i></i><span>rin-studio.ru</span></div>
-            <div class="stage-body">
-              <div class="mock mock-launch">
-                <div class="launch-chart">
-                  <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:70%"></i
-                  ><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:100%"></i>
-                </div>
-                <ul class="launch-checks">
-                  <li>Ссылки и формы</li>
-                  <li>Скорость и мобильные</li>
-                  <li>Домен и HTTPS</li>
-                </ul>
-                <div class="launch-toast">Новая заявка · только что</div>
-              </div>
-            </div>
-          </div>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -225,15 +238,15 @@ const steps = [
         <span class="stage-edge" aria-hidden="true">01</span>
         <div class="stage-segs">
           {
-            steps.map((step, i) => (
+            stages.map((stage, i) => (
               <button
                 class="stage-seg"
                 type="button"
                 data-stage-jump={i}
-                aria-label={`Этап ${step.num}: ${step.title}`}
+                aria-label={`Этап ${stage.num}: ${stage.title}`}
                 aria-current={i === 0 ? 'true' : 'false'}
               >
-                <i></i>
+                <i />
               </button>
             ))
           }
@@ -251,6 +264,7 @@ const steps = [
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
+
     {note && <p class="small muted mt-lg">{note}</p>}
   </div>
 </section>

@@ -1,5 +1,5 @@
 /* Витрина этапов работы (раздел «Этапы работы» на странице «Сайты»).
-   Переключает экраны стрелками, сегментами и свайпом, сама листает раз в 6 секунд.
+   Переключает экраны стрелками, сегментами и свайпом, сама листает раз в 4 секунды.
    Останавливается на наведении, фокусе, скрытой вкладке и при «уменьшить движение». */
 (() => {
   const root = document.querySelector('[data-stages]');
@@ -18,7 +18,7 @@
   const total = slides.length;
   if (!total) return;
 
-  const DURATION = 6200;
+  const DURATION = 4200;
   const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let index = 0;

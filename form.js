@@ -31,7 +31,7 @@
 
   forms.forEach((form) => {
     const accessKey = form.dataset.key || '';
-    const subject = form.dataset.subject || 'Заявка с сайта RinFlip Studio';
+    const subject = form.dataset.subject || 'Заявка с сайта Rin Studio';
     const mortgageSubject = form.dataset.mortgageSubject || 'Заявка на страхование ипотеки';
     const status = form.querySelector('[data-status]');
     const submit = form.querySelector('[data-submit]');
@@ -110,7 +110,7 @@
           body: JSON.stringify({
             access_key: accessKey,
             subject: mortgage ? mortgageSubject : subject,
-            from_name: 'RinFlip Studio',
+            from_name: 'Rin Studio',
             name: String(data.name || '').trim(),
             contact: String(data.contact || '').trim(),
             message: message || 'Без описания',

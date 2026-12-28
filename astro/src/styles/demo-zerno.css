@@ -568,6 +568,8 @@ html { scroll-padding-top: 96px; }
   .zn-hero h1 { font-size: clamp(30px, 8.4vw, 40px); }
   .zn-cards { grid-template-columns: minmax(0, 1fr); }
   .zn-grid2 { grid-template-columns: minmax(0, 1fr); }
+  /* 16px в полях: иначе iOS зумит страницу при фокусе */
+  .zn-field input { font-size: 16px; }
   .zn-foot-grid { grid-template-columns: 1fr; gap: 22px; }
   .zn-sheet { padding: 22px 18px 20px; border-radius: 20px; }
   .zn-head-row { flex-direction: column; align-items: start; gap: 10px; }

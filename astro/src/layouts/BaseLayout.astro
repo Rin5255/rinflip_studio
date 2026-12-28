@@ -149,7 +149,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {!path.startsWith('/works/') && <MobileCta />}
     {!path.startsWith('/works/') && <FuglerGuide />}
     <CookieNotice />
-    <div class="snow-layer" id="snow-layer" hidden aria-hidden="true"><canvas id="snow-canvas"></canvas></div>
+    <div class="snow-layer" id="snow-layer" hidden aria-hidden="true"></div>
     <script is:inline src="/goals.js" defer></script>
     <script is:inline src="/nav.js" defer></script>
     {!path.startsWith('/works/') && <script is:inline src="/fugler.js" defer></script>}

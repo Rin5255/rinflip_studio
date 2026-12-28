@@ -3,33 +3,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/demo-aurora.css';
 import { SITE } from '../../data/site.js';
 
-const scents = [
-  {
-    id: 'north',
-    name: 'Северное сияние',
-    notes: 'мята, хвоя, озоновый ветер',
-    tone: 'radial-gradient(circle at 34% 30%, #b8fff4, #1f9d94)',
-    extra: 0,
-  },
-  {
-    id: 'forest',
-    name: 'Хвойный лес',
-    notes: 'пихта, кедр, дым костра',
-    tone: 'radial-gradient(circle at 34% 30%, #d5ffd9, #2b6a46)',
-    extra: 100,
-  },
-  {
-    id: 'amber',
-    name: 'Тёплый янтарь',
-    notes: 'ваниль, мёд, табак',
-    tone: 'radial-gradient(circle at 34% 30%, #ffe6bb, #b87a2c)',
-    extra: 200,
-  },
+type Scent = {
+  id: string;
+  name: string;
+  notes: string;
+  extra: number;
+  wax: string;
+  glass: string;
+  label: string;
+};
+
+const scents: Scent[] = [
+  { id: 'north', name: 'Северное сияние', notes: 'мята, хвоя, озоновый ветер', extra: 0, wax: '#cfe3da', glass: '#e9dcc7', label: 'Свежесть' },
+  { id: 'forest', name: 'Хвойный лес', notes: 'пихта, кедр, дым костра', extra: 100, wax: '#8aa284', glass: '#e6d8c1', label: 'Лес' },
+  { id: 'amber', name: 'Тёплый янтарь', notes: 'ваниль, мёд, табак', extra: 200, wax: '#e2b478', glass: '#ead4b3', label: 'Тепло' },
 ];
 
 const sizes = [
-  { id: 200, label: '200 мл', hint: '≈ 45 часов горения', price: 2490 },
-  { id: 400, label: '400 мл', hint: '≈ 90 часов горения', price: 3890 },
+  { id: 200, label: '200 мл', hint: '≈ 45 часов горения', price: 2490, tip: '' },
+  { id: 400, label: '400 мл', hint: '≈ 90 часов горения', price: 3890, tip: 'выгоднее на 22 % за час' },
 ];
 
 const reviews = [
@@ -39,9 +31,222 @@ const reviews = [
   { text: 'Доставили за сутки, всё в защитной бумаге. Запах в закрытой коробке — уже половина удовольствия.', name: 'Катя, Сочи' },
 ];
 
+const rub = (n: number) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+
+/* ---------- рисованные иллюстрации ---------- */
+
+const miniJar = (wax: string) => `<svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+  <rect x="13" y="10" width="26" height="34" rx="5" fill="#e6d8c1"/>
+  <rect x="16" y="22" width="20" height="19" rx="3" fill="${wax}"/>
+  <rect x="13" y="7" width="26" height="6" rx="3" fill="#c19a6d"/>
+  <rect x="16" y="14" width="4" height="26" rx="2" fill="#fff" opacity=".3"/>
+</svg>`;
+
+const jarArt = (scent: Scent, title: string) => `<svg viewBox="0 0 300 210" role="img" aria-label="${title}">
+  <ellipse cx="150" cy="184" rx="84" ry="10" fill="#d8c9b1" opacity=".75"/>
+  <rect x="98" y="46" width="104" height="132" rx="14" fill="${scent.glass}"/>
+  <rect x="106" y="90" width="88" height="80" rx="9" fill="${scent.wax}"/>
+  <rect x="106" y="90" width="88" height="7" rx="3.5" fill="#fffdf9" opacity=".6"/>
+  <rect x="98" y="34" width="104" height="17" rx="7" fill="#c19a6d"/>
+  <rect x="104" y="54" width="12" height="112" rx="6" fill="#fff" opacity=".26"/>
+  <rect x="120" y="116" width="60" height="30" rx="5" fill="#fffdf9" opacity=".94"/>
+  <text x="150" y="133" text-anchor="middle" font-family="Au Serif, Georgia, serif" font-size="10" letter-spacing="2" fill="#201c18">AURORA</text>
+  <text x="150" y="141" text-anchor="middle" font-family="Au Sans, Inter, sans-serif" font-size="5" letter-spacing="1.2" fill="#8b7f70">СОЕВЫЙ ВОСК</text>
+  <g fill="none" stroke="#35564e" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+    <path d="M226 176c14-12 24-26 30-44"/>
+    <path d="M234 168c-8-4-12-10-14-18M244 158c-8-4-12-10-13-17M253 146c-7-4-10-10-11-16"/>
+    <path d="M234 168c8 0 14-3 18-8M244 158c8-1 13-4 17-9"/>
+  </g>
+  <circle cx="68" cy="120" r="2.6" fill="#b06a37" opacity=".45"/>
+  <circle cx="78" cy="146" r="2" fill="#b06a37" opacity=".32"/>
+</svg>`;
+
+const heroArt = `<svg viewBox="0 0 460 300" role="img" aria-label="Свеча Aurora в янтарном стекле с горящим фитилём, рядом ветка хвои">
+  <defs>
+    <linearGradient id="auSand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e9db" /><stop offset="1" stop-color="#e2d4bd" />
+    </linearGradient>
+    <linearGradient id="auGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6b177" /><stop offset=".38" stop-color="#d19451" /><stop offset="1" stop-color="#a2642c" />
+    </linearGradient>
+    <linearGradient id="auWax" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#faecd0" /><stop offset=".55" stop-color="#f2dfbe" /><stop offset="1" stop-color="#e4cda6" />
+    </linearGradient>
+    <radialGradient id="auGlow">
+      <stop offset="0" stop-color="#f7c377" stop-opacity=".6" /><stop offset="1" stop-color="#f7c377" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="auJarClip">
+      <path d="M146 134c0-8 6-14 14-14h104c8 0 14 6 14 14v100c0 14-10 24-24 24H170c-14 0-24-10-24-24z" />
+    </clipPath>
+  </defs>
+  <rect width="460" height="300" fill="url(#auSand)" />
+  <circle cx="356" cy="54" r="92" fill="#dccdb5" opacity=".5" />
+  <circle cx="70" cy="250" r="70" fill="#efe5d4" opacity=".8" />
+  <g fill="none" stroke="#a9c6bd" stroke-linecap="round">
+    <path d="M14 74c44-30 94-14 136 8" stroke-width="3" opacity=".6" />
+    <path d="M30 100c38-24 80-10 116 8" stroke-width="2.4" opacity=".42" />
+  </g>
+  <ellipse cx="212" cy="264" rx="96" ry="12" fill="#d5c4aa" opacity=".9" />
+  <circle cx="212" cy="112" r="74" fill="url(#auGlow)" />
+  <path d="M212 62c14 21 20 31 20 42a20 20 0 0 1-40 0c0-11 6-21 20-42z" fill="#f2a63a" />
+  <path d="M212 84c8 12 11 18 11 24a11 11 0 0 1-22 0c0-6 3-12 11-24z" fill="#fce7b6" />
+  <path d="M212 104v26" stroke="#5a4632" stroke-width="3" stroke-linecap="round" />
+  <path d="M146 134c0-8 6-14 14-14h104c8 0 14 6 14 14v100c0 14-10 24-24 24H170c-14 0-24-10-24-24z" fill="url(#auGlass)" />
+  <g clip-path="url(#auJarClip)">
+    <rect x="152" y="126" width="120" height="132" fill="url(#auWax)" />
+    <ellipse cx="212" cy="127" rx="60" ry="6" fill="#fdf3de" />
+    <rect x="149" y="130" width="10" height="112" rx="5" fill="#fff" opacity=".3" />
+    <rect x="264" y="130" width="14" height="118" fill="#8d5827" opacity=".26" />
+  </g>
+  <rect x="164" y="160" width="96" height="50" rx="6" fill="#fffdf9" opacity=".97" />
+  <text x="212" y="181" text-anchor="middle" font-family="Au Serif, Georgia, serif" font-size="15" letter-spacing="2.4" fill="#201c18">AURORA</text>
+  <text x="212" y="195" text-anchor="middle" font-family="Au Sans, Inter, sans-serif" font-size="5.6" letter-spacing="1.1" fill="#8b7f70">СОЕВЫЙ ВОСК · 400 МЛ</text>
+  <path d="M180 202h64" stroke="#cbbfab" stroke-width="1" />
+  <g stroke="#35564e" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M320 250c22-16 40-34 52-58" />
+    <path d="M332 238c-10-6-16-14-18-24M344 226c-10-6-15-14-17-23M356 212c-9-6-13-13-15-22M368 196c-8-6-11-12-13-20" />
+    <path d="M332 238c10 0 18-4 24-11M344 226c10-1 18-5 23-12M356 212c9-2 16-6 21-12" />
+  </g>
+  <circle cx="396" cy="176" r="3" fill="#b06a37" opacity=".5" />
+  <circle cx="408" cy="198" r="2.2" fill="#b06a37" opacity=".38" />
+  <circle cx="94" cy="146" r="2.6" fill="#b06a37" opacity=".35" />
+  <circle cx="82" cy="122" r="2" fill="#b06a37" opacity=".28" />
+</svg>`;
+
+
+const bentoArt = `<svg viewBox="0 0 520 150" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="#e8d6c3" stroke-width="1" opacity=".16">
+    <path d="M0 138h520" /><path d="M0 104h520" /><path d="M0 70h520" />
+  </g>
+  <path d="M8 132c50-2 74-26 98-48 20-18 38-28 62-28 28 0 42 14 62 28 24 18 44 28 74 28h212" stroke="#c07a44" stroke-width="3" stroke-linecap="round" opacity=".9" />
+  <circle cx="168" cy="56" r="5.5" fill="#e79a55" />
+  <g>
+    <rect x="286" y="118" width="26" height="20" rx="5" fill="#e2b478" />
+    <rect x="285" y="112" width="28" height="7" rx="3.5" fill="#c19a6d" />
+    <rect x="330" y="112" width="26" height="26" rx="5" fill="#cfe3da" />
+    <rect x="329" y="106" width="28" height="7" rx="3.5" fill="#c19a6d" />
+    <rect x="374" y="118" width="26" height="20" rx="5" fill="#8aa284" />
+    <rect x="373" y="112" width="28" height="7" rx="3.5" fill="#c19a6d" />
+    <rect x="418" y="114" width="26" height="24" rx="5" fill="#e2b478" />
+    <rect x="417" y="108" width="28" height="7" rx="3.5" fill="#c19a6d" />
+    <rect x="462" y="118" width="26" height="20" rx="5" fill="#cfe3da" />
+    <rect x="461" y="112" width="28" height="7" rx="3.5" fill="#c19a6d" />
+  </g>
+  <g>
+    <path d="M299 110v-6" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" opacity=".8" />
+    <path d="M343 104v-6M387 110v-6M431 106v-6M475 110v-6" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" opacity=".28" />
+    <path d="M343 96c-3-5 3-8 0-13" stroke="#e79a55" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+</svg>`;
+
+
+const wickArt = `<svg viewBox="0 0 300 96" fill="none" aria-hidden="true" focusable="false">
+  <ellipse cx="150" cy="80" rx="52" ry="9" fill="#e9dac2" />
+  <ellipse cx="150" cy="80" rx="52" ry="9" stroke="#c7b598" stroke-width="2" />
+  <ellipse cx="150" cy="82" rx="34" ry="5" fill="#dcc9ab" opacity=".8" />
+  <path d="M150 80V58" stroke="#5a4632" stroke-width="3" stroke-linecap="round" />
+  <g stroke="#b06a37" stroke-width="2.4" stroke-linecap="round" opacity=".5">
+    <path d="M150 50c-7-9 7-14 0-26" />
+    <path d="M166 54c-6-8 6-12 0-20" opacity=".65" />
+    <path d="M134 54c-6-8 6-12 0-20" opacity=".35" />
+  </g>
+</svg>`;
+
+
+const glassArt = `<svg viewBox="0 0 300 90" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="#201c18" stroke-width="2.2" stroke-linejoin="round" opacity=".28">
+    <rect x="34" y="30" width="40" height="48" rx="7" />
+    <path d="M32 22h44" stroke-linecap="round" />
+    <rect x="98" y="30" width="40" height="48" rx="7" />
+    <path d="M96 22h44" stroke-linecap="round" />
+    <rect x="162" y="30" width="40" height="48" rx="7" />
+    <path d="M160 22h44" stroke-linecap="round" />
+  </g>
+  <path d="M92 62h12M156 62h12" stroke="#201c18" stroke-width="2.2" stroke-linecap="round" opacity=".12" />
+  <path d="M226 44c14-10 34-10 48 0" stroke="#b06a37" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M270 33l8 10-12 4" stroke="#b06a37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M226 66c18 12 46 12 64 0" stroke="#b06a37" stroke-width="2" stroke-linecap="round" opacity=".35" stroke-dasharray="4 6" />
+</svg>`;
+
+const coverArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Обложка демо «Aurora»: три свечи ручной работы в стекле на светлом фоне">
+  <defs>
+    <linearGradient id="cvBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf8f2" /><stop offset="1" stop-color="#efe4d3" />
+    </linearGradient>
+    <linearGradient id="cvGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2a866" /><stop offset=".5" stop-color="#cd8d49" /><stop offset="1" stop-color="#a56b32" />
+    </linearGradient>
+    <linearGradient id="cvWax1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dceee5" /><stop offset="1" stop-color="#c6ddd2" /></linearGradient>
+    <linearGradient id="cvWax2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93ab8b" /><stop offset="1" stop-color="#7d9a78" /></linearGradient>
+    <linearGradient id="cvWax3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c88b" /><stop offset="1" stop-color="#e2b478" /></linearGradient>
+    <radialGradient id="cvGlow"><stop offset="0" stop-color="#f7c377" stop-opacity=".5" /><stop offset="1" stop-color="#f7c377" stop-opacity="0" /></radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cvBg)" />
+  <circle cx="1010" cy="150" r="250" fill="#ece1d1" opacity=".7" />
+  <circle cx="170" cy="700" r="190" fill="#efe6d8" opacity=".55" />
+  <circle cx="640" cy="400" r="290" fill="#f5ede1" opacity=".85" />
+  <g fill="none" stroke="#a9c6bd" stroke-linecap="round" opacity=".5">
+    <path d="M60 190c120-74 250-40 360 22" stroke-width="8" />
+    <path d="M96 254c100-58 214-26 306 22" stroke-width="6" opacity=".7" />
+  </g>
+  <ellipse cx="610" cy="640" rx="330" ry="36" fill="#ded0b8" opacity=".85" />
+
+  <!-- левая свеча: янтарное стекло -->
+  <g>
+    <circle cx="404" cy="330" r="150" fill="url(#cvGlow)" />
+    <path d="M404 226c26 38 38 56 38 78a38 38 0 0 1-76 0c0-22 12-40 38-78z" fill="#f0a63c" />
+    <path d="M404 264c14 21 20 32 20 44a20 20 0 0 1-40 0c0-12 6-23 20-44z" fill="#fbe6b4" />
+    <path d="M404 306v22" stroke="#5a4632" stroke-width="6" stroke-linecap="round" />
+    <rect x="290" y="326" width="228" height="300" rx="30" fill="url(#cvGlass)" />
+    <rect x="310" y="352" width="188" height="250" rx="18" fill="url(#cvWax1)" />
+    <rect x="310" y="352" width="188" height="18" rx="9" fill="#fffdf9" opacity=".65" />
+    <rect x="312" y="366" width="26" height="228" rx="13" fill="#fff" opacity=".18" />
+    <rect x="342" y="418" width="124" height="86" rx="12" fill="#fffdf9" opacity=".95" />
+    <text x="404" y="458" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="5" fill="#201c18">AURORA</text>
+    <text x="404" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#8b7f70">СОЕВЫЙ ВОСК</text>
+  </g>
+
+  <!-- средняя свеча: тёмное стекло -->
+  <g>
+    <rect x="558" y="368" width="196" height="258" rx="26" fill="#2f2a26" />
+    <rect x="576" y="392" width="160" height="212" rx="16" fill="url(#cvWax2)" />
+    <rect x="576" y="392" width="160" height="16" rx="8" fill="#f4efe6" opacity=".35" />
+    <rect x="558" y="352" width="196" height="30" rx="14" fill="#c19a6d" />
+    <rect x="580" y="404" width="22" height="190" rx="11" fill="#fff" opacity=".12" />
+    <rect x="606" y="452" width="100" height="70" rx="10" fill="#fffdf9" opacity=".9" />
+    <text x="656" y="486" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="4" fill="#201c18">AURORA</text>
+    <text x="656" y="506" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#8b7f70">ХВОЙНЫЙ ЛЕС</text>
+  </g>
+
+  <!-- правая свеча: стекло с мёдом -->
+  <g>
+    <circle cx="890" cy="380" r="120" fill="url(#cvGlow)" opacity=".7" />
+    <path d="M890 296c22 32 32 47 32 66a32 32 0 0 1-64 0c0-19 10-34 32-66z" fill="#f0a63c" />
+    <path d="M890 328c12 18 17 27 17 37a17 17 0 0 1-34 0c0-10 5-19 17-37z" fill="#fbe6b4" />
+    <path d="M890 364v18" stroke="#5a4632" stroke-width="5" stroke-linecap="round" />
+    <rect x="798" y="382" width="184" height="244" rx="24" fill="#efe0c8" />
+    <rect x="814" y="404" width="152" height="200" rx="14" fill="url(#cvWax3)" />
+    <rect x="814" y="404" width="152" height="14" rx="7" fill="#fffdf9" opacity=".6" />
+    <rect x="816" y="416" width="20" height="182" rx="10" fill="#fff" opacity=".28" />
+    <rect x="838" y="456" width="104" height="66" rx="10" fill="#fffdf9" opacity=".9" />
+    <text x="890" y="488" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="#201c18">AURORA</text>
+    <text x="890" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2" fill="#8b7f70">ТЁПЛЫЙ ЯНТАРЬ</text>
+  </g>
+
+  <!-- хвоя и мелочи -->
+  <g stroke="#35564e" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M140 664c58-40 104-86 136-148" />
+    <path d="M176 632c-26-16-42-38-48-64M208 600c-26-16-40-38-46-62M240 560c-24-16-36-36-42-60M268 518c-20-16-30-34-34-56" />
+    <path d="M176 632c26 0 46-10 62-28M208 600c26-4 46-14 60-34M240 560c22-6 40-18 52-36" />
+  </g>
+  <circle cx="1080" cy="560" r="9" fill="#b06a37" opacity=".35" />
+  <circle cx="1114" cy="606" r="6" fill="#b06a37" opacity=".28" />
+  <circle cx="152" cy="300" r="7" fill="#b06a37" opacity=".3" />
+</svg>`;
+
 const title = 'Aurora — демо-сайт свечей ручной работы';
 const description =
-  'Демонстрационный сайт бренда свечей: конфигуратор аромата и размера, расчёт цены, корзина и оформление заказа. Пример сайта с продающей логикой.';
+  'Демонстрационный сайт бренда свечей: конфигуратор аромата и объёма, расчёт цены, набор из нескольких свечей и оформление заказа. Светлая крафтовая подача с рисованными иллюстрациями.';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -50,438 +255,400 @@ const ld = {
   url: `${SITE.url}/works/aurora/`,
   description,
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  about: {
+    '@type': 'Store',
+    name: 'Aurora',
+    priceRange: '2 490–4 290 ₽',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'набережная реки Мойки, 40',
+      addressLocality: 'Санкт-Петербург',
+      addressCountry: 'RU',
+    },
+  },
 };
 ---
 
-<BaseLayout title={title} description={description}
-  image="/og/works-aurora.png" jsonLd={ld} noindex>
-  <div class="aur">
-    <!-- герой -->
-    <section class="aur-hero">
-      <div class="aur-sky" aria-hidden="true">
-        <span class="aur-blob aur-blob--1"></span>
-        <span class="aur-blob aur-blob--2"></span>
-        <span class="aur-blob aur-blob--3"></span>
-        <span class="aur-stars"></span>
-      </div>
+<BaseLayout title={title} description={description} image="/og/works-aurora.png" jsonLd={ld} noindex>
+  <div class="au">
+    <header class="au-head" data-au-head>
+      <div class="au-wrap au-head-in">
+        <a class="au-back" href="/works/" aria-label="Назад в портфолио студии">←<span>Назад в портфолио</span></a>
 
-      <div class="aur-wrap aur-hero-inner">
-        <div>
-          <span class="aur-eyebrow"><b>Демо</b> · свечи ручной работы</span>
-          <h1>Свет, который <em>остаётся</em> дома</h1>
-          <p class="aur-lead">
-            Свечи из соевого воска, которые заливают вручную небольшими партиями. Выберите аромат и размер — соберём набор
-            и отправим в день заказа.
-          </p>
-          <div class="aur-hero-actions">
-            <a class="aur-btn aur-btn--primary" href="#builder">Собрать набор</a>
-            <a class="aur-btn aur-btn--ghost" href="#bestseller">Как это выглядит</a>
-          </div>
+        <a class="au-logo" href="#top" aria-label="Aurora — наверх">
+          <b>Aurora</b>
+          <small>свечи ручной работы · Санкт-Петербург</small>
+        </a>
 
-          <ul class="aur-facts">
-            <li><strong data-count="1240">1 240</strong><span>заказов за год</span></li>
-            <li><strong data-count="4.9" data-decimals="1">4,9</strong><span>средняя оценка</span></li>
-            <li><strong data-count="48" data-suffix=" ч">48 ч</strong><span>доставка по России</span></li>
-          </ul>
-        </div>
+        <nav class="au-nav" id="au-nav" data-au-nav aria-label="Разделы сайта">
+          <a href="#collection">Коллекция</a>
+          <a href="#builder">Конфигуратор</a>
+          <a href="#craft">Как делаем</a>
+        </nav>
 
-        <div class="aur-hero-media">
-          <span class="aur-hero-glow" aria-hidden="true"></span>
-          <img src="/demo-aurora.webp" alt="Свеча Aurora в янтарном стекле на тёмном камне, рядом хвоя" width="832" height="1248" fetchpriority="high" decoding="async" />
-          <div class="aur-float aur-float--rating"><strong>★ 4,9</strong> из 5 · 187 отзывов</div>
-          <div class="aur-float aur-float--stock">Осталось <b>12 наборов</b> из партии</div>
+        <div class="au-head-actions">
+          <button class="au-cart" type="button" data-open="cart" aria-label="Открыть набор">
+            Набор <b data-cart-count aria-live="polite">0</b>
+          </button>
+          <button class="au-burger" type="button" data-burger aria-expanded="false" aria-controls="au-nav" aria-label="Открыть меню">
+            <span></span>
+          </button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- конфигуратор -->
-    <section class="aur-section aur-builder" id="builder">
-      <div class="aur-wrap">
-        <div class="aur-builder-head">
-          <span class="aur-eyebrow">Конфигуратор</span>
-          <h2>Соберите свой набор за 30 секунд</h2>
-          <p class="aur-lead">Цена пересчитывается сразу — без звонков и «уточним у менеджера».</p>
-        </div>
-
-        <div class="aur-builder-grid">
+    <div class="au-main">
+      <!-- первый экран -->
+      <section class="au-hero" id="top">
+        <div class="au-wrap au-hero-grid">
           <div>
-            <div class="aur-panel">
-              <h3>Аромат</h3>
-              <p class="aur-hint">Все составы — на соевом воске и хлопковом фитиле.</p>
-              <div class="aur-opts" data-scents>
-                {
-                  scents.map((scent, i) => (
-                    <button
-                      class="aur-opt"
-                      type="button"
-                      data-scent={scent.id}
-                      data-extra={scent.extra}
-                      aria-pressed={i === 0 ? 'true' : 'false'}
-                    >
-                      <span class="aur-dot" style={`background:${scent.tone}`} aria-hidden="true"></span>
-                      <span class="aur-opt-name">
-                        {scent.name}
-                        <small>{scent.notes}</small>
-                      </span>
-                      <span class="aur-opt-price">{scent.extra ? `+${scent.extra} ₽` : 'базовая'}</span>
-                    </button>
-                  ))
-                }
-              </div>
+            <span class="au-eyebrow"><i></i> Литая партия · декабрь</span>
+            <h1>Свет, который <em>остаётся</em> дома</h1>
+            <p class="au-lead">
+              Свечи на соевом воске, которые заливают вручную — по 40 штук за варку. Выберите аромат и объём:
+              цена, время горения и упаковка считаются сразу, без «уточним у менеджера».
+            </p>
+            <div class="au-hero-actions">
+              <a class="au-btn au-btn--accent" href="#builder">Собрать набор</a>
+              <a class="au-btn au-btn--ghost" href="#collection">Смотреть коллекцию</a>
             </div>
-
-            <div class="aur-panel">
-              <h3>Объём</h3>
-              <p class="aur-hint">Чем больше объём — тем дольше горит и выгоднее цена за час.</p>
-              <div class="aur-sizes" data-sizes>
-                {
-                  sizes.map((size, i) => (
-                    <button
-                      class="aur-size"
-                      type="button"
-                      data-size={size.id}
-                      data-price={size.price}
-                      aria-pressed={i === 0 ? 'true' : 'false'}
-                    >
-                      <b>{size.label}</b>
-                      <span>{size.hint}</span>
-                      <span>{size.price.toLocaleString('ru-RU')} ₽</span>
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
-
-            <div class="aur-panel">
-              <h3>Приятные мелочи</h3>
-              <p class="aur-hint">Всё, что делает подарок подарком.</p>
-              <div class="aur-extras">
-                <label class="aur-extra">
-                  <input type="checkbox" data-extra-input="gift" data-extra-price="490" />
-                  Подарочная упаковка с лентой
-                  <small>+490 ₽</small>
-                </label>
-                <label class="aur-extra">
-                  <input type="checkbox" data-extra-input="card" data-extra-price="290" />
-                  Открытка с вашим текстом от руки
-                  <small>+290 ₽</small>
-                </label>
-              </div>
+            <div class="au-hero-chips">
+              <span>Соевый воск и хлопковый фитиль</span>
+              <span>45 часов горения</span>
+              <span>Доставка по России за 2–4 дня</span>
             </div>
           </div>
 
-          <aside class="aur-summary" aria-label="Ваш набор">
-            <h3>Ваш набор</h3>
-            <div data-sum-rows></div>
-            <div class="aur-sum-total">
-              <span>Итого за набор</span>
-              <strong data-sum-total>2 490 ₽</strong>
+          <aside class="au-hit" aria-label="Хит коллекции">
+            <figure><Fragment set:html={heroArt} /></figure>
+            <div class="au-hit-body">
+              <span class="au-hit-tag">Хит · Северное сияние</span>
+              <h2>Свеча 400 мл в янтарном стекле</h2>
+              <p>Мята, хвоя и озоновый ветер. Горит 90 часов и догорает ровно — без копоти и тоннеля у фитиля.</p>
+              <div class="au-hit-price">
+                <b>{rub(3890)}</b>
+                <s>{rub(4290)}</s>
+                <span>за 400 мл</span>
+              </div>
+              <button class="au-btn au-btn--accent" type="button" data-quick="north:400">В набор</button>
             </div>
-            <button class="aur-btn aur-btn--primary aur-btn--block" type="button" data-add>
-              Добавить в набор
-              <span class="aur-badge" data-badge>0</span>
-            </button>
-            <p class="aur-sum-note">Оплата после подтверждения. Возврат — 30 дней.</p>
-
-            <div class="aur-cart" data-cart></div>
-
-            <div class="aur-sum-total" data-grand-wrap hidden>
-              <span>В наборе <span data-count-label>0</span> шт.</span>
-              <strong data-grand>0 ₽</strong>
-            </div>
-            <button class="aur-btn aur-btn--ghost aur-btn--block" type="button" data-checkout hidden>Оформить заказ</button>
           </aside>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- бестселлер -->
-    <section class="aur-section" id="bestseller">
-      <div class="aur-wrap aur-bestseller">
-        <figure>
-          <img src="/demo-aurora-set.webp" alt="Три свечи Aurora в янтарном, чёрном и матовом стекле" width="1248" height="832" loading="lazy" decoding="async" />
-        </figure>
-        <div>
-          <span class="aur-eyebrow">Хит</span>
-          <h2>Трибу подарков: три аромата в одной коробке</h2>
-          <p class="aur-lead">
-            Самый частый заказ — набор из трёх свечей по 200 мл. Приезжает в крафтовой коробке с наполнителем: можно дарить
-            без упаковки и объяснений.
-          </p>
-          <ul class="aur-check">
-            <li>Соевый воск и хлопковый фитиль — без парафина и копоти</li>
-            <li>45 часов горения на свечу, ровное пламя до конца</li>
-            <li>Стекло после свечи переиспользуется: в комплекте скребок</li>
-            <li>Открытка с вашим текстом — рукой, а не принтером</li>
-          </ul>
-          <div class="aur-hero-actions">
-            <a class="aur-btn aur-btn--primary" href="#builder">Собрать трибу</a>
-            <a class="aur-btn aur-btn--ghost" href="#reviews">Что пишут покупатели</a>
+      <!-- коллекция -->
+      <section class="au-section" id="collection">
+        <div class="au-wrap">
+          <div class="au-head-row">
+            <div>
+              <span class="au-eyebrow">Коллекция</span>
+              <h2>Три аромата — три настроения</h2>
+            </div>
+            <p>Каждую партию заливаем вручную по 40 штук. Что не разошлось за месяц, уходит в наборы со скидкой.</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- отзывы -->
-    <section class="aur-section aur-reviews" id="reviews">
-      <div class="aur-wrap">
-        <span class="aur-eyebrow">Отзывы</span>
-        <h2>Сначала покупают одну, потом возвращаются за набором</h2>
-      </div>
-      <div class="aur-wrap marquee" style="margin-top:26px">
-        <div class="aur-marquee">
-          {
-            [0, 1].map((copy) => (
-              <div class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
-                {reviews.map((review) => (
-                  <article class="aur-review">
-                    <span class="aur-stars-row" aria-hidden="true">★★★★★</span>
-                    <p>{review.text}</p>
-                    <footer>{review.name}</footer>
-                  </article>
-                ))}
+          <div class="au-cards">
+            {
+              scents.map((scent) => (
+                <article class="au-card">
+                  <figure class="au-card-art">
+                    <Fragment set:html={jarArt(scent, `Свеча «${scent.name}» в стекле ручной работы`)} />
+                  </figure>
+                  <div class="au-card-body">
+                    <span class="au-cat">{scent.label}</span>
+                    <h3>{scent.name}</h3>
+                    <p>{scent.notes}</p>
+                    <div class="au-card-foot">
+                      <b class="au-price">{rub(2490 + scent.extra)}</b>
+                      <button class="au-add" type="button" data-quick={`${scent.id}:200`} aria-label={`Добавить «${scent.name}» в набор`}>
+                        + В набор
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+
+          <p class="au-collection-note">
+            200 мл — {rub(2490)} за свечу, 400 мл — {rub(3890)}. Подарочная коробка на три свечи входит в набор.
+          </p>
+        </div>
+      </section>
+
+      <!-- конфигуратор -->
+      <section class="au-section au-section--tint" id="builder">
+        <div class="au-wrap">
+          <div class="au-head-row">
+            <div>
+              <span class="au-eyebrow">Конфигуратор</span>
+              <h2>Соберите свой набор за 30 секунд</h2>
+            </div>
+            <p>Цена пересчитывается сразу. Набор можно собрать из разных ароматов — считаем по каждой свече.</p>
+          </div>
+
+          <div class="au-builder-grid">
+            <div class="au-panels">
+              <div class="au-panel">
+                <h3>Аромат</h3>
+                <p class="au-hint">Все составы — на соевом воске и хлопковом фитиле, без парафина.</p>
+                <div class="au-scents" data-scents>
+                  {
+                    scents.map((scent, i) => (
+                      <button
+                        class="au-scent"
+                        type="button"
+                        data-scent={scent.id}
+                        data-extra={scent.extra}
+                        data-scent-label={scent.name}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                      >
+                        <span class="au-scent-art" aria-hidden="true"><Fragment set:html={miniJar(scent.wax)} /></span>
+                        <span class="au-scent-name">
+                          {scent.name}
+                          <small>{scent.notes}</small>
+                        </span>
+                        <span class="au-scent-price">{scent.extra ? `+${scent.extra} ₽` : 'базовая'}</span>
+                      </button>
+                    ))
+                  }
+                </div>
               </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
 
-    <!-- CTA -->
-    <section class="aur-section">
-      <div class="aur-wrap">
-        <div class="aur-final">
-          <span class="aur-eyebrow">Это демо-концепт</span>
-          <h2>Такой сайт можно сделать для вашего продукта</h2>
-          <p class="aur-lead">
-            Конфигуратор, корзина, оплата и аналитика — собираем под ваш ассортимент. Покажем, как это будет работать,
-            до начала разработки.
-          </p>
-          <div class="aur-hero-actions">
-            <a class="aur-btn aur-btn--primary" href={`/contacts/?topic=${encodeURIComponent('Хочу сайт как демо «Aurora»')}#form`}>
-              Обсудить проект
-            </a>
-            <a class="aur-btn aur-btn--ghost" href="/works/">Другие работы</a>
+              <div class="au-panel">
+                <h3>Объём</h3>
+                <p class="au-hint">Чем больше объём — тем дольше горит и выгоднее цена за час.</p>
+                <div class="au-sizes" data-sizes>
+                  {
+                    sizes.map((size, i) => (
+                      <button
+                        class="au-size"
+                        type="button"
+                        data-size={size.id}
+                        data-price={size.price}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                      >
+                        <b>{size.label}</b>
+                        <span>{size.hint}</span>
+                        <span class="au-size-price">{rub(size.price)}</span>
+                        {size.tip ? <span class="au-size-tip">{size.tip}</span> : null}
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="au-panel">
+                <h3>Приятные мелочи</h3>
+                <p class="au-hint">Всё, что делает подарок подарком.</p>
+                <div class="au-extras">
+                  <label class="au-extra">
+                    <input type="checkbox" data-extra-input="gift" data-extra-price="490" />
+                    <span>Подарочная упаковка с лентой</span>
+                    <small>+490 ₽</small>
+                  </label>
+                  <label class="au-extra">
+                    <input type="checkbox" data-extra-input="card" data-extra-price="290" />
+                    <span>Открытка с вашим текстом от руки</span>
+                    <small>+290 ₽</small>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <aside class="au-summary" aria-label="Ваш набор">
+              <h3>Ваш набор</h3>
+              <div class="au-sum-rows" data-sum-rows></div>
+              <div class="au-sum-total">
+                <span>Итого за свечу</span>
+                <strong data-sum-total>2 490 ₽</strong>
+              </div>
+              <button class="au-btn au-btn--accent au-btn--wide" type="button" data-add>Добавить в набор</button>
+              <p class="au-sum-note">Оплата после подтверждения. Возврат — 30 дней.</p>
+
+              <div class="au-lines" data-cart></div>
+
+              <div class="au-sum-total" data-grand-wrap hidden>
+                <span>В наборе <span data-count-label>0</span> шт.</span>
+                <strong data-grand>0 ₽</strong>
+              </div>
+              <button class="au-btn au-btn--ghost au-btn--wide" type="button" data-open="cart" data-checkout hidden>
+                Оформить заказ
+              </button>
+            </aside>
           </div>
         </div>
-        <p class="aur-disclaimer">
-          Демонстрационный проект RinFlip Studio. Бренд, цены и отзывы вымышлены, заказ через демо не оформляется —
-          форма показывает, как будет работать оформление на реальном сайте.
-        </p>
-      </div>
-    </section>
-  </div>
+      </section>
 
-  <!-- диалог оформления -->
-  <dialog class="aur-dialog" data-dialog aria-label="Оформление заказа в Aurora">
-    <div class="aur-dialog-inner">
-      <button class="aur-dialog-close" type="button" data-dialog-close aria-label="Закрыть">×</button>
-      <div data-dialog-form>
-        <h2>Оформление заказа</h2>
-        <p>Оставьте имя и телефон — перезвоним в течение 15 минут и подтвердим состав набора.</p>
-        <form data-order-form style="display:grid; gap:12px; margin-top:14px">
-          <label class="aur-field">Как вас зовут
-            <input type="text" name="name" autocomplete="name" required placeholder="Анна" />
-          </label>
-          <label class="aur-field">Телефон
-            <input type="tel" name="phone" autocomplete="tel" required placeholder="+7 900 000-00-00" />
-          </label>
-          <button class="aur-btn aur-btn--primary aur-btn--block" type="submit">Подтвердить заказ</button>
-          <p class="aur-sum-note">Демо: данные никуда не отправляются.</p>
-        </form>
+      <!-- как делаем -->
+      <section class="au-section" id="craft">
+        <div class="au-wrap">
+          <div class="au-head-row">
+            <div>
+              <span class="au-eyebrow">Как мы делаем</span>
+              <h2>Три вещи, из которых всё складывается</h2>
+            </div>
+            <p>Без «эко-философии»: просто рассказываем, что и когда делаем в мастерской.</p>
+          </div>
+
+          <div class="au-bento">
+            <article class="au-bento-card au-bento-a">
+              <small>Варка</small>
+              <h3>Заливаем по вторникам — по 40 штук</h3>
+              <p>
+                Воск плавим на водяной бане до 70 градусов, аромат добавляем при 60 — так он не выгорает. Потом сутки
+                свеча остывает при комнатной температуре: если ускорить, на поверхности появится провал и свеча будет
+                гореть тоннелем.
+              </p>
+              <div class="au-bento-kpi"><b>40 шт.</b><span>каждый вторник, с 10 утра</span></div>
+              <p class="au-bento-note">
+                Партию выкладываем в среду днём. Если нужного аромата нет — напишите, зальём в ближайший вторник и
+                отложим под вас.
+              </p>
+              <div class="au-bento-art"><Fragment set:html={bentoArt} /></div>
+            </article>
+
+            <article class="au-bento-card au-bento-b">
+              <small>Воск</small>
+              <h3>Соевый воск и хлопковый фитиль</h3>
+              <p>
+                Свеча плавится при 45–50 градусах и не коптит, поэтому её можно оставлять на столе во время ужина.
+                Фитиль подрезаем до 5 мм перед каждой заливкой и вкладываем в коробку памятку.
+              </p>
+              <div class="au-bento-art"><Fragment set:html={wickArt} /></div>
+            </article>
+
+            <article class="au-bento-card au-bento-c">
+              <small>Стекло</small>
+              <h3>Стекло возвращается в работу</h3>
+              <p>
+                Банки варим в мастерской и не выбрасываем: принесите пустую — зальём заново за 60 % цены. Стекло
+                моем, снимаем остатки воска и сушим сутки, поэтому записываем на повторную заливку заранее.
+              </p>
+              <div class="au-bento-art"><Fragment set:html={glassArt} /></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- отзывы -->
+      <section class="au-section au-section--tint" id="reviews">
+        <div class="au-wrap">
+          <div class="au-head-row">
+            <div>
+              <span class="au-eyebrow">Отзывы</span>
+              <h2>Сначала покупают одну, потом возвращаются за набором</h2>
+            </div>
+            <p>Четыре отзыва из 187 — те, что чаще всего пересказывают в переписке.</p>
+          </div>
+
+          <div class="au-reviews">
+            {
+              reviews.map((review) => (
+                <article class="au-review">
+                  <span class="au-stars-row" aria-label="Оценка 5 из 5">★★★★★</span>
+                  <p>{review.text}</p>
+                  <footer>{review.name}</footer>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- финал -->
+      <section class="au-section">
+        <div class="au-wrap">
+          <div class="au-band">
+            <div>
+              <h2>Такой сайт можно сделать для вашего продукта</h2>
+              <p>
+                Конфигуратор, корзина, оплата и аналитика — собираем под ваш ассортимент. Покажем, как это будет
+                работать, до начала разработки.
+              </p>
+            </div>
+            <div class="au-band-actions">
+              <a class="au-btn au-btn--accent" href={`/contacts/?topic=${encodeURIComponent('Хочу сайт как демо «Aurora»')}#form`}>
+                Обсудить проект
+              </a>
+              <a class="au-btn au-btn--ghost" href="/works/">Другие работы</a>
+            </div>
+          </div>
+          <p class="au-disclaimer">
+            Демонстрационный проект RinFlip Studio. Бренд, цены и отзывы вымышлены, заказ через демо не оформляется —
+            форма показывает, как будет работать оформление на реальном сайте.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="au-foot">
+      <div class="au-wrap au-foot-grid">
+        <div>
+          <h3>Aurora</h3>
+          <p>Свечи ручной работы из соевого воска. Мастерская в Санкт-Петербурге, варка по вторникам, доставка по России.</p>
+        </div>
+        <div>
+          <span>Контакты</span>
+          <a href="tel:+78123001470">+7 812 300-14-70</a>
+          <a href="mailto:hello@aurora-candles.ru">hello@aurora-candles.ru</a>
+          <a href="#builder">Собрать набор</a>
+        </div>
+        <div>
+          <span>Доставка и возврат</span>
+          <p>СДЭК — 2–4 дня, 390 ₽. Курьер по Санкт-Петербургу — 490 ₽, на следующий день.</p>
+          <p>Возврат в течение 30 дней, если свеча не зажжена.</p>
+        </div>
       </div>
-      <div class="aur-success" data-dialog-success hidden>
-        <span class="aur-success-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-        </span>
-        <h3>Заказ оформлен</h3>
-        <p>Номер <strong data-order-number>AUR-0000</strong>. В реальном проекте здесь — оплата и письмо с чеком.</p>
-        <button class="aur-btn aur-btn--ghost" type="button" data-dialog-close>Готово</button>
+      <div class="au-wrap au-foot-bottom">
+        <span>© 2026 «Aurora». Демо: цены, адреса и отзывы вымышлены.</span>
+        <a class="au-studio" href="/works/">Демо-проект разработан в RinFlip Studio</a>
+      </div>
+    </footer>
+
+    <!-- набор и оформление -->
+    <div class="au-modal" data-modal="cart" hidden>
+      <div class="au-overlay" data-close></div>
+      <div class="au-sheet" role="dialog" aria-modal="true" aria-labelledby="au-cart-title">
+        <button class="au-x" type="button" data-close aria-label="Закрыть">×</button>
+
+        <div class="au-step" data-cart-view>
+          <h2 id="au-cart-title">Ваш набор</h2>
+          <p class="au-sub">Соберём заказ и отправим в день оплаты. Упакуем в крафтовую коробку с наполнителем.</p>
+
+          <p class="au-empty" data-cart-empty>Пока пусто. Добавьте свечу из коллекции или соберите её в конфигураторе.</p>
+          <ul class="au-lines" data-cart-lines></ul>
+
+          <div class="au-total"><span>Итого</span><b data-cart-total>0 ₽</b></div>
+
+          <span class="au-field-label">Куда доставить</span>
+          <div class="au-grid2">
+            <label class="au-field">
+              <span>Имя</span>
+              <input type="text" data-name autocomplete="name" placeholder="Как к вам обращаться" />
+            </label>
+            <label class="au-field">
+              <span>Телефон</span>
+              <input type="tel" data-phone autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" />
+            </label>
+          </div>
+
+          <p class="au-error" data-cart-error hidden>Проверьте имя и телефон — нужен номер минимум из десяти цифр.</p>
+
+          <button class="au-btn au-btn--accent au-btn--wide" type="button" data-cart-submit>Подтвердить заказ</button>
+          <p class="au-fine">Демо: заказ никуда не отправляется, оплата не проводится.</p>
+        </div>
+
+        <div class="au-step" data-cart-done hidden>
+          <span class="au-ok" aria-hidden="true">✓</span>
+          <h2>Заказ принят</h2>
+          <p class="au-sub" data-cart-done-text></p>
+          <ul class="au-sum" data-cart-sum></ul>
+          <button class="au-btn au-btn--wide" type="button" data-cart-reset>Готово</button>
+        </div>
       </div>
     </div>
-  </dialog>
+  </div>
 
-  <script>
-    const root = document.querySelector('.aur');
-    if (root) {
-      const state = { scent: 'north', size: 200, gift: false, card: false, cart: [] };
-
-      const scents = new Map(
-        Array.from(root.querySelectorAll('[data-scent]')).map((el) => [
-          el.dataset.scent,
-          { name: el.querySelector('.aur-opt-name').firstChild.textContent.trim(), extra: Number(el.dataset.extra || 0) },
-        ]),
-      );
-      const prices = new Map(
-        Array.from(root.querySelectorAll('[data-size]')).map((el) => [Number(el.dataset.size), Number(el.dataset.price)]),
-      );
-      const rub = (value) => `${Math.round(value).toLocaleString('ru-RU')} ₽`;
-
-      const sumRows = root.querySelector('[data-sum-rows]');
-      const sumTotal = root.querySelector('[data-sum-total]');
-      const cartBox = root.querySelector('[data-cart]');
-      const grandWrap = root.querySelector('[data-grand-wrap]');
-      const grand = root.querySelector('[data-grand]');
-      const countLabel = root.querySelector('[data-count-label]');
-      const badge = root.querySelector('[data-badge]');
-      const addBtn = root.querySelector('[data-add]');
-      const checkoutBtn = root.querySelector('[data-checkout]');
-      const dialog = document.querySelector('[data-dialog]');
-      const dialogForm = document.querySelector('[data-dialog-form]');
-      const dialogSuccess = document.querySelector('[data-dialog-success]');
-
-      const extrasPrice = () => (state.gift ? 490 : 0) + (state.card ? 290 : 0);
-      const unitPrice = () => {
-        const base = prices.get(state.size) || 0;
-        const scent = scents.get(state.scent)?.extra || 0;
-        return base + scent + extrasPrice();
-      };
-
-      const render = () => {
-        if (sumRows) {
-          const rows = [
-            ['Свеча', `${state.size} мл · ${scents.get(state.scent)?.name || ''}`],
-            ['Аромат', (scents.get(state.scent)?.extra || 0) > 0 ? `+${rub(scents.get(state.scent).extra)}` : 'включён'],
-          ];
-          if (state.gift) rows.push(['Подарочная упаковка', '+490 ₽']);
-          if (state.card) rows.push(['Открытка от руки', '+290 ₽']);
-          sumRows.innerHTML = rows
-            .map(([label, value]) => `<div class="aur-sum-row"><span>${label}</span><b>${value}</b></div>`)
-            .join('');
-        }
-
-        if (sumTotal) {
-          sumTotal.textContent = rub(unitPrice());
-          sumTotal.classList.add('is-bump');
-          setTimeout(() => sumTotal.classList.remove('is-bump'), 220);
-        }
-
-        const count = state.cart.length;
-        if (badge) {
-          badge.textContent = String(count);
-          badge.classList.toggle('is-on', count > 0);
-        }
-
-        if (cartBox) {
-          cartBox.innerHTML = state.cart
-            .map(
-              (item, index) => `
-                <div class="aur-cart-item">
-                  <span>${item.label}</span>
-                  <b>${rub(item.price)}</b>
-                  <button type="button" data-remove="${index}" aria-label="Убрать ${item.label}">×</button>
-                </div>`,
-            )
-            .join('');
-        }
-
-        const total = state.cart.reduce((sum, item) => sum + item.price, 0);
-        if (grandWrap) grandWrap.hidden = count === 0;
-        if (checkoutBtn) checkoutBtn.hidden = count === 0;
-        if (grand) grand.textContent = rub(total);
-        if (countLabel) countLabel.textContent = String(count);
-      };
-
-      const setPressed = (selector, key, value) => {
-        root.querySelectorAll(selector).forEach((el) => {
-          el.setAttribute('aria-pressed', String(el.dataset[key] === String(value)));
-        });
-      };
-
-      root.querySelectorAll('[data-scent]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.scent = btn.dataset.scent;
-          setPressed('[data-scent]', 'scent', state.scent);
-          render();
-        });
-      });
-
-      root.querySelectorAll('[data-size]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.size = Number(btn.dataset.size);
-          setPressed('[data-size]', 'size', state.size);
-          render();
-        });
-      });
-
-      root.querySelectorAll('[data-extra-input]').forEach((input) => {
-        input.addEventListener('change', () => {
-          state[input.dataset.extraInput] = input.checked;
-          render();
-        });
-      });
-
-      /* «перелёт» точки в корзину — маленькая радость при добавлении */
-      const flyToCart = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const from = addBtn?.getBoundingClientRect();
-        const to = cartBox?.getBoundingClientRect();
-        if (!from || !to) return;
-        if (typeof Element.prototype.animate !== 'function') return;
-        const dot = document.createElement('span');
-        dot.className = 'aur-fly';
-        dot.style.left = `${from.left + from.width / 2}px`;
-        dot.style.top = `${from.top + from.height / 2}px`;
-        document.body.append(dot);
-        dot
-          .animate(
-            [
-              { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-              {
-                transform: `translate(${to.left + to.width / 2 - (from.left + from.width / 2)}px, ${
-                  to.top + to.height - (from.top + from.height / 2)
-                }px) scale(0.4)`,
-                opacity: 0.2,
-              },
-            ],
-            { duration: 620, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' },
-          )
-          .addEventListener('finish', () => dot.remove());
-      };
-
-      addBtn?.addEventListener('click', () => {
-        const parts = [`Свеча ${state.size} мл`, scents.get(state.scent)?.name || ''];
-        if (state.gift) parts.push('упаковка');
-        if (state.card) parts.push('открытка');
-        state.cart.push({ label: parts.join(' · '), price: unitPrice() });
-        flyToCart();
-        render();
-      });
-
-      cartBox?.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-remove]');
-        if (!button) return;
-        state.cart.splice(Number(button.dataset.remove), 1);
-        render();
-      });
-
-      checkoutBtn?.addEventListener('click', () => {
-        if (!dialog) return;
-        dialogForm.hidden = false;
-        dialogSuccess.hidden = true;
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      });
-
-      document.querySelectorAll('[data-dialog-close]').forEach((btn) => {
-        btn.addEventListener('click', () => dialog?.close());
-      });
-
-      dialog?.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
-      });
-
-      document.querySelector('[data-order-form]')?.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const number = document.querySelector('[data-order-number]');
-        if (number) number.textContent = `AUR-${Math.floor(1000 + Math.random() * 8999)}`;
-        dialogForm.hidden = true;
-        dialogSuccess.hidden = false;
-        state.cart = [];
-        render();
-      });
-
-      render();
-    }
-  </script>
+  <script is:inline src="/aurora.js" defer></script>
 </BaseLayout>

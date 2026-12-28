@@ -7,9 +7,9 @@ import CtaBand from '../../components/CtaBand.astro';
 import { DEMOS, EXTRA_DEMO } from '../../data/works.js';
 import { SITE } from '../../data/site.js';
 
-const title = 'Портфолио: два рабочих демо-сайта';
+const title = 'Портфолио: три рабочих демо-сайта';
 const description =
-  'Два демо-сайта, которые можно открыть и потрогать: онлайн-запись в автомойку и конфигуратор свечей с корзиной. Формы, расчёт цены, адаптив.';
+  'Три демо-сайта, которые можно открыть и потрогать: онлайн-запись в автомойку, конфигуратор свечей с корзиной и кофейня с меню и предзаказом. Формы, расчёт цены, адаптив.';
 
 const breadcrumbsLd = {
   '@context': 'https://schema.org',
@@ -24,12 +24,12 @@ const breadcrumbsLd = {
 <BaseLayout title={title} description={description} image="/og/works.png" jsonLd={breadcrumbsLd}>
   <PageHero
     eyebrow="Портфолио"
-    title="Два сайта, которые можно открыть"
-    lead="Не скриншоты и не картинки: оба демо работают в браузере. Выбирайте, листайте, считайте цену — всё реагирует так же, как на настоящем сайте."
+    title="Три сайта, которые можно открыть"
+    lead="Не скриншоты и не картинки: все три демо работают в браузере. Выбирайте, листайте, считайте цену — всё реагирует так же, как на настоящем сайте."
   >
     <Breadcrumbs slot="breadcrumbs" items={[{ label: 'Портфолио' }]} />
     <div class="page-hero-meta">
-      <span class="pill">2 живых демо</span>
+      <span class="pill">3 живых демо</span>
       <span class="pill">адаптив</span>
       <span class="pill pill--muted">заявки и оплата</span>
     </div>

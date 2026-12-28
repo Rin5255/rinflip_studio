@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Обложка демо «Зерно и Тесто»: чашка фильтр-кофе и миндальный круассан">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf8f5" />
+      <stop offset="1" stop-color="#f0e8dc" />
+    </linearGradient>
+    <linearGradient id="cupBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="1" stop-color="#f6efe4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)" />
+  <circle cx="1030" cy="150" r="250" fill="#ece1d1" opacity=".7" />
+  <circle cx="180" cy="700" r="190" fill="#efe6d8" opacity=".55" />
+  <circle cx="640" cy="380" r="260" fill="#f4ece0" opacity=".8" />
+
+  <!-- чашка -->
+  <ellipse cx="430" cy="520" rx="190" ry="26" fill="#dfd1bb" opacity=".8" />
+  <path d="M280 330h300v70c0 88-67 160-150 160S280 488 280 400z" fill="url(#cupBody)" stroke="#4a5d4e" stroke-width="11" stroke-linejoin="round" />
+  <path d="M580 358h34c36 0 64 29 64 64s-28 64-64 64h-34" fill="none" stroke="#4a5d4e" stroke-width="11" stroke-linecap="round" />
+  <ellipse cx="430" cy="334" rx="148" ry="24" fill="#8b5b35" />
+  <g fill="none" stroke="#c85a32" stroke-width="9" stroke-linecap="round" opacity=".9">
+    <path d="M368 272c-20-27 20-45 0-72" />
+    <path d="M430 262c-20-27 20-45 0-72" />
+    <path d="M492 272c-20-27 20-45 0-72" />
+  </g>
+
+  <!-- круассан -->
+  <g transform="translate(860 430) rotate(-9) scale(1.35)">
+    <path d="M-150 14c-16-62 36-104 88-104 23 0 44 8 62 23 18-15 39-23 62-23 52 0 104 42 88 104-5 21-26 31-46 23-36-13-62-16-104-16s-68 3-104 16c-20 8-41-2-46-23z" fill="#c85a32" />
+    <path d="M-58 10c-6-36 20-56 46-56s52 20 46 56" fill="none" stroke="#f9efe4" stroke-width="5" stroke-linecap="round" opacity=".85" />
+    <path d="M-116 -4c0-24 14-38 30-44M116 -4c0-24-14-38-30-44" fill="none" stroke="#f9efe4" stroke-width="5" stroke-linecap="round" opacity=".45" />
+  </g>
+  <circle cx="1104" cy="524" r="7" fill="#c85a32" opacity=".5" />
+  <circle cx="1132" cy="496" r="5" fill="#c85a32" opacity=".4" />
+
+  <!-- логотип -->
+  <g font-family="'Playfair Display', Georgia, 'Times New Roman', serif" fill="#1e1e1e">
+    <text x="100" y="644" font-size="74" font-weight="600">Зерно и Тесто</text>
+  </g>
+  <path d="M100 682h128" stroke="#c85a32" stroke-width="7" stroke-linecap="round" />
+  <text x="100" y="732" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#6d685f">кофейня и пекарня · Казань</text>
+</svg>

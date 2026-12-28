@@ -124,81 +124,43 @@
   });
 
   /* ---------- снег ---------- */
+  /* Снежинки — обычные элементы с CSS-анимацией: браузер двигает их на видеокарте.
+     Раньше здесь был canvas, который перерисовывал весь экран 30 раз в секунду,
+     и при прокрутке страница заметно теряла кадры. */
   const snowLayer = document.getElementById('snow-layer');
-  const snowCanvas = document.getElementById('snow-canvas');
   const snowToggle = document.querySelector('[data-snow-toggle]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let snowRunning = false;
-  let snowFrame = 0;
-  let flakes = [];
-  let ctx = null;
-  let snowW = 0;
-  let snowH = 0;
+  let snowBuilt = 0;
 
-  const buildFlake = () => ({
-    x: Math.random() * snowW,
-    y: Math.random() * snowH,
-    r: 0.8 + Math.random() * 1.8,
-    vy: 0.25 + Math.random() * 0.7,
-    vx: -0.18 + Math.random() * 0.36,
-    a: 0.25 + Math.random() * 0.45,
-    phase: Math.random() * Math.PI * 2,
-  });
-
-  let snowLast = 0;
-
-  const paintSnow = (now = 0) => {
-    if (!ctx) return;
-    // 30 кадров в секунду достаточно: снежинки медленные, а нагрузка вдвое ниже
-    if (now - snowLast < 33) {
-      snowFrame = window.requestAnimationFrame(paintSnow);
-      return;
+  const buildFlakes = () => {
+    if (!snowLayer) return;
+    const width = window.innerWidth;
+    const count = width < 900 ? 10 : width < 1280 ? 16 : 22;
+    snowLayer.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snow-flake';
+      flake.style.cssText =
+        '--x:' + (Math.random() * 100).toFixed(2) + '%;' +
+        '--s:' + (2.2 + Math.random() * 4).toFixed(1) + 'px;' +
+        '--a:' + (0.22 + Math.random() * 0.45).toFixed(2) + ';' +
+        '--d:' + (11 + Math.random() * 12).toFixed(1) + 's;' +
+        '--delay:-' + (Math.random() * 22).toFixed(1) + 's;' +
+        '--drift:' + (-26 + Math.round(Math.random() * 52)) + 'px;';
+      frag.appendChild(flake);
     }
-    snowLast = now;
-    ctx.clearRect(0, 0, snowW, snowH);
-    for (const flake of flakes) {
-      flake.phase += 0.01;
-      flake.y += flake.vy;
-      flake.x += flake.vx + Math.sin(flake.phase) * 0.22;
-      if (flake.y - flake.r > snowH) {
-        flake.y = -flake.r;
-        flake.x = Math.random() * snowW;
-      }
-      if (flake.x < -flake.r) flake.x = snowW + flake.r;
-      if (flake.x > snowW + flake.r) flake.x = -flake.r;
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(163, 216, 250, ${flake.a})`;
-      ctx.fill();
-    }
-    snowFrame = window.requestAnimationFrame(paintSnow);
-  };
-
-  const resizeSnow = () => {
-    if (!snowCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    snowW = window.innerWidth;
-    snowH = window.innerHeight;
-    snowCanvas.width = Math.floor(snowW * dpr);
-    snowCanvas.height = Math.floor(snowH * dpr);
-    ctx = snowCanvas.getContext('2d');
-    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.max(12, Math.min(34, Math.round(snowW / 40)));
-    flakes = Array.from({ length: count }, buildFlake);
+    snowLayer.appendChild(frag);
+    snowBuilt = count;
   };
 
   const startSnow = () => {
-    if (!snowLayer || !snowCanvas || snowRunning || reduceMotion.matches) return;
-    if (typeof window.requestAnimationFrame !== 'function') return;
-    snowRunning = true;
+    if (!snowLayer || reduceMotion.matches) return;
+    if (!snowBuilt) buildFlakes();
     snowLayer.hidden = false;
-    resizeSnow();
-    snowFrame = window.requestAnimationFrame(paintSnow);
   };
 
   const stopSnow = () => {
-    snowRunning = false;
-    window.cancelAnimationFrame(snowFrame);
     if (snowLayer) snowLayer.hidden = true;
   };
 
@@ -214,34 +176,41 @@
     snowToggle.addEventListener('click', () => {
       const on = store.get('snow') === 'off';
       store.set('snow', on ? 'on' : 'off');
-      if (on) startSnow();
-      else stopSnow();
+      if (on) {
+        buildFlakes();
+        startSnow();
+      } else {
+        stopSnow();
+      }
       syncSnowButton();
     });
   }
 
   // снег идёт сразу, как только страница открылась; выключается кнопкой в футере
   // и остаётся выключенным, пока посетитель не включит его снова
-  if (snowCanvas && store.get('snow') !== 'off') startSnow();
+  if (snowLayer && store.get('snow') !== 'off') startSnow();
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
-    if (!snowRunning) return;
+    if (!snowLayer || snowLayer.hidden) return;
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(resizeSnow, 180);
+    resizeTimer = window.setTimeout(() => {
+      const width = window.innerWidth;
+      const want = width < 900 ? 10 : width < 1280 ? 16 : 22;
+      if (want !== snowBuilt) buildFlakes();
+    }, 220);
   });
 
+  // во вкладке без фокуса анимации не нужны: они всё равно не видны
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      if (snowRunning) stopSnow();
-    } else if (snowToggle && store.get('snow') !== 'off') {
-      startSnow();
-    }
+    if (!snowLayer) return;
+    if (document.hidden) stopSnow();
+    else if (store.get('snow') !== 'off') startSnow();
   });
 
   reduceMotion.addEventListener?.('change', () => {
     if (reduceMotion.matches) stopSnow();
-    else if (snowToggle && store.get('snow') !== 'off') startSnow();
+    else if (store.get('snow') !== 'off') startSnow();
     syncSnowButton();
   });
 

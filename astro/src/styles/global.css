@@ -279,9 +279,16 @@ p:last-child { margin-bottom: 0; }
   position: relative; width: min(240px, 56vw); aspect-ratio: 1;
   display: grid; place-items: center; transition: opacity 0.3s var(--ease);
 }
+/* свечение рисуем статичным градиентом: drop-shadow на вращающейся картинке
+   заставлял браузер пересобирать тень в каждом кадре */
+.hero-perch::after {
+  content: ""; position: absolute; inset: -16%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 24%, transparent), transparent 74%);
+  pointer-events: none;
+}
 .hero-perch img {
+  position: relative; z-index: 1;
   width: 100%; height: 100%; object-fit: contain;
-  filter: drop-shadow(0 18px 34px color-mix(in srgb, var(--brand) 26%, transparent));
   animation: flakeTurn 44s linear infinite;
 }
 .hero-fuggler {
@@ -399,8 +406,21 @@ html.intro-on .to-top { opacity: 0; pointer-events: none; }
 .intro.is-leaving { opacity: 0; transition: opacity 0.36s var(--mo-ease); pointer-events: none; }
 
 /* снег */
-.snow-layer { position: fixed; inset: 0; z-index: 12; pointer-events: none; }
-.snow-layer canvas { width: 100%; height: 100%; display: block; }
+.snow-layer { position: fixed; inset: 0; z-index: 12; pointer-events: none; overflow: hidden; }
+/* снежинки двигаются CSS-анимацией: ни одного кадра в главном потоке */
+/* одна-единственная анимация на снежинку: полёт по своей наклонной.
+   Две анимации (падение + качание) заставляли браузер перерисовывать слой. */
+.snow-flake {
+  position: absolute; top: -12vh; left: var(--x);
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background: rgba(163, 216, 250, var(--a));
+  will-change: transform;
+  animation: snowFall var(--d) linear var(--delay) infinite;
+}
+@keyframes snowFall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift), 118vh, 0); }
+}
 
 /* 9. Секции и карточки ------------------------------------------------------ */
 .card {
@@ -923,11 +943,8 @@ html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22p
 @keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* карточки демо-сайтов */
-.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
-/* три живых демо встают в ряд на широком экране, чтобы не было «сироты» во втором ряду */
-@media (min-width: 1080px) {
-  .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+/* карточки демо сами решают, сколько их в ряду: две — на всю ширину, три — в линию */
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .demo-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--radius-lg);
@@ -1746,13 +1763,16 @@ body { background-color: transparent; }
 /* ==========================================================================
    34. Экономия кадров на слабых устройствах
    ========================================================================== */
-/* на телефонах размытие подложки — самая дорогая операция: заменяем плотным фоном */
-@media (max-width: 720px) {
+/* На телефонах и планшетах размытие подложки — самая дорогая операция при прокрутке:
+   заменяем его плотным фоном. На десктопе эффект остаётся. */
+@media (max-width: 900px) {
   .site-header,
   .site-header.is-scrolled,
   .mobile-cta,
   .cookie-notice,
-  .mobile-nav .mobile-menu {
+  .mobile-nav .mobile-menu,
+  .demo-card-live,
+  .fg-bubble {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: color-mix(in srgb, var(--card) 96%, transparent);

@@ -924,6 +924,10 @@ html.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22p
 
 /* карточки демо-сайтов */
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+/* три живых демо встают в ряд на широком экране, чтобы не было «сироты» во втором ряду */
+@media (min-width: 1080px) {
+  .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .demo-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--radius-lg);

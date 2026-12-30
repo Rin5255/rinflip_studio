@@ -17,7 +17,7 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const applyThemeLabel = () => {
     const isDark = root.dataset.theme === 'dark';
-    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#16161a' : '#fafaf8');
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#131a17' : '#f4f0e6');
     if (!themeButton) return;
     themeButton.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
     themeButton.setAttribute('title', isDark ? 'Светлая тема' : 'Тёмная тема');

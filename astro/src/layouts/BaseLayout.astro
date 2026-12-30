@@ -70,7 +70,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {redirect && <meta http-equiv="refresh" content={`0; url=${redirect}`} />}
     {SITE.verification?.yandex && <meta name="yandex-verification" content={SITE.verification.yandex} />}
     {SITE.verification?.google && <meta name="google-site-verification" content={SITE.verification.google} />}
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#f4f0e6" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -110,7 +110,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
         try { theme = localStorage.getItem('theme'); } catch (e) {}
         root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#16161a' : '#fafaf8');
+        if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#131a17' : '#f4f0e6');
         if (root.dataset.intro === 'on') {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           // заставка показывается, если её не видели в последние 5 минут:

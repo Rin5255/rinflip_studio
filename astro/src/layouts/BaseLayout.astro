@@ -59,7 +59,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
 ---
 
 <!doctype html>
-<html lang="ru" data-theme="light" data-intro={intro ? 'on' : 'off'}>
+<html lang="ru" data-theme="dark" data-intro={intro ? 'on' : 'off'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -70,7 +70,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {redirect && <meta http-equiv="refresh" content={`0; url=${redirect}`} />}
     {SITE.verification?.yandex && <meta name="yandex-verification" content={SITE.verification.yandex} />}
     {SITE.verification?.google && <meta name="google-site-verification" content={SITE.verification.google} />}
-    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="theme-color" content="#131a17" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -105,10 +105,10 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
             if (!window.__rfMotion) root.classList.remove('motion-on');
           }, 2500);
         }
-        // светлая тема — основная; тёмная включается переключателем и запоминается
+        // тёмный фон — по умолчанию; светлая включается переключателем и запоминается
         let theme = null;
         try { theme = localStorage.getItem('theme'); } catch (e) {}
-        root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+        root.dataset.theme = theme === 'light' ? 'light' : 'dark';
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#131a17' : '#f4f0e6');
         if (root.dataset.intro === 'on') {

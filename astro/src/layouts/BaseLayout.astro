@@ -70,7 +70,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {redirect && <meta http-equiv="refresh" content={`0; url=${redirect}`} />}
     {SITE.verification?.yandex && <meta name="yandex-verification" content={SITE.verification.yandex} />}
     {SITE.verification?.google && <meta name="google-site-verification" content={SITE.verification.google} />}
-    <meta name="theme-color" content="#080d18" />
+    <meta name="theme-color" content="#141518" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -110,7 +110,7 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
         try { theme = localStorage.getItem('theme'); } catch (e) {}
         root.dataset.theme = theme === 'light' ? 'light' : 'dark';
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#080d18' : '#f7f9fc');
+        if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#141518' : '#f5f3ee');
         if (root.dataset.intro === 'on') {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           let seen = false;
@@ -134,7 +134,6 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
-    <div class="aurora-bg" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
     <SiteHeader />
     <main id="main">
@@ -151,7 +150,6 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
     <CookieNotice />
     <div class="snow-layer" id="snow-layer" hidden aria-hidden="true"></div>
     <script is:inline src="/goals.js" defer></script>
-    <script is:inline src="/nav.js" defer></script>
     {!path.startsWith('/works/') && <script is:inline src="/fugler.js" defer></script>}
     <script is:inline src="/app.js" defer></script>
     <script is:inline src="/motion.js" defer></script>

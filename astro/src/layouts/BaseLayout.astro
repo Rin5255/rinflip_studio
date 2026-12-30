@@ -113,9 +113,14 @@ const ld = [...baseLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : 
         if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? '#141518' : '#f5f3ee');
         if (root.dataset.intro === 'on') {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          let seen = false;
-          try { seen = sessionStorage.getItem('rf-intro') === '1'; } catch (e) {}
-          if (reduce || seen) {
+          // заставка показывается, если её не видели в последние 5 минут:
+          // так она не пропадает навсегда из-за старой отметки в браузере
+          let recent = false;
+          try {
+            const at = Number(localStorage.getItem('rf-intro-at') || 0);
+            recent = at > 0 && Date.now() - at < 5 * 60 * 1000;
+          } catch (e) {}
+          if (reduce || recent) {
             root.dataset.intro = 'off';
           } else {
             root.classList.add('intro-on');

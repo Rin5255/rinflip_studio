@@ -1329,28 +1329,18 @@ p:last-child { margin-bottom: 0; }
   position: relative;
   display: grid; place-items: center;
   aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background-color: var(--surface);
-  background-image:
-    linear-gradient(var(--line) 0 0),
-    linear-gradient(var(--line) 0 0);
-  background-size: 1px 100%, 100% 1px;
-  background-position: 50% 0, 0 50%;
-  background-repeat: no-repeat;
-  transition: border-color 0.3s var(--ease);
-}
-.hero-perch::after {
-  content: ""; position: absolute; inset: 10%;
-  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
+  background: none;
 }
 .hero-perch img#hero-flake {
   position: relative; z-index: 1;
-  width: 76%; height: 76%; object-fit: contain;
+  width: 84%; height: 84%; object-fit: contain;
   animation: flakeSpin 74s linear infinite, flakeFloat 9s ease-in-out infinite;
   will-change: rotate, translate;
+  filter: drop-shadow(0 20px 22px rgba(22, 24, 26, 0.1));
+}
+/* в тёмной теме тень глубже — так объём читается на графите */
+:root[data-theme="dark"] .hero-perch img#hero-flake {
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.5));
 }
 /* вращение и «дыхание» живут на разных свойствах — не конфликтуют */
 @keyframes flakeSpin { to { rotate: 360deg; } }
@@ -1367,7 +1357,7 @@ p:last-child { margin-bottom: 0; }
 /* Фуглер */
 .hero-fuggler {
   --fuggler-size: clamp(64px, 7vw, 88px);
-  position: absolute; left: 50%; top: 0; z-index: 3;
+  position: absolute; left: 50%; top: 5%; z-index: 3;
   width: var(--fuggler-size); height: auto;
   margin: calc(var(--fuggler-size) * -0.62) 0 0 calc(var(--fuggler-size) * -0.5);
   padding: 0; border: 0; background: none;
@@ -2338,7 +2328,6 @@ html.motion-on .hero-copy > *:nth-child(5) { animation-delay: 0.28s; }
   .hero-facts strong { font-size: 22px; }
   .hero-facts span { font-size: 10.5px; letter-spacing: 0.08em; }
   .hero-plate { width: 100%; max-width: 340px; }
-  .hero-perch::after { inset: 8%; }
   .grid-2, .grid-3, .work-grid, .soon-list, .post-grid { grid-template-columns: 1fr; }
   .post-grid > .post-card:first-child { grid-column: auto; }
   .offer-actions .button { flex: 1 1 100%; }

@@ -24,7 +24,7 @@
     root.dataset.intro = 'off';
     revealScene();
     try {
-      sessionStorage.setItem('rf-intro', '1');
+      localStorage.setItem('rf-intro-at', String(Date.now()));
     } catch (error) {
       /* приватный режим — не критично */
     }

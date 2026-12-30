@@ -27,6 +27,56 @@
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- «жидкое стекло»: линза в навигации ---------- */
+  const mainNav = document.querySelector('[data-main-nav]');
+  const navLens = mainNav && mainNav.querySelector('.nav-lens');
+
+  if (mainNav && navLens) {
+    const navLinks = Array.from(mainNav.querySelectorAll('a'));
+    const activeLink = mainNav.querySelector('a[aria-current="page"]');
+    let current = null;
+
+    const place = (link) => {
+      if (!link) {
+        navLens.style.opacity = '0';
+        current = null;
+        return;
+      }
+      const navRect = mainNav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      navLens.style.width = `${linkRect.width}px`;
+      navLens.style.transform = `translate3d(${linkRect.left - navRect.left - mainNav.clientLeft}px, 0, 0)`;
+      navLens.style.opacity = '1';
+      if (current && current !== link) {
+        navLens.classList.remove('is-move');
+        void navLens.offsetWidth; // перезапуск анимации на каждом переходе
+        navLens.classList.add('is-move');
+      }
+      current = link;
+    };
+
+    // до загрузки шрифтов ширины пунктов другие — прилипаем к ним один раз молча
+    place(activeLink);
+    navLens.style.transition = 'none';
+    requestAnimationFrame(() => {
+      place(activeLink);
+      navLens.style.transition = '';
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => place(current || activeLink));
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('pointerenter', () => place(link));
+      link.addEventListener('focus', () => place(link));
+    });
+    mainNav.addEventListener('pointerleave', () => place(activeLink));
+    mainNav.addEventListener('focusout', (event) => {
+      if (!mainNav.contains(event.relatedTarget)) place(activeLink);
+    });
+    window.addEventListener('resize', () => place(current || activeLink), { passive: true });
+  }
+
   /* ---------- каскадное появление блоков ---------- */
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
 

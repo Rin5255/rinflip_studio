@@ -16,16 +16,12 @@ import { SITE } from '../data/site.js';
 const categories = activeCategories;
 const homeFaq = faq.slice(0, 4);
 
-// бегущая строка под героем: коротко о том, с чем приходим
-const marqueeItems = [
-  ['Расчётный счёт', 'бесплатно'],
-  ['Регистрация ИП', '0 ₽'],
-  ['Эквайринг и оплата', 'онлайн'],
-  ['Страхование', 'ОСАГО, КАСКО'],
-  ['Мобильная связь', 'для бизнеса'],
-  ['Подписки', 'со скидкой'],
+// полоса под героем: четыре направления, с которых чаще всего начинают
+const indexItems = [
+  ['Расчётный счёт', 'счета и эквайринг'],
   ['Сайт с оплатой', 'под ключ'],
-  ['Карты с кэшбэком', 'до 15 %'],
+  ['Страхование', 'ОСАГО и КАСКО'],
+  ['Мобильная связь', 'для бизнеса'],
 ];
 
 const title = 'RinFlip Studio — сервисы для бизнеса: счета, связь и страхование';
@@ -65,21 +61,18 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="marquee-section" aria-label="Что подбираем">
+  <section class="index-strip-section" aria-label="Что подбираем">
     <div class="container">
-      <div class="marquee">
-        <div class="marquee-track">
-          {
-            [0, 1].map((copy) => (
-              <div class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
-                {marqueeItems.map(([label, hint]) => (
-                  <span class="marquee-chip">{label} <span>{hint}</span></span>
-                ))}
-              </div>
-            ))
-          }
-        </div>
-      </div>
+      <ul class="index-strip">
+        {
+          indexItems.map(([label, hint]) => (
+            <li>
+              <span>{hint}</span>
+              {label}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
